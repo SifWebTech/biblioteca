@@ -1,0 +1,982 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-20T22:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v13.2.0",
+  "resources": [
+    {
+      "_id": "wrk_bibliotech",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "BiblioTech",
+      "description": "Testes manuais da API BiblioTech (AV2 - Servidores II). Suba a API com .\\mvnw.cmd spring-boot:run antes de enviar.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_bibliotech_base",
+      "_type": "environment",
+      "parentId": "wrk_bibliotech",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8081"
+      }
+    },
+    {
+      "_id": "fld_etapa1",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1 - Status",
+      "metaSortKey": -200
+    },
+    {
+      "_id": "req_status",
+      "_type": "request",
+      "parentId": "fld_etapa1",
+      "name": "T0 - GET /api/status (API no ar)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/status",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_generos",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.5 - Generos (Composite)",
+      "metaSortKey": -100
+    },
+    {
+      "_id": "req_t1",
+      "_type": "request",
+      "parentId": "fld_generos",
+      "name": "T1 - POST Literatura (raiz) - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Literatura\",\n  \"descricao\": \"Acervo literario geral\",\n  \"generoPaiId\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "req_t2",
+      "_type": "request",
+      "parentId": "fld_generos",
+      "name": "T2 - POST Ficcao (filho de 1) - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ficção\",\n  \"descricao\": \"Obras de ficção\",\n  \"generoPaiId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "req_t3",
+      "_type": "request",
+      "parentId": "fld_generos",
+      "name": "T3 - GET /generos/arvore (Composite) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/generos/arvore",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "req_listar",
+      "_type": "request",
+      "parentId": "fld_generos",
+      "name": "T4 - GET /generos (lista simples) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/generos",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -40
+    },
+    {
+      "_id": "req_erro400",
+      "_type": "request",
+      "parentId": "fld_generos",
+      "name": "T5 - POST nome vazio - espera 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"descricao\": \"Sem nome\",\n  \"generoPaiId\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -30
+    },
+    {
+      "_id": "req_erro404",
+      "_type": "request",
+      "parentId": "fld_generos",
+      "name": "T6 - POST pai inexistente (999) - espera 404",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Teste\",\n  \"descricao\": \"Pai que nao existe\",\n  \"generoPaiId\": 999\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -20
+    },
+    {
+      "_id": "fld_usuarios",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.6 - Usuarios",
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_usuarios_req1",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U1 - POST estudante Ana - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Silva\",\n  \"email\": \"ana@bibliotech.com\",\n  \"tipo\": \"ESTUDANTE\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_usuarios_req2",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U2 - POST professor Carlos - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carlos Oliveira\",\n  \"email\": \"carlos@bibliotech.com\",\n  \"tipo\": \"PROFESSOR\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_usuarios_req3",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U3 - GET /usuarios (listar) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_usuarios_req4",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U4 - POST e-mail duplicado (Ana de novo) - espera 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Silva\",\n  \"email\": \"ana@bibliotech.com\",\n  \"tipo\": \"ESTUDANTE\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_usuarios_req5",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U5 - POST e-mail duplicado em MAIUSCULAS - espera 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Copia\",\n  \"email\": \"ANA@BIBLIOTECH.COM\",\n  \"tipo\": \"ESTUDANTE\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_usuarios_req6",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U6 - GET /usuarios/1 (buscar por id) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuarios/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_usuarios_req7",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U7 - GET /usuarios/999 (nao existe) - espera 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuarios/999",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -40
+    },
+    {
+      "_id": "fld_usuarios_req8",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U8 - POST e-mail invalido - espera 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Joao\",\n  \"email\": \"joao-sem-arroba\",\n  \"tipo\": \"ESTUDANTE\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -30
+    },
+    {
+      "_id": "fld_usuarios_req9",
+      "_type": "request",
+      "parentId": "fld_usuarios",
+      "name": "U9 - POST tipo inexistente (ALUNO) - espera 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Joao\",\n  \"email\": \"joao@bibliotech.com\",\n  \"tipo\": \"ALUNO\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -20
+    },
+    {
+      "_id": "fld_livros",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.7 - Livros",
+      "metaSortKey": -40
+    },
+    {
+      "_id": "fld_livros_req1",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L1 - POST genero Tecnologia (raiz) - espera 201 (id 3 se rodou T1/T2 antes)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Tecnologia\",\n  \"descricao\": \"Livros de computacao e informatica\",\n  \"generoPaiId\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_livros_req2",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L2 - POST livro Clean Code (generoId 3 = Tecnologia) - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/livros",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9780132350884\",\n  \"anoPublicacao\": 2008,\n  \"quantidadeTotal\": 5,\n  \"generoId\": 3\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_livros_req3",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L3 - GET /livros (catalogo) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_livros_req4",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L4 - POST ISBN duplicado - espera 409",
+      "method": "POST",
+      "url": "{{ _.base_url }}/livros",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9780132350884\",\n  \"anoPublicacao\": 2008,\n  \"quantidadeTotal\": 5,\n  \"generoId\": 3\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_livros_req5",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L5 - GET /livros/1 (buscar por id) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_livros_req6",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L6 - GET /livros/999 (nao existe) - espera 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros/999",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_livros_req7",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L7 - POST genero inexistente (999) - espera 404",
+      "method": "POST",
+      "url": "{{ _.base_url }}/livros",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Livro X\",\n  \"autor\": \"Autor X\",\n  \"isbn\": \"1111111111\",\n  \"anoPublicacao\": 2020,\n  \"quantidadeTotal\": 2,\n  \"generoId\": 999\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -40
+    },
+    {
+      "_id": "fld_livros_req8",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L8 - POST quantidade zero - espera 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/livros",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Livro Y\",\n  \"autor\": \"Autor Y\",\n  \"isbn\": \"2222222222\",\n  \"anoPublicacao\": 2020,\n  \"quantidadeTotal\": 0,\n  \"generoId\": 3\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -30
+    },
+    {
+      "_id": "fld_livros_req9",
+      "_type": "request",
+      "parentId": "fld_livros",
+      "name": "L9 - POST sem titulo e sem generoId - espera 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/livros",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"\",\n  \"autor\": \"Autor Z\",\n  \"isbn\": \"3333333333\",\n  \"anoPublicacao\": 2020,\n  \"quantidadeTotal\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -20
+    },
+    {
+      "_id": "fld_emprestimos",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.8 - Emprestimos",
+      "metaSortKey": -30
+    },
+    {
+      "_id": "fld_emprestimos_req1",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E1 - POST emprestimo Ana pega Clean Code (2026-11-01) - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 1,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-11-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -110
+    },
+    {
+      "_id": "fld_emprestimos_req2",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E2 - GET /livros/1 (estoque baixou para 4) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_emprestimos_req3",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E3 - GET /emprestimos (listar todos) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_emprestimos_req4",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E4 - GET /emprestimos?usuarioId=1 (historico da Ana) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/emprestimos?usuarioId=1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_emprestimos_req5",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E5 - PATCH /emprestimos/1/devolucao (4 dias atraso, multa R$ 8,00) - espera 200",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/1/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-19\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_emprestimos_req6",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E6 - GET /livros/1 (estoque voltou para 5) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_emprestimos_req7",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E7 - PATCH /emprestimos/1/devolucao (devolver de novo) - espera 409",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/1/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-20\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_emprestimos_req8",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E8 - POST emprestimo usuario inexistente (999) - espera 404",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 999,\n  \"livroId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -40
+    },
+    {
+      "_id": "fld_emprestimos_req9",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E9 - POST emprestimo livro inexistente (999) - espera 404",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 1,\n  \"livroId\": 999\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -30
+    },
+    {
+      "_id": "fld_emprestimos_req10",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E10 - POST emprestimo sem usuarioId e livroId - espera 400",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -20
+    },
+    {
+      "_id": "fld_emprestimos_req11",
+      "_type": "request",
+      "parentId": "fld_emprestimos",
+      "name": "E11 - PATCH /emprestimos/999/devolucao (nao existe) - espera 404",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/999/devolucao",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -10
+    },
+    {
+      "_id": "fld_singleton",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.9 - Singleton (Aula 10)",
+      "metaSortKey": -20
+    },
+    {
+      "_id": "fld_singleton_req1",
+      "_type": "request",
+      "parentId": "fld_singleton",
+      "name": "S1 - GET /debug/instancias (prova do Singleton) - espera 200 e mesmaInstancia true",
+      "method": "GET",
+      "url": "{{ _.base_url }}/debug/instancias",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_singleton_req2",
+      "_type": "request",
+      "parentId": "fld_singleton",
+      "name": "S2 - GET /debug/configuracoes (prazo, limite, multa) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/debug/configuracoes",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_factory",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.10 - Factory (Aula 10)",
+      "metaSortKey": -10
+    },
+    {
+      "_id": "fld_factory_req1",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F1 - GET /assinaturas (Factory cria as duas) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/assinaturas",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_factory_req2",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F2 - GET /assinaturas/ESTUDANTE (14 dias, 3 livros) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/assinaturas/ESTUDANTE",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_factory_req3",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F3 - GET /assinaturas/professor (28 dias, 5 livros) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/assinaturas/professor",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_factory_req4",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F4 - GET /assinaturas/ALUNO (tipo invalido) - espera 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/assinaturas/ALUNO",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_factory_req5",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F5 - POST emprestimo Carlos PROFESSOR (2026-11-01) - espera 201, prevista 2026-11-29",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 2,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-11-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_factory_req6",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F6 - POST emprestimo Ana ESTUDANTE (2026-11-01) - espera 201, prevista 2026-11-15",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 1,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-11-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_factory_req7",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F7 - PATCH devolucao Carlos em 2026-11-20 (no prazo, multa 0) - espera 200",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/2/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-20\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -40
+    },
+    {
+      "_id": "fld_factory_req8",
+      "_type": "request",
+      "parentId": "fld_factory",
+      "name": "F8 - PATCH devolucao Ana em 2026-11-20 (5 dias atraso, multa 10.00) - espera 200",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/3/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-20\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -30
+    },
+    {
+      "_id": "fld_strategy",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.11 - Strategy (Aula 11)",
+      "metaSortKey": -5
+    },
+    {
+      "_id": "fld_strategy_req1",
+      "_type": "request",
+      "parentId": "fld_strategy",
+      "name": "M1 - GET /multas/simular ESTUDANTE 5 dias (R$ 10,00) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/multas/simular?tipo=ESTUDANTE&diasAtraso=5",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_strategy_req2",
+      "_type": "request",
+      "parentId": "fld_strategy",
+      "name": "M2 - GET /multas/simular professor 5 dias (R$ 5,00) - espera 200",
+      "method": "GET",
+      "url": "{{ _.base_url }}/multas/simular?tipo=professor&diasAtraso=5",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_strategy_req3",
+      "_type": "request",
+      "parentId": "fld_strategy",
+      "name": "M3 - GET /multas/simular VISITANTE (sem estrategia) - espera 404",
+      "method": "GET",
+      "url": "{{ _.base_url }}/multas/simular?tipo=VISITANTE&diasAtraso=5",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_strategy_req4",
+      "_type": "request",
+      "parentId": "fld_strategy",
+      "name": "M4 - GET /multas/simular dias negativos - espera 400",
+      "method": "GET",
+      "url": "{{ _.base_url }}/multas/simular?tipo=ESTUDANTE&diasAtraso=-1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_strategy_req5",
+      "_type": "request",
+      "parentId": "fld_strategy",
+      "name": "M5 - POST emprestimo Carlos PROFESSOR (2026-10-01, prevista 2026-10-29) - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 2,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-10-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_strategy_req6",
+      "_type": "request",
+      "parentId": "fld_strategy",
+      "name": "M6 - PATCH devolucao Carlos 2026-11-03 (5 dias, multa 5.00; estudante pagou 10.00 no F8) - espera 200",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/4/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-03\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_erros",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "Etapa 1.12 - Erros centralizados (Aula 08)",
+      "metaSortKey": -2
+    },
+    {
+      "_id": "fld_erros_req1",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "X1 - POST emprestimo usuario 999 - espera 404 nao_encontrado com mensagem",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 999,\n  \"livroId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_erros_req2",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "X2 - GET /multas/simular diasAtraso=abc - espera 400 parametro_invalido",
+      "method": "GET",
+      "url": "{{ _.base_url }}/multas/simular?tipo=ESTUDANTE&diasAtraso=abc",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_erros_req3",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "X3 - GET /multas/simular sem tipo - espera 400 parametro_invalido",
+      "method": "GET",
+      "url": "{{ _.base_url }}/multas/simular?diasAtraso=5",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_erros_req4",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "X4 - POST emprestimo Ana em 2026-11-10 (preparacao do X5) - espera 201",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 1,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-11-10\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_erros_req5",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "X5 - PATCH /emprestimos/5/devolucao em 2026-11-01 (antes do emprestimo) - espera 400 requisicao_invalida",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/5/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_erros_req6",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "X6 - PATCH /emprestimos/5/devolucao em 2026-11-12 (no prazo, devolve o livro) - espera 200",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/5/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-12\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -50
+    }
+  ]
+}
