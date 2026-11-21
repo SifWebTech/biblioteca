@@ -977,6 +977,296 @@
         }
       ],
       "metaSortKey": -50
+    },
+    {
+      "_id": "fld_demo",
+      "_type": "request_group",
+      "parentId": "wrk_bibliotech",
+      "name": "0 - AV2 Demonstracao (rodar sozinha, servidor recem-ligado)",
+      "metaSortKey": -300
+    },
+    {
+      "_id": "fld_demo_req1",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P1 - [preparo] POST genero Literatura (raiz)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Literatura\",\n  \"descricao\": \"Acervo literario geral\",\n  \"generoPaiId\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "fld_demo_req2",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P2 - [preparo] POST genero Ficcao (filho de Literatura)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ficção\",\n  \"descricao\": \"Obras de ficção\",\n  \"generoPaiId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "fld_demo_req3",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P3 - [preparo] POST genero Fantasia (filho de Ficcao)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Fantasia\",\n  \"descricao\": \"Mundos imaginarios\",\n  \"generoPaiId\": 2\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "fld_demo_req4",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P4 - [preparo] POST genero Tecnologia (raiz)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/generos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Tecnologia\",\n  \"descricao\": \"Computacao e informatica\",\n  \"generoPaiId\": null\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "fld_demo_req5",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P5 - [preparo] POST usuaria Ana (ESTUDANTE)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Silva\",\n  \"email\": \"ana@bibliotech.com\",\n  \"tipo\": \"ESTUDANTE\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "fld_demo_req6",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P6 - [preparo] POST usuario Carlos (PROFESSOR)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuarios",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carlos Oliveira\",\n  \"email\": \"carlos@bibliotech.com\",\n  \"tipo\": \"PROFESSOR\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "fld_demo_req7",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "P7 - [preparo] POST livro Clean Code (5 exemplares, Tecnologia)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/livros",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9780132350884\",\n  \"anoPublicacao\": 2008,\n  \"quantidadeTotal\": 5,\n  \"generoId\": 4\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": -40
+    },
+    {
+      "_id": "fld_demo_req8",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D1 - COMPOSITE: GET /generos/arvore",
+      "method": "GET",
+      "url": "{{ _.base_url }}/generos/arvore",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -30
+    },
+    {
+      "_id": "fld_demo_req9",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D2 - SINGLETON: GET /debug/instancias (mesmaInstancia true)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/debug/instancias",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -20
+    },
+    {
+      "_id": "fld_demo_req10",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D3 - FACTORY: GET /assinaturas (estudante 14/3, professor 28/5)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/assinaturas",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -10
+    },
+    {
+      "_id": "fld_demo_req11",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D4 - POST emprestimo Ana em 01/11 (prevista 15/11)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 1,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-11-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_demo_req12",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D5 - POST emprestimo Carlos em 01/10 (prevista 29/10)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/emprestimos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuarioId\": 2,\n  \"livroId\": 1,\n  \"dataEmprestimo\": \"2026-10-01\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 10
+    },
+    {
+      "_id": "fld_demo_req13",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D6 - GET /livros/1 (estoque 5 -> 3)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": 20
+    },
+    {
+      "_id": "fld_demo_req14",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D7 - STRATEGY: PATCH devolucao Ana em 20/11 (5 dias, R$ 10,00)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/1/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-20\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 30
+    },
+    {
+      "_id": "fld_demo_req15",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D8 - STRATEGY: PATCH devolucao Carlos em 03/11 (5 dias, R$ 5,00)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/2/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-03\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 40
+    },
+    {
+      "_id": "fld_demo_req16",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D9 - ERRO: devolver de novo (409 com mensagem)",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/emprestimos/1/devolucao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"dataDevolucao\": \"2026-11-21\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "metaSortKey": 50
+    },
+    {
+      "_id": "fld_demo_req17",
+      "_type": "request",
+      "parentId": "fld_demo",
+      "name": "D10 - GET /livros/1 (estoque voltou para 5)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/livros/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": 60
     }
   ]
 }

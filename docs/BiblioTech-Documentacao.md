@@ -3667,6 +3667,93 @@ src/test/java/br/com/biblioteca/
 
 **Próxima etapa:** material da apresentação, com o roteiro dos 12 minutos (4 blocos) e a sequência de requisições da demonstração ao vivo.
 
+### 4.21 Etapa 1.14: material da apresentação e repositório (AV2)
+
+**Aula de referência:** **Aula 16** (AV2 — Seminário GoF + Mini-Projeto: 12 min + 4 min de sabatina em 4 blocos; para cada padrão, problema → solução → código → alternativa → onde está; requisitos mínimos do mini-projeto; checklist de preparação; entrega de slides + link do repositório até o início da aula).
+**Quem apresenta:** todos (Erickson, Felipe, Haru e Larissa).
+
+**O que foi feito nesta etapa:**
+
+| Entregável da Aula 16 | Onde está |
+|---|---|
+| Slides com o código real dos 4 padrões | `bibliotech.html` (raiz do projeto), no mesmo estilo dos HTMLs das aulas |
+| Roteiro dos 12 minutos (4 blocos) | `bibliotech.html`, seção "Como usar este arquivo" + selo de apresentador e tempo em cada slide |
+| Sequência da demonstração ao vivo | Slide 9 + pasta **"0 - AV2 Demonstracao"** do Insomnia (P1 a P7 preparo, D1 a D10 demonstração) |
+| Preparação da sabatina | Slides de apoio A1 e A2 (não projetar): 21 perguntas prováveis com respostas curtas |
+| Repositório | Repositório Git local criado (`git init`, branch `main`, primeiro commit); falta publicar no GitHub |
+
+#### O arquivo bibliotech.html
+
+Arquivo único, abre direto no navegador (sem internet). Funciona de dois jeitos:
+- **Modo documento:** rolar a página para estudar. Tem o roteiro, todos os slides em sequência e as notas de fala (caixas cinzas "🎤 Fala").
+- **Modo apresentação:** botão **▶ Apresentar** (canto inferior direito). Mostra um bloco por tela. Teclas: `→`/`Espaço` próximo, `←` anterior, `N` mostra/oculta as notas, `F` tela cheia, `Esc` sai.
+- **Para ensaiar um bloco direto:** abrir `bibliotech.html#slide=4` (Singleton), `#slide=9` (demonstração) ou `#slide=A1` (sabatina) e recarregar.
+
+| Slide | Conteúdo | Quem | Tempo |
+|---|---|---|---|
+| Capa | BiblioTech, equipe e papéis | — | — |
+| 1 | O problema (regras diferentes por usuário) | Erickson | ~40 s |
+| 2 | Arquitetura MVC em camadas | Erickson | ~50 s |
+| 3 | Modelo de dados e fluxo principal | Erickson | ~30 s |
+| 4 | Singleton: problema, solução, código, GoF x Spring, alternativa, onde | Felipe | ~1,5 min |
+| 5 | Factory: problema, solução, código, hierarquia, alternativa, onde | Felipe | ~2 min |
+| 6 | Composite: problema, solução, código, árvore, alternativa, onde | Haru | ~1,5 min |
+| 7 | Strategy: problema, solução, código, R$ 10 x R$ 5, alternativa, onde | Haru | ~1,5 min |
+| 8 | Os 4 padrões no mesmo fluxo de empréstimo | Haru | ~30 s |
+| 9 | Demonstração ao vivo (D1 a D10) | Larissa | ~2,5 min |
+| 10 | Fechamento: lições aprendidas e próximos passos | Larissa | ~30 s |
+| A1, A2 | Apoio para a sabatina (não projetar) | Todos | — |
+
+#### Pasta "0 - AV2 Demonstracao" do Insomnia
+
+Fica no topo da coleção e foi feita para **rodar sozinha, com o servidor recém-ligado** (os ids dependem da ordem). Antes da apresentação: subir o servidor e rodar P1 a P7. Durante a apresentação: D1 a D10.
+
+> As outras pastas (Etapa 1 a Etapa 1.12) continuam sendo a bateria de testes completa e também devem rodar num servidor recém-ligado, **sem** a pasta de demonstração antes. As duas sequências foram executadas, cada uma num servidor novo, e todos os status bateram.
+
+| # | Requisição | Resultado obtido |
+|---|---|---|
+| P1–P4 | POST /generos: Literatura, Ficção (pai 1), Fantasia (pai 2), Tecnologia | 201, ids 1 a 4 |
+| P5–P6 | POST /usuarios: Ana (ESTUDANTE), Carlos (PROFESSOR) | 201, ids 1 e 2 |
+| P7 | POST /livros: Clean Code, 5 exemplares, gênero 4 | 201, id 1 |
+| D1 | GET /generos/arvore | 200: Literatura › Ficção › Fantasia (`folha: true` só em Fantasia) e Tecnologia |
+| D2 | GET /debug/instancias | 200: hashes iguais, `mesmaInstancia: true` |
+| D3 | GET /assinaturas | 200: `AssinaturaEstudante` 14/3 e `AssinaturaProfessor` 28/5 |
+| D4 | POST /emprestimos Ana, 2026-11-01 | 201: `dataPrevista: 2026-11-15` |
+| D5 | POST /emprestimos Carlos, 2026-10-01 | 201: `dataPrevista: 2026-10-29` |
+| D6 | GET /livros/1 | 200: `quantidadeDisponivel: 3` |
+| D7 | PATCH /emprestimos/1/devolucao, 2026-11-20 | 200: `diasAtraso: 5`, `valorMulta: 10.00` |
+| D8 | PATCH /emprestimos/2/devolucao, 2026-11-03 | 200: `diasAtraso: 5`, `valorMulta: 5.00` |
+| D9 | PATCH /emprestimos/1/devolucao de novo | 409: `{"erro":"regra_de_negocio","mensagem":"Emprestimo ja foi devolvido"}` |
+| D10 | GET /livros/1 | 200: `quantidadeDisponivel: 5` |
+
+#### Repositório Git
+
+```bash
+git init -b main      # cria o repositório na pasta do projeto, branch main
+git add -A            # o .gitignore já deixa de fora target/, .idea/ e .vscode/
+git commit -m "feat: BiblioTech - API de biblioteca com os 4 padroes GoF (AV2 Opcao B)"
+```
+
+Para publicar no GitHub (gera o link que a Aula 16 pede):
+
+```bash
+gh auth login                                              # login na conta do GitHub (uma vez)
+gh repo create bibliotech --public --source=. --push       # cria o repositório e envia o código
+```
+
+**Checklist da Aula 16:**
+
+| Item | Situação |
+|---|---|
+| Aplicação escolhida informada ao professor (Opção B — BiblioTech) | Com a equipe |
+| O sistema sobe limpo com `./mvnw spring-boot:run` | OK |
+| Os 4 padrões GoF identificáveis no código | OK (`config/`, `factory/`, `model/Genero`, `strategy/`) |
+| Fluxo principal testado de ponta a ponta | OK (demonstração D1 a D10 + 11 testes + 60 requisições) |
+| Slides prontos, com os trechos de código dos 4 padrões | OK (`bibliotech.html`) |
+| Todos os membros ensaiaram e sabem responder sobre qualquer padrão | Com a equipe (usar os slides A1 e A2) |
+| Vídeo de backup (opcional, até 2 min) | Opcional, com a equipe |
+| Slides e link do repositório enviados no prazo | Falta publicar no GitHub e enviar |
+
 ## 5. Situação atual
 
 | Item | Situação |
@@ -3700,4 +3787,5 @@ src/test/java/br/com/biblioteca/
 | Testes X1 a X6 + coleção inteira (60 requisições) e seção 4.19 | Concluído (todo erro com erro + mensagem) |
 | Etapa 1.13: Swagger/OpenAPI (springdoc 3.0.1, OpenApiConfig, anotações) e README.md | Concluído (BUILD SUCCESS, 11 testes passando) |
 | Swagger UI, /api-docs, H2 Console e seção 4.20 | Concluído (8 grupos, 15 rotas; coleção de 60 requisições OK) |
-| Próximo passo | Material da apresentação: roteiro dos 12 minutos e sequência da demonstração ao vivo |
+| Etapa 1.14: slides bibliotech.html, roteiro, demonstração (Insomnia D1–D10), apoio da sabatina e repositório Git local | Concluído (seção 4.21) |
+| Próximo passo | Publicar o repositório no GitHub e enviar slides + link; ensaiar com cronômetro (12 min) |

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiblioTech — Seminário GoF (AV2)</title>
+<style>
+:root{--v:#16a34a;--a:#2563eb;--l:#f97316;--r:#dc2626;--p:#7c3aed;--bg:#f1f5f9;--cd:#0f172a;--ct:#e2e8f0;--bd:#e2e8f0;--mu:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#1e293b;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1rem 4rem}
+header{text-align:center;background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;padding:2.5rem 1rem 2rem;margin-bottom:1.5rem}
+header h1{margin:0 0 .4rem;font-size:2rem;max-width:1000px;margin-inline:auto}header p{margin:.2rem auto;max-width:1000px;color:#ddd6fe}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:.15rem .7rem;font-size:.78rem;margin:.6rem .3rem 0 0}
+section{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:1.3rem 1.6rem;margin-top:1.3rem}
+h2{font-size:1.3rem;border-bottom:3px solid var(--p);display:inline-block;padding-bottom:.2rem;margin-top:0}
+h3{font-size:1.05rem;margin-top:1.4rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid var(--bd);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:#f8fafc}
+pre{background:var(--cd);color:var(--ct);border-radius:10px;padding:1rem 1.2rem;overflow-x:auto;font-size:.84rem;line-height:1.55;position:relative}
+code.i{background:#e2e8f0;border-radius:5px;padding:.1rem .35rem;font-size:.88em}
+.co{border-left:5px solid;border-radius:8px;padding:.85rem 1rem;margin:1rem 0;font-size:.95rem}
+.co h4{margin:0 0 .35rem;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em}
+.az{border-color:var(--a);background:#eff6ff}.la{border-color:var(--l);background:#fff7ed}.ve{border-color:var(--v);background:#f0fdf4}.vm{border-color:var(--r);background:#fef2f2}.pu{border-color:var(--p);background:#f5f3ff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1rem 0}
+.card{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem}
+.card h4{margin:0 0 .4rem;font-size:.98rem;color:var(--p)}
+.card ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem}
+.card li{margin:.2rem 0}
+.mu{color:var(--mu);font-size:.9rem}
+footer{margin-top:2rem;text-align:center;color:var(--mu);font-size:.85rem}
+.copy-btn{position:absolute;top:.5rem;right:.5rem;background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:.15rem .6rem;font-size:.72rem;cursor:pointer;opacity:.55;transition:opacity .15s,background .15s;font-family:inherit}
+.copy-btn:hover{opacity:1;background:#475569}
+.copy-btn.ok{background:var(--v);border-color:var(--v);color:#fff;opacity:1}
+
+/* ---------- específicos desta apresentação ---------- */
+.quem{display:inline-block;background:#f5f3ff;color:var(--p);border:1px solid #ddd6fe;border-radius:999px;padding:.1rem .7rem;font-size:.8rem;font-weight:600;margin-left:.5rem;vertical-align:middle}
+.tempo{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:600;margin-left:.3rem;vertical-align:middle}
+.k{color:#c4b5fd}.s{color:#86efac}.c{color:#94a3b8;font-style:italic}.an{color:#fbbf24}
+.fluxo{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:1rem;white-space:pre;overflow-x:auto;line-height:1.5}
+.nota{border-left:5px solid #94a3b8;background:#f8fafc;border-radius:8px;padding:.7rem 1rem;margin:1rem 0;font-size:.9rem;color:#334155}
+.nota b{color:#475569}
+.toolbar{position:fixed;right:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:20}
+.toolbar button{background:var(--p);color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;font-size:.85rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px #7c3aed55;font-family:inherit}
+.toolbar button.sec{background:#334155;box-shadow:none}
+.contador{display:none}
+.indice a{color:var(--p);text-decoration:none}.indice a:hover{text-decoration:underline}
+.indice ol{columns:2;column-gap:2rem;margin:.3rem 0}
+
+/* ---------- MODO APRESENTAÇÃO: um bloco por tela ---------- */
+body.slides{background:#0f172a;overflow:hidden}
+body.slides header,body.slides footer,body.slides .indice{display:none}
+body.slides .wrap{max-width:none;padding:0}
+body.slides section{display:none;position:fixed;inset:0;margin:0;border-radius:0;border:0;padding:2.2rem 4vw 3.5rem;overflow-y:auto;font-size:1.12rem}
+body.slides section.ativo{display:block}
+body.slides section h2{font-size:1.9rem}
+body.slides pre{font-size:.95rem}
+body.slides table{font-size:1rem}
+body.slides.sem-notas .nota{display:none}
+body.slides .contador{display:block;position:fixed;left:1rem;bottom:1rem;color:#475569;background:#f1f5f9ee;border:1px solid #cbd5e1;border-radius:999px;padding:.3rem .9rem;font-size:.8rem;z-index:20}
+body.slides .capa{background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:none;text-align:center;padding-top:14vh}
+body.slides .capa.ativo{display:block}
+body.slides .capa h2{border:0;font-size:3rem;color:#fff}
+.capa .sub{color:#ddd6fe;font-size:1.2rem}
+.capa .equipe{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.capa .equipe span{background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:.5rem 1rem;font-size:.95rem}
+section.capa{display:none}
+body.slides section.capa.ativo{display:block}
+@media print{.toolbar,.copy-btn{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 BiblioTech — Seminário GoF + Mini-Projeto</h1>
+  <p>AV2 (Aula 16) · Opção B · Desenvolvimento para Servidores II · 5º Semestre / 2026 · Prof. James Campos</p>
+  <p>Equipe: Erickson · Felipe · Haru · Larissa</p>
+  <span class="badge">12 min + 4 min de sabatina</span>
+  <span class="badge">Java 21 · Spring Boot 4.1.2</span>
+  <span class="badge">br.com.biblioteca · porta 8081</span>
+  <span class="badge">Singleton · Factory · Composite · Strategy</span>
+</header>
+
+<div class="wrap">
+
+<section class="indice">
+  <h2>Como usar este arquivo</h2>
+  <p>Leia como um documento (role a página) para estudar, ou clique em <b>▶ Apresentar</b> (canto inferior direito) para o <b>modo apresentação</b>: um bloco por tela, em tela cheia.</p>
+  <table>
+    <tr><th>Tecla</th><th>Ação no modo apresentação</th></tr>
+    <tr><td><code class="i">→</code> <code class="i">Espaço</code> <code class="i">PageDown</code></td><td>Próximo slide</td></tr>
+    <tr><td><code class="i">←</code> <code class="i">PageUp</code></td><td>Slide anterior</td></tr>
+    <tr><td><code class="i">N</code></td><td>Mostrar/ocultar as notas de fala (caixas cinzas “🎤 Fala”)</td></tr>
+    <tr><td><code class="i">F</code></td><td>Tela cheia</td></tr>
+    <tr><td><code class="i">Esc</code></td><td>Voltar ao modo documento</td></tr>
+  </table>
+  <p class="mu">Para ensaiar um bloco direto: abra <code class="i">bibliotech.html#slide=4</code> (Singleton), <code class="i">#slide=9</code> (demonstração), <code class="i">#slide=A1</code> (apoio da sabatina) e recarregue a página.</p>
+  <h3>Roteiro (12 minutos)</h3>
+  <table>
+    <tr><th>Bloco da AV2</th><th>Quem</th><th>Tempo</th><th>Slides</th></tr>
+    <tr><td>1. Contexto</td><td>Erickson</td><td>2 min</td><td>1 a 3</td></tr>
+    <tr><td>2. Padrões: Singleton e Factory</td><td>Felipe</td><td>3,5 min</td><td>4 e 5</td></tr>
+    <tr><td>2. Padrões: Composite e Strategy</td><td>Haru</td><td>3,5 min</td><td>6 a 8</td></tr>
+    <tr><td>3. Demonstração + 4. Fechamento</td><td>Larissa</td><td>3 min</td><td>9 e 10</td></tr>
+    <tr><td>Sabatina (todos)</td><td>Equipe</td><td>4 min</td><td>Apoio A1 e A2 (não projetar)</td></tr>
+  </table>
+  <div class="co pu"><h4>Para cada padrão, a AV2 pede</h4>
+  Qual problema resolve? · Como foi implementado (código real)? · Qual a alternativa sem o padrão e por que seria pior? · Onde está no código (pacote e classe)?</div>
+</section>
+
+<!-- ======================================================= CAPA -->
+<section class="capa">
+  <h2>📚 BiblioTech</h2>
+  <p class="sub">Gestão de Biblioteca: catálogo de livros, empréstimos e multas</p>
+  <p class="sub">Seminário GoF + Mini-Projeto · AV2 · Opção B</p>
+  <div class="equipe"><span>Erickson · Contexto</span><span>Felipe · Singleton + Factory</span><span>Haru · Composite + Strategy</span><span>Larissa · Demonstração</span></div>
+  <p class="sub" style="margin-top:2rem;font-size:.95rem">Desenvolvimento para Servidores II · FATEC · Prof. James Campos · 2026</p>
+</section>
+
+<!-- ======================================================= 1 -->
+<section id="s1">
+  <h2>1. O problema</h2> <span class="quem">Erickson</span><span class="tempo">~40 s</span>
+  <div class="grid2">
+    <div class="card"><h4>Uma biblioteca precisa…</h4><ul>
+      <li>Organizar o acervo por <b>gêneros e subgêneros</b> (Literatura › Ficção › Fantasia)</li>
+      <li>Controlar <b>estoque</b>: quantos exemplares estão na prateleira</li>
+      <li>Registrar <b>empréstimos e devoluções</b></li>
+      <li>Cobrar <b>multa</b> por atraso</li></ul></div>
+    <div class="card"><h4>…com regras diferentes por usuário</h4><ul>
+      <li><b>Estudante:</b> 14 dias, até 3 livros, R$ 2,00/dia de multa</li>
+      <li><b>Professor:</b> 28 dias, até 5 livros, R$ 1,00/dia de multa</li>
+      <li>Prazos e limites precisam ficar <b>num lugar só</b></li>
+      <li>Novos tipos de usuário não podem virar um <b>monte de <code class="i">if</code></b></li></ul></div>
+  </div>
+  <div class="co la"><h4>Ideia central</h4>Os quatro padrões GoF resolvem exatamente esses pontos, e todos participam do <b>mesmo fluxo</b>: o empréstimo de um livro.</div>
+  <div class="nota"><b>🎤 Fala:</b> “O BiblioTech é a Opção B da AV2: uma API de biblioteca. O desafio não é só cadastrar livros, é que cada tipo de usuário tem regras diferentes de prazo, limite e multa, e essas regras precisam ser fáceis de mudar.”</div>
+</section>
+
+<!-- ======================================================= 2 -->
+<section id="s2">
+  <h2>2. Arquitetura MVC em camadas</h2> <span class="quem">Erickson</span><span class="tempo">~50 s</span>
+<div class="fluxo">Insomnia / Swagger UI ──JSON──►  controller/   (rotas HTTP, @Valid)
+                                      │
+                                      ▼
+                                 service/      (regras de negócio)
+                         ┌────────────┼──────────────┐
+                         ▼            ▼              ▼
+                   factory/      strategy/      config/        ← padrões GoF
+                         │
+                         ▼
+                 repository/  (Spring Data JPA) ──► H2 (tabelas criadas a partir de model/)
+
+  dto/        → o que entra e sai da API (records)
+  exception/  → ApiErrorHandler (@RestControllerAdvice): todo erro vira {"erro","mensagem"}</div>
+  <table>
+    <tr><th>Stack</th><th>Persistência</th><th>Qualidade</th></tr>
+    <tr><td>Java 21 · Spring Boot 4.1.2 · Maven</td><td>Spring Data JPA · H2 em memória</td><td>11 testes automatizados · 60 requisições no Insomnia · Swagger em <code class="i">/swagger-ui.html</code></td></tr>
+  </table>
+  <div class="nota"><b>🎤 Fala:</b> “Seguimos o MVC das aulas: o controller só recebe e valida, o service tem as regras, o repository fala com o banco. Os padrões ficam em pacotes próprios — config, factory, strategy — então dá para apontar exatamente onde cada um está.”</div>
+</section>
+
+<!-- ======================================================= 3 -->
+<section id="s3">
+  <h2>3. Modelo de dados</h2> <span class="quem">Erickson</span><span class="tempo">~30 s</span>
+<div class="fluxo">  Genero ◄──┐ generoPai (auto-relacionamento = Composite)
+    │ 1     └──── subgeneros (N)
+    │
+    ▼ N
+  Livro (titulo, isbn único, quantidadeTotal, quantidadeDisponivel)
+    │ 1
+    ▼ N
+  Emprestimo (dataEmprestimo, dataPrevista, dataDevolucao, status ATIVO/DEVOLVIDO, valorMulta)
+    ▲ N
+    │ 1
+  Usuario (nome, email único, tipo ESTUDANTE/PROFESSOR)  ── o tipo decide a Factory e a Strategy</div>
+  <div class="co az"><h4>Fluxo principal</h4><code class="i">POST /emprestimos</code> → valida usuário/livro (404), estoque (409) e limite (409) → baixa 1 exemplar → <code class="i">PATCH /emprestimos/{id}/devolucao</code> → calcula atraso e multa → repõe o exemplar.</div>
+  <div class="nota"><b>🎤 Fala:</b> “São quatro entidades. Repare no Genero apontando para ele mesmo — é a base do Composite. E o tipo do usuário é o que liga a Factory e a Strategy. Agora o Felipe mostra os dois primeiros padrões.”</div>
+</section>
+
+<!-- ======================================================= 4 SINGLETON -->
+<section id="s4">
+  <h2>4. Singleton — configuração do sistema</h2> <span class="quem">Felipe</span><span class="tempo">~1,5 min</span>
+  <div class="grid2">
+    <div class="co vm" style="margin:0"><h4>Problema</h4>Prazo (14 dias), limite (3 livros) e multa (R$ 2,00) eram <b>constantes soltas</b> dentro do <code class="i">EmprestimoService</code>. Mudar uma regra = caçar números pelo código.</div>
+    <div class="co ve" style="margin:0"><h4>Solução</h4><b>Um único objeto de configuração</b>, criado uma vez e compartilhado por toda a aplicação. Imutável (só <code class="i">final</code> e getters), pois é usado por todas as requisições.</div>
+  </div>
+<pre><code><span class="c">// config/ConfiguracoesBiblioteca.java</span>
+<span class="an">@Component</span>   <span class="c">// escopo padrão do Spring = SINGLETON (1 instância por container)</span>
+<span class="k">public class</span> ConfiguracoesBiblioteca {
+    <span class="k">private final int</span> prazoPadraoDias = 14;
+    <span class="k">private final int</span> limiteEmprestimosAtivos = 3;
+    <span class="k">private final</span> BigDecimal multaDiariaPadrao = <span class="k">new</span> BigDecimal(<span class="s">"2.00"</span>);
+
+    <span class="an">@PostConstruct</span>  <span class="c">// roda UMA vez: o log aparece uma única vez no console</span>
+    <span class="k">void</span> logInstancia() { log.info(<span class="s">"ConfiguracoesBiblioteca criada: identityHashCode={}"</span>, System.identityHashCode(<span class="k">this</span>)); }
+
+    <span class="k">public int</span> getPrazoPadraoDias() { <span class="k">return</span> prazoPadraoDias; }   <span class="c">// só getters: imutável</span>
+    <span class="c">// ...</span>
+}</code></pre>
+  <table>
+    <tr><th>Singleton GoF clássico</th><th>No Spring (o que usamos — Aula 10)</th></tr>
+    <tr><td>Construtor <code class="i">private</code> + <code class="i">getInstance()</code> estático</td><td>O container cria o bean uma vez e <b>injeta a mesma instância</b> em todo lugar</td></tr>
+    <tr><td>Acesso global estático: difícil de testar</td><td>Mantém injeção de dependência e testabilidade</td></tr>
+  </table>
+  <div class="co la"><h4>Sem o padrão</h4>Constantes copiadas em vários services → valores divergentes e mudança espalhada. <b>Prova:</b> <code class="i">GET /debug/instancias</code> → <code class="i">"mesmaInstancia": true</code>. <span class="mu">Onde: <code class="i">br.com.biblioteca.config.ConfiguracoesBiblioteca</code></span></div>
+  <div class="nota"><b>🎤 Fala:</b> “No Spring não escrevemos getInstance(): o próprio container garante uma instância só. Provamos com o /debug/instancias — o hash do objeto no controller e no service é o mesmo. E deixamos imutável porque é compartilhado por todas as requisições.”</div>
+</section>
+
+<!-- ======================================================= 5 FACTORY -->
+<section id="s5">
+  <h2>5. Factory — tipos de assinatura</h2> <span class="quem">Felipe</span><span class="tempo">~2 min</span>
+  <div class="grid2">
+    <div class="co vm" style="margin:0"><h4>Problema</h4>Estudante e professor têm <b>prazo e limite diferentes</b>. Sem fábrica, cada service decidiria com <code class="i">if (tipo == PROFESSOR)</code> e faria <code class="i">new</code> por conta própria.</div>
+    <div class="co ve" style="margin:0"><h4>Solução</h4>Classe abstrata <code class="i">Assinatura</code> + duas concretas. <b>Só a fábrica</b> decide qual criar, lendo os valores-base do Singleton.</div>
+  </div>
+<pre><code><span class="c">// factory/AssinaturaFactory.java</span>
+<span class="an">@Component</span>
+<span class="k">public class</span> AssinaturaFactory {
+    <span class="k">private final</span> ConfiguracoesBiblioteca configuracoes;   <span class="c">// Singleton com os valores-base</span>
+
+    <span class="k">public</span> Assinatura criar(TipoUsuario tipo) {
+        <span class="k">int</span> prazoBase = configuracoes.getPrazoPadraoDias();          <span class="c">// 14</span>
+        <span class="k">int</span> limiteBase = configuracoes.getLimiteEmprestimosAtivos(); <span class="c">// 3</span>
+        <span class="k">return switch</span> (tipo) {                                       <span class="c">// Java 21: exaustivo</span>
+            <span class="k">case</span> ESTUDANTE -&gt; <span class="k">new</span> AssinaturaEstudante(prazoBase, limiteBase);  <span class="c">// 14 dias / 3 livros</span>
+            <span class="k">case</span> PROFESSOR -&gt; <span class="k">new</span> AssinaturaProfessor(prazoBase, limiteBase);  <span class="c">// 28 dias / 5 livros</span>
+        };
+    }
+}
+
+<span class="c">// service/EmprestimoService.java — o service só conhece o tipo abstrato</span>
+Assinatura assinatura = assinaturaFactory.criar(usuario.getTipo());
+<span class="k">if</span> (ativos &gt;= assinatura.getLimiteEmprestimosAtivos()) <span class="k">throw new</span> RegraDeNegocioException(...);
+LocalDate dataPrevista = dataEmprestimo.plusDays(assinatura.getPrazoDias());</code></pre>
+<div class="fluxo">           Assinatura (abstrata)  getPrazoDias() · getLimiteEmprestimosAtivos()
+               ┌──────────┴───────────┐
+   AssinaturaEstudante          AssinaturaProfessor
+   14 dias · 3 livros           14×2 = 28 dias · 3+2 = 5 livros</div>
+  <div class="co la"><h4>Sem o padrão</h4><code class="i">new AssinaturaProfessor(...)</code> e <code class="i">if</code> por tipo espalhados em services e controllers; um tipo novo (ex.: FUNCIONARIO) obrigaria a mexer em vários arquivos. <b>Com a fábrica, muda só ela.</b> <span class="mu">Onde: <code class="i">br.com.biblioteca.factory.AssinaturaFactory</code> e <code class="i">model.assinatura</code></span></div>
+  <div class="nota"><b>🎤 Fala:</b> “O service pede ‘a assinatura deste usuário’ e a fábrica decide qual classe criar. O efeito aparece na demonstração: mesmo livro, o professor ganha 28 dias e a estudante 14. Passo para o Haru.”</div>
+</section>
+
+<!-- ======================================================= 6 COMPOSITE -->
+<section id="s6">
+  <h2>6. Composite — gêneros e subgêneros</h2> <span class="quem">Haru</span><span class="tempo">~1,5 min</span>
+  <div class="grid2">
+    <div class="co vm" style="margin:0"><h4>Problema</h4>Gêneros formam uma <b>árvore de profundidade variável</b>: Literatura › Ficção › Fantasia. Uma tabela por nível ou campos fixos (gênero, subgênero) não servem.</div>
+    <div class="co ve" style="margin:0"><h4>Solução</h4>Uma única classe <code class="i">Genero</code> que pode conter outros <code class="i">Genero</code>. <b>Folha e composto são tratados do mesmo jeito</b> (Composite uniforme).</div>
+  </div>
+<pre><code><span class="c">// model/Genero.java</span>
+<span class="an">@ManyToOne</span>(fetch = FetchType.LAZY) <span class="an">@JoinColumn</span>(name = <span class="s">"genero_pai_id"</span>)
+<span class="k">private</span> Genero generoPai;                              <span class="c">// filho → pai</span>
+
+<span class="an">@OneToMany</span>(mappedBy = <span class="s">"generoPai"</span>)
+<span class="k">private</span> List&lt;Genero&gt; subgeneros = <span class="k">new</span> ArrayList&lt;&gt;();   <span class="c">// pai → filhos (mesmo tipo!)</span>
+
+<span class="k">public boolean</span> ehFolha() { <span class="k">return</span> subgeneros.isEmpty(); }
+
+<span class="c">// service/GeneroService.java — 1 SELECT só e montagem RECURSIVA da árvore</span>
+<span class="k">private</span> GeneroArvoreDTO montarArvore(Genero genero, List&lt;Genero&gt; todos) {
+    List&lt;GeneroArvoreDTO&gt; filhos = todos.stream()
+            .filter(g -&gt; g.getGeneroPai() != <span class="k">null</span> &amp;&amp; g.getGeneroPai().getId().equals(genero.getId()))
+            .map(g -&gt; montarArvore(g, todos))     <span class="c">// recursão: cada filho monta sua subárvore</span>
+            .toList();
+    <span class="k">return new</span> GeneroArvoreDTO(genero.getId(), genero.getNome(), genero.getDescricao(), filhos.isEmpty(), filhos);
+}</code></pre>
+<div class="fluxo">GET /generos/arvore
+Literatura      (folha: false)
+└── Ficção      (folha: false)
+    └── Fantasia (folha: true)
+Tecnologia      (folha: true)</div>
+  <div class="co la"><h4>Sem o padrão</h4>Colunas fixas <code class="i">genero</code>/<code class="i">subgenero</code> limitam a 2 níveis; ou um <code class="i">if</code> para “é folha?” em todo código que percorre o acervo. <span class="mu">Onde: <code class="i">br.com.biblioteca.model.Genero</code>, <code class="i">GeneroService.arvore()</code>, <code class="i">GeneroArvoreDTO</code></span></div>
+  <div class="nota"><b>🎤 Fala:</b> “Um gênero pode ter subgêneros, que podem ter subgêneros. A mesma classe faz os dois papéis. Buscamos tudo em um SELECT só e montamos a árvore com recursão — evitando o problema N+1 que vimos na Aula 11.”</div>
+</section>
+
+<!-- ======================================================= 7 STRATEGY -->
+<section id="s7">
+  <h2>7. Strategy — multa por tipo de usuário</h2> <span class="quem">Haru</span><span class="tempo">~1,5 min</span>
+  <div class="grid2">
+    <div class="co vm" style="margin:0"><h4>Problema</h4>Toda devolução atrasada usava a <b>mesma conta</b> (<code class="i">dias × 2,00</code>). Regra por tipo viraria <code class="i">if/else</code> crescendo dentro do service.</div>
+    <div class="co ve" style="margin:0"><h4>Solução</h4>Uma <b>família de algoritmos</b> atrás da mesma interface. Cada estratégia é um bean com o <b>nome do tipo</b>; o Spring injeta todas num <code class="i">Map</code>.</div>
+  </div>
+<pre><code><span class="c">// strategy/MultaStrategy.java</span>
+<span class="k">public interface</span> MultaStrategy { BigDecimal calcular(<span class="k">long</span> diasAtraso); }
+
+<span class="an">@Component</span>(<span class="s">"ESTUDANTE"</span>) <span class="k">class</span> MultaEstudanteStrategy <span class="k">implements</span> MultaStrategy { <span class="c">/* dias × 2,00 (Singleton) */</span> }
+<span class="an">@Component</span>(<span class="s">"PROFESSOR"</span>) <span class="k">class</span> MultaProfessorStrategy <span class="k">implements</span> MultaStrategy { <span class="c">/* dias × 1,00 (metade) */</span> }
+
+<span class="c">// strategy/CalculadoraMulta.java — o CONTEXTO</span>
+<span class="an">@Component</span>
+<span class="k">public class</span> CalculadoraMulta {
+    <span class="k">private final</span> Map&lt;String, MultaStrategy&gt; estrategias;  <span class="c">// {"ESTUDANTE"→..., "PROFESSOR"→...} injetado pelo Spring</span>
+
+    <span class="k">public</span> BigDecimal calcular(String tipo, <span class="k">long</span> diasAtraso) {
+        <span class="k">return</span> estrategiaPara(tipo).calcular(diasAtraso);    <span class="c">// sem if/switch</span>
+    }
+}
+
+<span class="c">// service/EmprestimoService.devolver()</span>
+BigDecimal valorMulta = calculadoraMulta.calcular(emprestimo.getUsuario().getTipo().name(), diasAtraso);</code></pre>
+  <table>
+    <tr><th>Mesma entrada: 5 dias de atraso</th><th>Estratégia</th><th>Multa</th></tr>
+    <tr><td>Ana (ESTUDANTE)</td><td><code class="i">MultaEstudanteStrategy</code></td><td><b>R$ 10,00</b></td></tr>
+    <tr><td>Carlos (PROFESSOR)</td><td><code class="i">MultaProfessorStrategy</code></td><td><b>R$ 5,00</b></td></tr>
+  </table>
+  <div class="co la"><h4>Sem o padrão</h4>Um <code class="i">if/else</code> por tipo dentro do service, que cresce a cada regra nova. Com Strategy, um tipo novo = <b>uma classe nova</b> com <code class="i">@Component("NOVO")</code>, sem tocar no que existe (Open-Closed). <span class="mu">Onde: <code class="i">br.com.biblioteca.strategy</code></span></div>
+  <div class="nota"><b>🎤 Fala:</b> “A Factory decide qual objeto criar; a Strategy decide qual comportamento executar. Mesma quantidade de dias, conta diferente — e nenhum if no service.”</div>
+</section>
+
+<!-- ======================================================= 8 PADRÕES JUNTOS -->
+<section id="s8">
+  <h2>8. Os quatro padrões no mesmo fluxo</h2> <span class="quem">Haru</span><span class="tempo">~30 s</span>
+<div class="fluxo">Livro "Clean Code" está no gênero Tecnologia ─────────────────────────────► COMPOSITE (árvore de gêneros)
+
+POST /emprestimos  (Carlos, PROFESSOR)
+   EmprestimoService
+     ├─ assinaturaFactory.criar(PROFESSOR) ──► AssinaturaProfessor ────────────► FACTORY
+     │     └─ lê prazo 14 e limite 3 de ConfiguracoesBiblioteca ──────────────► SINGLETON
+     ├─ limite 5? ok    estoque? ok (5 → 4)
+     └─ dataPrevista = retirada + 28 dias
+
+PATCH /emprestimos/2/devolucao  (5 dias de atraso)
+   EmprestimoService
+     └─ calculadoraMulta.calcular("PROFESSOR", 5) ──► MultaProfessorStrategy ──► STRATEGY
+            └─ diária 2,00 vem do Singleton × 0,5 × 5 dias = R$ 5,00</div>
+  <table>
+    <tr><th>Padrão</th><th>Requisito da Opção B</th><th>Onde</th><th>Prova</th></tr>
+    <tr><td><b>Singleton</b></td><td>Configuração (prazos, limites)</td><td><code class="i">config/ConfiguracoesBiblioteca</code></td><td><code class="i">/debug/instancias</code></td></tr>
+    <tr><td><b>Factory</b></td><td>Tipos de assinatura</td><td><code class="i">factory/AssinaturaFactory</code></td><td>28 × 14 dias</td></tr>
+    <tr><td><b>Composite</b></td><td>Gêneros e subgêneros</td><td><code class="i">model/Genero</code></td><td><code class="i">/generos/arvore</code></td></tr>
+    <tr><td><b>Strategy</b></td><td>Multa por tipo de usuário</td><td><code class="i">strategy/CalculadoraMulta</code></td><td>R$ 5 × R$ 10</td></tr>
+  </table>
+  <div class="nota"><b>🎤 Fala:</b> “Os padrões não estão soltos: um único empréstimo passa pelos quatro. A Larissa vai mostrar isso rodando.”</div>
+</section>
+
+<!-- ======================================================= 9 DEMO -->
+<section id="s9">
+  <h2>9. Demonstração ao vivo</h2> <span class="quem">Larissa</span><span class="tempo">~2,5 min</span>
+  <div class="co az"><h4>Antes da aula (não conta no tempo)</h4>
+  1) <code class="i">.\mvnw.cmd spring-boot:run</code> &nbsp; 2) No Insomnia, pasta <b>“0 - AV2 Demonstracao”</b>, rodar <b>P1 a P7</b> (preparo: 4 gêneros, Ana, Carlos e o livro Clean Code). Se o servidor reiniciar, rodar P1–P7 de novo (o banco H2 é em memória).</div>
+  <table>
+    <tr><th>#</th><th>Requisição (pasta “0 - AV2 Demonstracao”)</th><th>O que mostrar</th><th>Padrão</th></tr>
+    <tr><td>D1</td><td><code class="i">GET /generos/arvore</code></td><td>Literatura › Ficção › Fantasia, <code class="i">folha: true/false</code></td><td>Composite</td></tr>
+    <tr><td>D2</td><td><code class="i">GET /debug/instancias</code></td><td>hashes iguais, <code class="i">mesmaInstancia: true</code></td><td>Singleton</td></tr>
+    <tr><td>D3</td><td><code class="i">GET /assinaturas</code></td><td><code class="i">AssinaturaEstudante</code> 14/3 · <code class="i">AssinaturaProfessor</code> 28/5</td><td>Factory</td></tr>
+    <tr><td>D4</td><td><code class="i">POST /emprestimos</code> Ana, 01/11</td><td><code class="i">dataPrevista: 2026-11-15</code> (14 dias)</td><td>Factory</td></tr>
+    <tr><td>D5</td><td><code class="i">POST /emprestimos</code> Carlos, 01/10</td><td><code class="i">dataPrevista: 2026-10-29</code> (28 dias)</td><td>Factory</td></tr>
+    <tr><td>D6</td><td><code class="i">GET /livros/1</code></td><td>estoque disponível <b>5 → 3</b></td><td>regra de estoque</td></tr>
+    <tr><td>D7</td><td><code class="i">PATCH /emprestimos/1/devolucao</code> 20/11</td><td>Ana: 5 dias → <b>R$ 10,00</b></td><td>Strategy</td></tr>
+    <tr><td>D8</td><td><code class="i">PATCH /emprestimos/2/devolucao</code> 03/11</td><td>Carlos: 5 dias → <b>R$ 5,00</b></td><td>Strategy</td></tr>
+    <tr><td>D9</td><td><code class="i">PATCH /emprestimos/1/devolucao</code> de novo</td><td><b>409</b> <code class="i">{"erro":"regra_de_negocio","mensagem":"Emprestimo ja foi devolvido"}</code></td><td>erros centralizados</td></tr>
+    <tr><td>D10</td><td><code class="i">GET /livros/1</code></td><td>estoque voltou para <b>5</b></td><td>regra de estoque</td></tr>
+  </table>
+  <div class="co la"><h4>Se o tempo apertar</h4>Faça só D1, D2, D3, D7 e D8: cobrem os 4 padrões em ~1 min. Alternativa ao Insomnia: <code class="i">http://localhost:8081/swagger-ui.html</code> → <b>Try it out</b>.</div>
+  <div class="nota"><b>🎤 Fala (D4/D5):</b> “O <code class="i">diasAtraso</code> que aparece no empréstimo ainda ativo é calculado até hoje; a multa só é gravada na devolução.” &nbsp; <b>(D7/D8):</b> “Mesmos 5 dias de atraso, multas diferentes: é a Strategy.”</div>
+</section>
+
+<!-- ======================================================= 10 FECHAMENTO -->
+<section id="s10">
+  <h2>10. Fechamento</h2> <span class="quem">Larissa</span><span class="tempo">~30 s</span>
+  <div class="grid2">
+    <div class="card"><h4>Lições aprendidas</h4><ul>
+      <li><b>No Spring, Singleton é escopo do bean</b>, não <code class="i">getInstance()</code></li>
+      <li><b>Factory cria, Strategy se comporta</b>: os dois convivem no mesmo empréstimo</li>
+      <li><code class="i">Map&lt;String, Strategy&gt;</code> injetado elimina <code class="i">if/switch</code> (Open-Closed)</li>
+      <li>Composite + 1 SELECT + recursão evita N+1</li>
+      <li>Erros centralizados (<code class="i">@RestControllerAdvice</code>) deixam a API explicativa</li></ul></div>
+    <div class="card"><h4>Próximos passos</h4><ul>
+      <li>Flyway: tabelas e dados iniciais versionados (Aula 13)</li>
+      <li>Spring Security + JWT: login e rotas protegidas (Aulas 14–15)</li>
+      <li>Frontend React consumindo a API (Aulas 17–20)</li>
+      <li>Rotas versionadas em <code class="i">/api/v1</code></li></ul></div>
+  </div>
+  <div class="co ve"><h4>Entregáveis</h4>Código no repositório Git · <code class="i">README.md</code> · Swagger em <code class="i">/swagger-ui.html</code> · <code class="i">docs/BiblioTech-Documentacao</code> (passo a passo com a aula de referência de cada etapa) · coleção Insomnia · 11 testes automatizados.</div>
+  <p style="text-align:center;font-size:1.3rem;margin-top:1.5rem"><b>Obrigado! Perguntas?</b></p>
+</section>
+
+<!-- ======================================================= APOIO SABATINA -->
+<section id="a1">
+  <h2>A1. Apoio para a sabatina (não projetar) — os 4 padrões</h2> <span class="quem">Todos</span>
+  <p class="mu">A Aula 16 avisa: o professor pergunta a <b>qualquer membro</b> sobre <b>qualquer padrão</b>, aprofundando um nível. Estudem todas.</p>
+  <table>
+    <tr><th>Pergunta provável</th><th>Resposta curta</th></tr>
+    <tr><td>Por que não usar <code class="i">static final</code> em vez do Singleton?</td><td>Constantes estáticas espalham os valores e não podem ser injetadas nem trocadas em teste. O bean é único, injetável e centraliza tudo; Factory e Strategy leem dele.</td></tr>
+    <tr><td>Por que não escreveram <code class="i">getInstance()</code>?</td><td>No Spring o container já garante 1 instância por contexto (escopo singleton). Singleton manual quebra a injeção de dependência e dificulta testes (Aula 10).</td></tr>
+    <tr><td>O Singleton é thread-safe?</td><td>Sim: é imutável (só campos <code class="i">final</code>, sem setters). Estado mutável compartilhado entre requisições seria corrida de dados.</td></tr>
+    <tr><td>Como provam que é uma instância só?</td><td><code class="i">/debug/instancias</code> compara o <code class="i">identityHashCode</code> no controller e no service; o teste <code class="i">SingletonConfiguracoesTest</code> usa <code class="i">assertSame</code>; o log <code class="i">@PostConstruct</code> aparece 1 vez.</td></tr>
+    <tr><td>E se aparecer <code class="i">@Scope("prototype")</code>?</td><td>Cada injeção ganharia um objeto novo: <code class="i">mesmaInstancia</code> viraria <code class="i">false</code>.</td></tr>
+    <tr><td>Qual a diferença entre Factory e Strategy?</td><td>Factory decide <b>qual objeto criar</b> (a assinatura); Strategy decide <b>qual algoritmo executar</b> (o cálculo da multa).</td></tr>
+    <tr><td>Como adicionar um tipo FUNCIONARIO?</td><td>Valor novo no enum <code class="i">TipoUsuario</code>; o <code class="i">switch</code> da Factory deixa de compilar até tratar o caso (exaustivo) → criar <code class="i">AssinaturaFuncionario</code>; criar <code class="i">@Component("FUNCIONARIO")</code> de multa. Service e controllers não mudam.</td></tr>
+    <tr><td>Por que a assinatura não é tabela no banco?</td><td>É um value object derivado do <code class="i">tipo</code> do usuário (como o cupom da Aula 10): o banco guarda só o tipo e a fábrica recria a assinatura.</td></tr>
+    <tr><td>Como o Spring monta o <code class="i">Map</code> da Strategy?</td><td>Injeta todos os beans que implementam <code class="i">MultaStrategy</code>, com a chave = nome do bean (<code class="i">@Component("ESTUDANTE")</code>).</td></tr>
+    <tr><td>E um tipo sem estratégia?</td><td><code class="i">CalculadoraMulta</code> lança <code class="i">ResourceNotFoundException</code> → 404 <code class="i">"Estrategia de multa invalida"</code>.</td></tr>
+    <tr><td>Por que o Composite não dá loop infinito?</td><td><code class="i">adicionarSubgenero</code> recusa o próprio gênero como filho; a recursão para nas folhas (sem filhos).</td></tr>
+    <tr><td>Por que a árvore usa 1 SELECT só?</td><td><code class="i">findAll()</code> uma vez e montagem em memória; navegar <code class="i">subgeneros</code> (LAZY) nó a nó geraria N+1 consultas.</td></tr>
+  </table>
+</section>
+
+<section id="a2">
+  <h2>A2. Apoio para a sabatina (não projetar) — projeto e Spring</h2> <span class="quem">Todos</span>
+  <table>
+    <tr><th>Pergunta provável</th><th>Resposta curta</th></tr>
+    <tr><td>Por que DTO e não a entidade no controller?</td><td>Controla o que entra e sai (o cliente não manda <code class="i">id</code> nem estoque), evita recursão no JSON (<code class="i">Genero</code>↔<code class="i">subgeneros</code>) e o <code class="i">LazyInitializationException</code> (Aula 08).</td></tr>
+    <tr><td>Onde ficam as regras de negócio?</td><td>Nos services. Controller só recebe, valida (<code class="i">@Valid</code>) e repassa.</td></tr>
+    <tr><td>Como a API trata erros?</td><td>Services lançam exceções do domínio; o <code class="i">ApiErrorHandler</code> (<code class="i">@RestControllerAdvice</code>) converte: 404 <code class="i">nao_encontrado</code>, 409 <code class="i">regra_de_negocio</code>, 400 <code class="i">validacao</code>/<code class="i">json_invalido</code>/<code class="i">parametro_invalido</code>/<code class="i">requisicao_invalida</code>.</td></tr>
+    <tr><td>O que garante o estoque?</td><td>No empréstimo: <code class="i">quantidadeDisponivel &gt; 0</code> senão 409, depois −1; na devolução +1. Tudo em <code class="i">@Transactional</code>.</td></tr>
+    <tr><td>Por que <code class="i">BigDecimal</code> na multa?</td><td><code class="i">double</code> tem erro de arredondamento; dinheiro usa <code class="i">BigDecimal</code> com escala 2.</td></tr>
+    <tr><td>Por que H2 e <code class="i">ddl-auto=update</code>?</td><td>Banco em memória para desenvolvimento; as tabelas nascem das <code class="i">@Entity</code>. Próximo passo é Flyway (Aula 13), com migrações versionadas.</td></tr>
+    <tr><td>Como testaram?</td><td>11 testes JUnit + MockMvc (cada um com banco H2 próprio) e 60 requisições na coleção do Insomnia; Swagger em <code class="i">/swagger-ui.html</code>.</td></tr>
+    <tr><td>Por que o <code class="i">/debug</code> ainda existe se a Aula 12 manda remover?</td><td>Decisão consciente: é a prova ao vivo do Singleton exigida na AV2. Está isolado no grupo “Diagnostico” e será removido depois; a prova permanece no <code class="i">SingletonConfiguracoesTest</code>.</td></tr>
+    <tr><td>Por que não tem login?</td><td>A AV2 exige os 4 padrões, um fluxo ponta a ponta, banco e MVC. Security/JWT (Aulas 14–15) são o próximo passo.</td></tr>
+  </table>
+  <div class="co pu"><h4>Checklist da Aula 16</h4>
+  ☐ Aplicação informada ao professor (Opção B — BiblioTech) · ☐ Sobe limpo com <code class="i">./mvnw spring-boot:run</code> · ☐ 4 padrões identificáveis · ☐ Fluxo ponta a ponta testado · ☐ Slides com o código dos 4 padrões · ☐ Todos ensaiaram (cronômetro: 12 min) · ☐ Vídeo de backup (opcional, até 2 min) · ☐ Slides + link do repositório enviados até o início da aula</div>
+</section>
+
+<footer>BiblioTech · Seminário GoF + Mini-Projeto (AV2) · Desenvolvimento para Servidores II · 5º Semestre / 2026</footer>
+</div>
+
+<div class="contador" id="contador"></div>
+<div class="toolbar">
+  <button class="sec" id="btnNotas" title="Mostrar/ocultar notas de fala (N)" style="display:none">🎤 Notas</button>
+  <button id="btnModo" title="Modo apresentação (Esc para sair)">▶ Apresentar</button>
+</div>
+
+<script>
+// Botão "Copiar" em cada bloco de código (igual aos arquivos das aulas)
+document.querySelectorAll('pre').forEach(function (pre) {
+  var b = document.createElement('button');
+  b.className = 'copy-btn'; b.textContent = 'Copiar';
+  b.addEventListener('click', function () {
+    var txt = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+    navigator.clipboard.writeText(txt).then(function () {
+      b.textContent = 'Copiado!'; b.classList.add('ok');
+      setTimeout(function () { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1500);
+    });
+  });
+  pre.appendChild(b);
+});
+
+// Modo apresentação: cada <section> (exceto o índice) vira um slide
+var slides = Array.prototype.slice.call(document.querySelectorAll('section:not(.indice)'));
+var atual = 0;
+var body = document.body;
+var btnModo = document.getElementById('btnModo');
+var btnNotas = document.getElementById('btnNotas');
+var contador = document.getElementById('contador');
+
+function mostrar(i) {
+  atual = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach(function (s, k) { s.classList.toggle('ativo', k === atual); });
+  slides[atual].scrollTop = 0;
+  // Rótulo igual ao número do título: capa, 1 a 10, A1 e A2 (apoio da sabatina)
+  var id = slides[atual].id || '';
+  var rotulo = id === '' ? 'Capa' : (id.charAt(0) === 'a' ? 'Apoio ' + id.toUpperCase() : 'Slide ' + id.slice(1) + ' de 10');
+  contador.textContent = rotulo + '   ·   ← → navegar   ·   N notas   ·   F tela cheia   ·   Esc sair';
+}
+// Posição do slide pelo id da seção ("s4", "a1"...); a capa é a posição 0
+function posicaoDe(id) {
+  for (var k = 0; k < slides.length; k++) { if (slides[k].id === id) return k; }
+  return 0;
+}
+function entrar() {
+  body.classList.add('slides', 'sem-notas');
+  btnModo.textContent = '✕ Sair'; btnNotas.style.display = '';
+  mostrar(atual);
+}
+function sair() {
+  body.classList.remove('slides');
+  btnModo.textContent = '▶ Apresentar'; btnNotas.style.display = 'none';
+  slides.forEach(function (s) { s.classList.remove('ativo'); });
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+btnModo.addEventListener('click', function () { body.classList.contains('slides') ? sair() : entrar(); });
+btnNotas.addEventListener('click', function () { body.classList.toggle('sem-notas'); });
+
+// Atalho para ensaiar: abrir o arquivo com #slide=N entra no modo apresentação no slide N
+// (bibliotech.html#slide=0 = capa, #slide=4 = Singleton, #slide=A1 = apoio da sabatina)
+var m = location.hash.match(/slide=(A?\d+)/i);
+if (m) {
+  var alvo = m[1].toUpperCase();
+  atual = alvo === '0' ? 0 : posicaoDe(alvo.charAt(0) === 'A' ? 'a' + alvo.slice(1) : 's' + alvo);
+  entrar();
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!body.classList.contains('slides')) return;
+  if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
+  else if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
+  else if (e.key === 'Home') mostrar(0);
+  else if (e.key === 'End') mostrar(slides.length - 1);
+  else if (e.key === 'Escape') sair();
+  else if (e.key === 'n' || e.key === 'N') body.classList.toggle('sem-notas');
+  else if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+  }
+});
+</script>
+</body>
+</html>

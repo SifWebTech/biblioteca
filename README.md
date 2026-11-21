@@ -93,6 +93,10 @@ src/main/java/br/com/biblioteca/
 └── strategy/     MultaStrategy, MultaEstudanteStrategy, MultaProfessorStrategy, CalculadoraMulta
 ```
 
+## Apresentação (AV2)
+
+Slides do seminário em `bibliotech.html` (abrir no navegador → **▶ Apresentar**). A demonstração ao vivo está na pasta **"0 - AV2 Demonstracao"** do Insomnia (rodar sozinha, com o servidor recém-ligado: P1–P7 preparo, D1–D10 demonstração).
+
 ## Documentação
 
 Passo a passo completo de cada etapa, com aula de referência, código comentado, testes e roteiro da apresentação: `docs/BiblioTech-Documentacao.md` (e `.docx`).
