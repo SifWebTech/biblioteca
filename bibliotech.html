@@ -5,495 +5,1184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BiblioTech — Seminário GoF (AV2)</title>
 <style>
+/* =====================================================================
+   Visual igual ao dos arquivos das aulas (aula-XX.html) — 100% offline
+   ===================================================================== */
 :root{--v:#16a34a;--a:#2563eb;--l:#f97316;--r:#dc2626;--p:#7c3aed;--bg:#f1f5f9;--cd:#0f172a;--ct:#e2e8f0;--bd:#e2e8f0;--mu:#64748b}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#1e293b;line-height:1.7}
-.wrap{max-width:1000px;margin:0 auto;padding:0 1rem 4rem}
-header{text-align:center;background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;padding:2.5rem 1rem 2rem;margin-bottom:1.5rem}
-header h1{margin:0 0 .4rem;font-size:2rem;max-width:1000px;margin-inline:auto}header p{margin:.2rem auto;max-width:1000px;color:#ddd6fe}
-.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:.15rem .7rem;font-size:.78rem;margin:.6rem .3rem 0 0}
-section{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:1.3rem 1.6rem;margin-top:1.3rem}
-h2{font-size:1.3rem;border-bottom:3px solid var(--p);display:inline-block;padding-bottom:.2rem;margin-top:0}
-h3{font-size:1.05rem;margin-top:1.4rem}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}
-th,td{border:1px solid var(--bd);padding:.5rem .65rem;text-align:left;vertical-align:top}
-th{background:#f8fafc}
-pre{background:var(--cd);color:var(--ct);border-radius:10px;padding:1rem 1.2rem;overflow-x:auto;font-size:.84rem;line-height:1.55;position:relative}
-code.i{background:#e2e8f0;border-radius:5px;padding:.1rem .35rem;font-size:.88em}
-.co{border-left:5px solid;border-radius:8px;padding:.85rem 1rem;margin:1rem 0;font-size:.95rem}
-.co h4{margin:0 0 .35rem;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:#1e293b;line-height:1.6;overflow:hidden}
+button{font-family:inherit}
+
+/* ---------- Palco 16:9 (1280x720) escalado para qualquer tela ---------- */
+.viewport{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.canvas{width:1280px;height:720px;flex-shrink:0;position:relative;overflow:hidden;transform-origin:center center;background:var(--bg);box-shadow:0 18px 40px -12px #0f172a55}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.anima{animation:entra .3s ease-out both;width:100%;height:100%}
+
+/* ---------- Estrutura de um slide (mesmas peças das aulas) ---------- */
+.sl{width:100%;height:100%;padding:34px 48px 26px;display:flex;flex-direction:column}
+.sl-card{flex:1;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:24px 30px;display:flex;flex-direction:column;min-height:0}
+.sl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sl h2{font-size:30px;line-height:1.2;margin:0;border-bottom:4px solid var(--p);display:inline-block;padding-bottom:4px}
+.sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+.quem{display:inline-block;background:#f5f3ff;color:var(--p);border:1px solid #ddd6fe;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.tempo{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.num{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700;background:#e2e8f0;color:#334155;border-radius:8px;padding:3px 9px}
+.sl-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:14px}
+.sl-foot{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;padding-top:10px}
+.cols{display:grid;gap:18px;align-items:start}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.c-4-8{grid-template-columns:4fr 8fr}.c-5-7{grid-template-columns:5fr 7fr}.c-7-5{grid-template-columns:7fr 5fr}
+.stack{display:flex;flex-direction:column;gap:12px}
+.co{border-left:6px solid;border-radius:10px;padding:12px 16px;font-size:16px;line-height:1.45}
+.co h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 .az{border-color:var(--a);background:#eff6ff}.la{border-color:var(--l);background:#fff7ed}.ve{border-color:var(--v);background:#f0fdf4}.vm{border-color:var(--r);background:#fef2f2}.pu{border-color:var(--p);background:#f5f3ff}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1rem 0}
-.card{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;padding:1rem 1.1rem}
-.card h4{margin:0 0 .4rem;font-size:.98rem;color:var(--p)}
-.card ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem}
-.card li{margin:.2rem 0}
-.mu{color:var(--mu);font-size:.9rem}
-footer{margin-top:2rem;text-align:center;color:var(--mu);font-size:.85rem}
-.copy-btn{position:absolute;top:.5rem;right:.5rem;background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:.15rem .6rem;font-size:.72rem;cursor:pointer;opacity:.55;transition:opacity .15s,background .15s;font-family:inherit}
-.copy-btn:hover{opacity:1;background:#475569}
-.copy-btn.ok{background:var(--v);border-color:var(--v);color:#fff;opacity:1}
+.az h4{color:var(--a)}.la h4{color:#c2410c}.ve h4{color:var(--v)}.vm h4{color:var(--r)}.pu h4{color:var(--p)}
+.card{background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:17px;color:var(--p)}
+.card ul{margin:4px 0 0;padding-left:20px;font-size:15px}.card li{margin:3px 0}
+.big{font-size:40px;font-weight:800;line-height:1.1}
+.i{font-family:ui-monospace,Consolas,monospace;background:#e2e8f0;border-radius:5px;padding:1px 6px;font-size:.86em}
+pre.code{margin:0;background:var(--cd);color:var(--ct);border-radius:12px;padding:16px 20px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.58;white-space:pre;overflow:hidden}
+.code .k{color:#c4b5fd}.code .s{color:#86efac}.code .c{color:#94a3b8;font-style:italic}.code .a{color:#fbbf24}.code .n{color:#fca5a5}
+.fluxo{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:14px 18px;white-space:pre;line-height:1.55;margin:0}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+table.t th{background:#f8fafc}
+.tag{display:inline-block;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.t-sg{background:#2563eb}.t-fa{background:#7c3aed}.t-co{background:#16a34a}.t-st{background:#f97316}.t-re{background:#64748b}.t-er{background:#dc2626}
 
-/* ---------- específicos desta apresentação ---------- */
-.quem{display:inline-block;background:#f5f3ff;color:var(--p);border:1px solid #ddd6fe;border-radius:999px;padding:.1rem .7rem;font-size:.8rem;font-weight:600;margin-left:.5rem;vertical-align:middle}
-.tempo{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:600;margin-left:.3rem;vertical-align:middle}
-.k{color:#c4b5fd}.s{color:#86efac}.c{color:#94a3b8;font-style:italic}.an{color:#fbbf24}
-.fluxo{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:1rem;white-space:pre;overflow-x:auto;line-height:1.5}
-.nota{border-left:5px solid #94a3b8;background:#f8fafc;border-radius:8px;padding:.7rem 1rem;margin:1rem 0;font-size:.9rem;color:#334155}
-.nota b{color:#475569}
-.toolbar{position:fixed;right:1rem;bottom:1rem;display:flex;gap:.5rem;z-index:20}
-.toolbar button{background:var(--p);color:#fff;border:0;border-radius:999px;padding:.55rem 1rem;font-size:.85rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px #7c3aed55;font-family:inherit}
-.toolbar button.sec{background:#334155;box-shadow:none}
-.contador{display:none}
-.indice a{color:var(--p);text-decoration:none}.indice a:hover{text-decoration:underline}
-.indice ol{columns:2;column-gap:2rem;margin:.3rem 0}
+/* Capa e encerramento: o cabeçalho em degradê das aulas */
+.capa{width:100%;height:100%;background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px}
+.capa h1{font-size:84px;margin:0 0 6px;line-height:1}
+.capa p{color:#ddd6fe;margin:6px 0;font-size:24px}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:6px 16px;font-size:16px;margin:6px 4px 0}
 
-/* ---------- MODO APRESENTAÇÃO: um bloco por tela ---------- */
-body.slides{background:#0f172a;overflow:hidden}
-body.slides header,body.slides footer,body.slides .indice{display:none}
-body.slides .wrap{max-width:none;padding:0}
-body.slides section{display:none;position:fixed;inset:0;margin:0;border-radius:0;border:0;padding:2.2rem 4vw 3.5rem;overflow-y:auto;font-size:1.12rem}
-body.slides section.ativo{display:block}
-body.slides section h2{font-size:1.9rem}
-body.slides pre{font-size:.95rem}
-body.slides table{font-size:1rem}
-body.slides.sem-notas .nota{display:none}
-body.slides .contador{display:block;position:fixed;left:1rem;bottom:1rem;color:#475569;background:#f1f5f9ee;border:1px solid #cbd5e1;border-radius:999px;padding:.3rem .9rem;font-size:.8rem;z-index:20}
-body.slides .capa{background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:none;text-align:center;padding-top:14vh}
-body.slides .capa.ativo{display:block}
-body.slides .capa h2{border:0;font-size:3rem;color:#fff}
-.capa .sub{color:#ddd6fe;font-size:1.2rem}
-.capa .equipe{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-.capa .equipe span{background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:.5rem 1rem;font-size:.95rem}
-section.capa{display:none}
-body.slides section.capa.ativo{display:block}
-@media print{.toolbar,.copy-btn{display:none}section{break-inside:avoid}}
+/* =====================================================================
+   TELA 1 — NOTEBOOK (painel do apresentador)
+   ===================================================================== */
+#notebook{height:100%;display:flex;flex-direction:column}
+.topo{background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;flex-shrink:0}
+.topo .marca{font-weight:800;font-size:17px}
+.topo .marca small{font-weight:500;color:#ddd6fe;font-size:12px;margin-left:8px}
+.topo .grupo{display:flex;align-items:center;gap:8px}
+.btn{border:1px solid #ffffff44;background:#ffffff1f;color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{background:#ffffff33}
+.btn.prim{background:#fff;color:#5b21b6;border-color:#fff}
+.btn.prim:hover{background:#ede9fe}
+.status{font-size:12px;border-radius:999px;padding:4px 10px;border:1px solid #ffffff44;background:#ffffff14}
+.status.on{background:#16a34a;border-color:#16a34a}
+.relogio{display:flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:12px;padding:4px 10px}
+.relogio b{font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:.04em}
+.relogio .meta{font-size:12px;color:#ddd6fe}
+.ritmo{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#ffffff26}
+.ritmo.ok{background:#16a34a}.ritmo.atr{background:#dc2626}.ritmo.adi{background:#2563eb}
+.mini{border:0;background:transparent;color:#fff;cursor:pointer;font-size:15px;padding:2px 4px}
+
+.meio{flex:1;display:flex;min-height:0}
+.palco{flex:1;padding:16px;min-width:0;display:flex}
+.lado{width:430px;flex-shrink:0;border-left:1px solid var(--bd);background:#fff;display:flex;flex-direction:column;min-height:0}
+.lado .bloco{padding:12px 14px;border-bottom:1px solid var(--bd)}
+.lado h5{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.apres{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.apres .nome{font-weight:700}
+.apres .blk{font-size:12px;color:var(--mu)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
+.kpis div{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:4px}
+.kpis small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.kpis b{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.kpis b.estourou{color:var(--r)}
+.prox{height:170px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;background:#e2e8f0}
+.prox:hover{outline:2px solid var(--p)}
+.prox .fim{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#f8fafc;color:var(--mu);font-size:14px;text-align:center;padding:10px}
+.abas{display:flex;gap:6px;align-items:center}
+.aba{border:1px solid var(--bd);background:#f8fafc;color:#334155;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.aba.ativa{background:var(--p);border-color:var(--p);color:#fff}
+.fonte{margin-left:auto;display:flex;gap:4px}
+.fonte button{border:1px solid var(--bd);background:#f8fafc;border-radius:6px;font-size:12px;cursor:pointer;padding:2px 7px}
+.notas{flex:1;overflow-y:auto;padding:12px 14px;font-size:15px;line-height:1.5}
+.notas .n{background:#f8fafc;border:1px solid var(--bd);border-left:4px solid var(--p);border-radius:8px;padding:9px 11px;margin-bottom:9px}
+.notas .n strong{color:#5b21b6}
+.notas code{font-family:ui-monospace,Consolas,monospace;background:#e2e8f0;border-radius:4px;padding:0 4px;font-size:.88em}
+
+.rodape{flex-shrink:0;background:#fff;border-top:1px solid var(--bd);display:flex;align-items:center;gap:14px;padding:8px 16px}
+.nav{border:1px solid var(--bd);background:#f8fafc;color:#1e293b;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.nav.prox-btn{background:var(--p);border-color:var(--p);color:#fff}
+.nav:disabled{opacity:.4;cursor:default}
+.prog{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.prog .info{display:flex;justify-content:space-between;font-size:13px}
+.prog .info b{color:var(--p);font-family:ui-monospace,Consolas,monospace}
+.barra{display:flex;gap:2px;height:8px}
+.barra button{border:0;border-radius:4px;cursor:pointer;padding:0}
+.atalhos{font-size:12px;color:var(--mu)}
+
+/* Grade de miniaturas */
+#grade{position:fixed;inset:0;background:#0f172acc;display:none;z-index:40;padding:24px;overflow-y:auto}
+#grade .caixa{max-width:1200px;margin:0 auto;background:var(--bg);border-radius:14px;padding:18px}
+#grade .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#grade .lista{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#grade .item{background:#fff;border:2px solid var(--bd);border-radius:10px;padding:8px;cursor:pointer}
+#grade .item.atual{border-color:var(--p)}
+#grade .thumb{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;position:relative}
+#grade .thumb>div{width:1280px;height:720px;transform-origin:top left;position:absolute;top:0;left:0}
+#grade .leg{font-size:12px;font-weight:600;margin-top:6px;display:flex;justify-content:space-between;gap:6px}
+
+/* Aviso rápido (toast) */
+#aviso{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;opacity:0;transition:opacity .3s;z-index:50;pointer-events:none;max-width:90%}
+
+/* Ajuda de conexão com a TV */
+#ajuda{position:fixed;inset:0;background:#0f172acc;display:none;z-index:45;align-items:center;justify-content:center;padding:20px}
+#ajuda .caixa{background:#fff;border-radius:14px;max-width:760px;padding:22px 26px;max-height:90vh;overflow-y:auto}
+#ajuda h3{margin:0 0 10px}
+#ajuda ol{padding-left:20px;margin:6px 0}
+#ajuda li{margin:4px 0}
+
+/* =====================================================================
+   TELA 2 — TV (só a apresentação)
+   ===================================================================== */
+#tv{display:none;height:100%;background:#000}
+#tv .canvas{box-shadow:none}
+#tv-dica{position:fixed;bottom:16px;right:16px;background:#0f172ad9;color:#e2e8f0;border-radius:12px;padding:8px 14px;font-size:13px;transition:opacity .5s;display:flex;gap:10px;align-items:center}
+#tv-dica button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
+body.modo-tv{background:#000;cursor:none}
+body.modo-tv.mouse{cursor:default}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>📚 BiblioTech — Seminário GoF + Mini-Projeto</h1>
-  <p>AV2 (Aula 16) · Opção B · Desenvolvimento para Servidores II · 5º Semestre / 2026 · Prof. James Campos</p>
-  <p>Equipe: Erickson · Felipe · Haru · Larissa</p>
-  <span class="badge">12 min + 4 min de sabatina</span>
-  <span class="badge">Java 21 · Spring Boot 4.1.2</span>
-  <span class="badge">br.com.biblioteca · porta 8081</span>
-  <span class="badge">Singleton · Factory · Composite · Strategy</span>
-</header>
-
-<div class="wrap">
-
-<section class="indice">
-  <h2>Como usar este arquivo</h2>
-  <p>Leia como um documento (role a página) para estudar, ou clique em <b>▶ Apresentar</b> (canto inferior direito) para o <b>modo apresentação</b>: um bloco por tela, em tela cheia.</p>
-  <table>
-    <tr><th>Tecla</th><th>Ação no modo apresentação</th></tr>
-    <tr><td><code class="i">→</code> <code class="i">Espaço</code> <code class="i">PageDown</code></td><td>Próximo slide</td></tr>
-    <tr><td><code class="i">←</code> <code class="i">PageUp</code></td><td>Slide anterior</td></tr>
-    <tr><td><code class="i">N</code></td><td>Mostrar/ocultar as notas de fala (caixas cinzas “🎤 Fala”)</td></tr>
-    <tr><td><code class="i">F</code></td><td>Tela cheia</td></tr>
-    <tr><td><code class="i">Esc</code></td><td>Voltar ao modo documento</td></tr>
-  </table>
-  <p class="mu">Para ensaiar um bloco direto: abra <code class="i">bibliotech.html#slide=4</code> (Singleton), <code class="i">#slide=9</code> (demonstração), <code class="i">#slide=A1</code> (apoio da sabatina) e recarregue a página.</p>
-  <h3>Roteiro (12 minutos)</h3>
-  <table>
-    <tr><th>Bloco da AV2</th><th>Quem</th><th>Tempo</th><th>Slides</th></tr>
-    <tr><td>1. Contexto</td><td>Erickson</td><td>2 min</td><td>1 a 3</td></tr>
-    <tr><td>2. Padrões: Singleton e Factory</td><td>Felipe</td><td>3,5 min</td><td>4 e 5</td></tr>
-    <tr><td>2. Padrões: Composite e Strategy</td><td>Haru</td><td>3,5 min</td><td>6 a 8</td></tr>
-    <tr><td>3. Demonstração + 4. Fechamento</td><td>Larissa</td><td>3 min</td><td>9 e 10</td></tr>
-    <tr><td>Sabatina (todos)</td><td>Equipe</td><td>4 min</td><td>Apoio A1 e A2 (não projetar)</td></tr>
-  </table>
-  <div class="co pu"><h4>Para cada padrão, a AV2 pede</h4>
-  Qual problema resolve? · Como foi implementado (código real)? · Qual a alternativa sem o padrão e por que seria pior? · Onde está no código (pacote e classe)?</div>
-</section>
-
-<!-- ======================================================= CAPA -->
-<section class="capa">
-  <h2>📚 BiblioTech</h2>
-  <p class="sub">Gestão de Biblioteca: catálogo de livros, empréstimos e multas</p>
-  <p class="sub">Seminário GoF + Mini-Projeto · AV2 · Opção B</p>
-  <div class="equipe"><span>Erickson · Contexto</span><span>Felipe · Singleton + Factory</span><span>Haru · Composite + Strategy</span><span>Larissa · Demonstração</span></div>
-  <p class="sub" style="margin-top:2rem;font-size:.95rem">Desenvolvimento para Servidores II · FATEC · Prof. James Campos · 2026</p>
-</section>
-
-<!-- ======================================================= 1 -->
-<section id="s1">
-  <h2>1. O problema</h2> <span class="quem">Erickson</span><span class="tempo">~40 s</span>
-  <div class="grid2">
-    <div class="card"><h4>Uma biblioteca precisa…</h4><ul>
-      <li>Organizar o acervo por <b>gêneros e subgêneros</b> (Literatura › Ficção › Fantasia)</li>
-      <li>Controlar <b>estoque</b>: quantos exemplares estão na prateleira</li>
-      <li>Registrar <b>empréstimos e devoluções</b></li>
-      <li>Cobrar <b>multa</b> por atraso</li></ul></div>
-    <div class="card"><h4>…com regras diferentes por usuário</h4><ul>
-      <li><b>Estudante:</b> 14 dias, até 3 livros, R$ 2,00/dia de multa</li>
-      <li><b>Professor:</b> 28 dias, até 5 livros, R$ 1,00/dia de multa</li>
-      <li>Prazos e limites precisam ficar <b>num lugar só</b></li>
-      <li>Novos tipos de usuário não podem virar um <b>monte de <code class="i">if</code></b></li></ul></div>
+<!-- =====================================================================
+     TELA 1 — NOTEBOOK: painel do apresentador (fica com quem apresenta)
+     ===================================================================== -->
+<div id="notebook">
+  <div class="topo">
+    <div class="grupo">
+      <span class="marca">📚 BiblioTech <small>Seminário GoF · AV2 · Opção B</small></span>
+      <span id="status-tv" class="status">📺 TV: desconectada</span>
+    </div>
+    <div class="relogio" title="Cronômetro da apresentação (T inicia/pausa)">
+      ⏱ <b id="cron">00:00</b><span class="meta">/ 12:00</span>
+      <span id="ritmo" class="ritmo">parado</span>
+      <button class="mini" id="cron-btn" title="Iniciar / pausar (T)">▶</button>
+      <button class="mini" id="cron-zerar" title="Zerar">↺</button>
+    </div>
+    <div class="grupo">
+      <button class="btn" id="btn-grade" title="Todos os slides (G)">▦ Slides</button>
+      <button class="btn" id="btn-ajuda" title="Como ligar na TV">❔ Como ligar na TV</button>
+      <button class="btn prim" id="btn-tv" title="Abre a tela da TV (P)">📺 Abrir tela da TV</button>
+    </div>
   </div>
-  <div class="co la"><h4>Ideia central</h4>Os quatro padrões GoF resolvem exatamente esses pontos, e todos participam do <b>mesmo fluxo</b>: o empréstimo de um livro.</div>
-  <div class="nota"><b>🎤 Fala:</b> “O BiblioTech é a Opção B da AV2: uma API de biblioteca. O desafio não é só cadastrar livros, é que cada tipo de usuário tem regras diferentes de prazo, limite e multa, e essas regras precisam ser fáceis de mudar.”</div>
-</section>
 
-<!-- ======================================================= 2 -->
-<section id="s2">
-  <h2>2. Arquitetura MVC em camadas</h2> <span class="quem">Erickson</span><span class="tempo">~50 s</span>
-<div class="fluxo">Insomnia / Swagger UI ──JSON──►  controller/   (rotas HTTP, @Valid)
+  <div class="meio">
+    <div class="palco">
+      <div class="viewport" id="vp-atual"><div class="canvas" id="cv-atual"></div></div>
+    </div>
+
+    <aside class="lado">
+      <div class="bloco">
+        <div class="apres">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="avatar" id="av">E</div>
+            <div><div class="nome" id="ap-nome">Erickson</div><div class="blk" id="ap-bloco">Bloco 1 — Contexto</div></div>
+          </div>
+          <div style="text-align:right"><div class="blk">Tempo deste slide</div><b id="ap-tempo" style="color:var(--p);font-family:ui-monospace,Consolas,monospace">0:40</b></div>
+        </div>
+        <div class="kpis">
+          <div><small>No slide há</small><b id="k-no">0:00</b></div>
+          <div><small>Terminar até</small><b id="k-ate">00:50</b></div>
+          <div><small>Bloco inteiro</small><b id="k-bloco">2:00</b></div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h5>Próximo slide · <span id="prox-tit" style="color:var(--p);text-transform:none;letter-spacing:0">—</span></h5>
+        <div class="prox" id="prox" title="Clique para avançar">
+          <div class="viewport" id="vp-prox"><div class="canvas" id="cv-prox"></div></div>
+          <div class="fim" id="prox-fim">Último slide.<br>Agora é a sabatina (4 min).</div>
+        </div>
+      </div>
+
+      <div class="bloco abas">
+        <button class="aba ativa" data-aba="roteiro" title="1">🎤 Roteiro</button>
+        <button class="aba" data-aba="sabatina" title="2">❓ Sabatina</button>
+        <button class="aba" data-aba="tecnico" title="3">🛠 Técnico</button>
+        <div class="fonte"><button id="f-menos" title="Diminuir letra">A-</button><button id="f-mais" title="Aumentar letra">A+</button></div>
+      </div>
+      <div class="notas" id="notas"></div>
+    </aside>
+  </div>
+
+  <div class="rodape">
+    <button class="nav" id="btn-ant">← Anterior</button>
+    <button class="nav prox-btn" id="btn-prox">Próximo →</button>
+    <div class="prog">
+      <div class="info"><span id="rod-tit">1. Capa</span><b id="rod-num">1 / 16</b></div>
+      <div class="barra" id="barra"></div>
+    </div>
+    <span class="atalhos">← → navegar · G grade · P TV · T cronômetro · 1 2 3 abas · F tela cheia</span>
+  </div>
+</div>
+
+<!-- Grade de miniaturas -->
+<div id="grade"><div class="caixa">
+  <div class="cab"><b>Todos os slides — clique para ir (Esc fecha)</b><button class="nav" id="grade-fechar">✕ Fechar</button></div>
+  <div class="lista" id="grade-lista"></div>
+</div></div>
+
+<!-- Como ligar na TV -->
+<div id="ajuda"><div class="caixa">
+  <h3>📺 Como mandar a apresentação para a TV</h3>
+  <p style="margin:0 0 8px">A ideia: o <b>notebook</b> fica com este painel (notas, cronômetro, próximo slide) e a <b>TV</b> mostra só os slides. As duas telas andam juntas.</p>
+  <div class="co az" style="font-size:15px"><h4>Pelo cabo HDMI</h4><ol>
+    <li>Ligue o cabo HDMI do notebook na TV.</li>
+    <li>Aperte <b>Windows + P</b> e escolha <b>Estender</b> (não “Duplicar”).</li>
+    <li>Clique em <b>📺 Abrir tela da TV</b>: abre uma janela só com os slides.</li>
+    <li>Arraste essa janela para a TV e aperte <b>F</b> nela (tela cheia).</li>
+    <li>Volte para o notebook e navegue por aqui (setas ou botões).</li></ol></div>
+  <div class="co pu" style="font-size:15px"><h4>Pelo Wi-Fi (TV com Miracast / espelhamento)</h4><ol>
+    <li>Notebook e TV na mesma rede; na TV, deixe a função de espelhamento ligada.</li>
+    <li>Aperte <b>Windows + K</b>, escolha a TV e, em “Alterar modo de projeção”, escolha <b>Estender</b>.</li>
+    <li>Siga os passos 3 a 5 do cabo HDMI.</li></ol></div>
+  <div class="co la" style="font-size:15px"><h4>Wi-Fi com Chromecast / Google TV</h4><ol>
+    <li>Clique em <b>📺 Abrir tela da TV</b>.</li>
+    <li>Na janela que abriu: menu do Chrome (⋮) → <b>Transmitir…</b> → escolha a TV (transmite só aquela guia).</li>
+    <li>Continue navegando por este painel no notebook.</li></ol></div>
+  <div class="co ve" style="font-size:15px"><h4>Se o navegador bloquear a janela</h4>Permita pop-ups para este arquivo (ícone na barra de endereço) e clique de novo. Também dá para abrir a TV direto: <span class="i">bibliotech.html?tela=tv</span> — ela segue o notebook sozinha.</div>
+  <div style="text-align:right;margin-top:10px"><button class="nav prox-btn" id="ajuda-fechar">Entendi</button></div>
+</div></div>
+
+<div id="aviso"></div>
+
+<!-- =====================================================================
+     TELA 2 — TV: só a apresentação (?tela=tv)
+     ===================================================================== -->
+<div id="tv">
+  <div class="viewport" id="vp-tv"><div class="canvas" id="cv-tv"></div></div>
+  <div id="tv-dica"><span>📺 Tela da TV — segue o notebook</span><button id="tv-cheia">Tela cheia (F)</button></div>
+</div>
+
+<script>
+// =====================================================================
+// 0. APRESENTADORES E PEÇAS DOS SLIDES
+// =====================================================================
+const PESSOAS = {
+  Equipe:   { ini: '★', cor: '#64748b', bloco: 'Abertura' },
+  Erickson: { ini: 'E', cor: '#2563eb', bloco: 'Bloco 1 — Contexto' },
+  Felipe:   { ini: 'F', cor: '#7c3aed', bloco: 'Bloco 2 — Singleton e Factory' },
+  Haru:     { ini: 'H', cor: '#16a34a', bloco: 'Bloco 2 — Composite e Strategy' },
+  Larissa:  { ini: 'L', cor: '#f97316', bloco: 'Blocos 3 e 4 — Demonstração e Fechamento' }
+};
+
+const ic = t => `<span class="i">${t}</span>`;
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const fmt2 = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+// Slide padrão: cartão branco com título sublinhado (igual às seções das aulas)
+function slide(s, corpo) {
+  return `<div class="sl"><div class="sl-card">
+    <div class="sl-top">
+      <div><div class="sec">${s.sec}</div><h2>${s.titulo}</h2></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="quem">${s.presenter}</span><span class="tempo">~${fmt(s.tempo)}</span><span class="num">${String(s.id).padStart(2, '0')}/16</span></div>
+    </div>
+    <div class="sl-body">${corpo}</div>
+    <div class="sl-foot"><span>${s.rodape || 'BiblioTech — catálogo de livros, empréstimos e multas'}</span><span>Desenvolvimento para Servidores II · AV2</span></div>
+  </div></div>`;
+}
+const co = (cls, titulo, html) => `<div class="co ${cls}"><h4>${titulo}</h4>${html}</div>`;
+
+// =====================================================================
+// 1. OS 16 SLIDES — conteúdo, apresentador, tempo (s) e notas
+//    Soma dos tempos = 12:00 (Erickson 2:00 · Felipe 3:30 · Haru 3:30 · Larissa 3:00)
+// =====================================================================
+const SLIDES = [
+{
+  id: 1, curto: 'Capa', presenter: 'Equipe', tempo: 10,
+  roteiro: [
+    '<strong>Abertura (quem fala: Erickson):</strong> “Boa noite. Somos Erickson, Felipe, Haru e Larissa e vamos apresentar o <strong>BiblioTech</strong>, a Opção B da AV2: um sistema de gestão de biblioteca.”',
+    '<strong>Checklist antes de começar:</strong> servidor rodando (<code>.\\mvnw.cmd spring-boot:run</code>) · Insomnia na pasta <code>0 - AV2 Demonstracao</code> com P1–P7 já executados · tela da TV aberta e em tela cheia · cronômetro pronto (tecla <code>T</code>).',
+    '<strong>Ordem:</strong> Erickson (contexto, 2 min) → Felipe (Singleton e Factory, 3,5 min) → Haru (Composite e Strategy, 3,5 min) → Larissa (demonstração e fechamento, 3 min).'
+  ],
+  sabatina: [
+    '<strong>Qual opção escolheram?</strong> Opção B — aplicação própria (BiblioTech), uma das 10 sugeridas na Aula 16.',
+    '<strong>O código é da equipe?</strong> Sim, construído seguindo as Aulas 07 a 12; cada etapa está documentada com a aula de referência em <code>docs/BiblioTech-Documentacao.md</code>.'
+  ],
+  tecnico: [
+    '<strong>Stack:</strong> Java 21 · Spring Boot 4.1.2 · Maven · Spring Data JPA · H2 em memória · Jakarta Validation · springdoc-openapi 3.0.1.',
+    '<strong>Pacote:</strong> <code>br.com.biblioteca</code> · <strong>porta</strong> <code>8081</code> · Swagger <code>localhost:8081/swagger-ui.html</code>.'
+  ],
+  render: () => `<div class="capa">
+    <div style="font-size:18px;color:#ddd6fe;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px">Seminário GoF + Mini-Projeto · AV2 · Opção B</div>
+    <h1>📚 BiblioTech</h1>
+    <p style="font-size:30px;color:#fff;margin-top:10px">Gestão de biblioteca: catálogo de livros, empréstimos e multas</p>
+    <div style="margin-top:22px"><span class="badge">Singleton</span><span class="badge">Factory</span><span class="badge">Composite</span><span class="badge">Strategy</span></div>
+    <div style="margin-top:40px;display:flex;gap:12px;justify-content:center">
+      ${['Erickson · Contexto', 'Felipe · Singleton + Factory', 'Haru · Composite + Strategy', 'Larissa · Demonstração'].map(t => `<span style="background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:10px 16px;font-size:17px">${t}</span>`).join('')}
+    </div>
+    <p style="margin-top:36px;font-size:17px">Desenvolvimento para Servidores II · FATEC · 5º Semestre / 2026 · Prof. James Campos</p>
+  </div>`
+},
+{
+  id: 2, curto: 'O problema', presenter: 'Erickson', tempo: 40,
+  sec: '1. Contexto', titulo: 'O problema que o BiblioTech resolve',
+  roteiro: [
+    '<strong>Fala:</strong> “Uma biblioteca precisa organizar o acervo por gêneros, controlar o estoque, registrar empréstimos e cobrar multa por atraso. O desafio é que <strong>cada tipo de usuário tem regras diferentes</strong>.”',
+    '<strong>Aponte a tabela:</strong> estudante 14 dias / 3 livros / R$ 2,00 por dia; professor 28 dias / 5 livros / R$ 1,00 por dia.',
+    '<strong>Gancho:</strong> “Essas regras precisam ficar num lugar só e ser fáceis de mudar — é aí que entram os quatro padrões.”',
+    '<strong>Dica da Aula 16:</strong> comece pelo problema, não pelo código.'
+  ],
+  sabatina: [
+    '<strong>Por que regras diferentes por tipo?</strong> O professor usa o livro para preparar aulas e pesquisa (mais prazo, mais livros, multa menor); é a regra de negócio que justifica Factory e Strategy.',
+    '<strong>De onde vêm os números?</strong> Base no Singleton (14 dias, 3 livros, R$ 2,00); o professor aplica regras sobre a base (prazo × 2, +2 livros, 50% da diária).'
+  ],
+  tecnico: [
+    '<strong>Valores-base:</strong> <code>ConfiguracoesBiblioteca</code>. <strong>Professor:</strong> <code>AssinaturaProfessor</code> (28 dias, 5 livros) e <code>MultaProfessorStrategy</code> (R$ 1,00/dia).'
+  ],
+  render() { return slide(this, `
+    <div class="cols c2">
+      <div class="card"><h4>Uma biblioteca precisa…</h4><ul>
+        <li>Organizar o acervo por <b>gêneros e subgêneros</b> (Literatura › Ficção › Fantasia)</li>
+        <li>Controlar o <b>estoque</b>: quantos exemplares estão na prateleira</li>
+        <li>Registrar <b>empréstimos e devoluções</b></li>
+        <li>Cobrar <b>multa</b> por atraso</li></ul></div>
+      <div class="card"><h4>…com regras diferentes por usuário</h4>
+        <table class="t"><tr><th>Regra</th><th>Estudante</th><th>Professor</th></tr>
+          <tr><td>Prazo</td><td><b>14 dias</b></td><td><b>28 dias</b></td></tr>
+          <tr><td>Limite de livros</td><td><b>3</b></td><td><b>5</b></td></tr>
+          <tr><td>Multa por dia</td><td><b>R$ 2,00</b></td><td><b>R$ 1,00</b></td></tr></table></div>
+    </div>
+    ${co('la', 'Ideia central', 'As regras precisam ficar <b>num lugar só</b> e tipos novos não podem virar um monte de ' + ic('if') + '. Os quatro padrões GoF resolvem exatamente isso — e todos participam do <b>mesmo fluxo</b>: o empréstimo de um livro.')}`); }
+},
+{
+  id: 3, curto: 'Arquitetura MVC', presenter: 'Erickson', tempo: 40,
+  sec: '1. Contexto', titulo: 'Arquitetura MVC em camadas', rodape: 'Controller recebe · Service decide · Repository persiste',
+  roteiro: [
+    '<strong>Fala:</strong> “Seguimos o MVC das aulas: o <strong>controller</strong> só recebe e valida com <code>@Valid</code>; o <strong>service</strong> tem as regras; o <strong>repository</strong> fala com o banco.”',
+    '<strong>Destaque:</strong> “Os padrões ficam em pacotes próprios — <code>config</code>, <code>factory</code>, <code>strategy</code> — então dá para apontar exatamente onde cada um está.”',
+    '<strong>Qualidade:</strong> 11 testes automatizados, 60 requisições no Insomnia, Swagger e erros centralizados.'
+  ],
+  sabatina: [
+    '<strong>Por que DTO e não a entidade?</strong> Controla o que entra e sai, evita recursão no JSON (Genero ↔ subgeneros) e <code>LazyInitializationException</code> (Aula 08).',
+    '<strong>Onde ficam as regras?</strong> Nos services; o controller não tem regra de negócio.',
+    '<strong>Como tratam erros?</strong> Exceções do domínio + <code>@RestControllerAdvice</code> (<code>ApiErrorHandler</code>): 404, 409 e 400 sempre com <code>{"erro","mensagem"}</code>.'
+  ],
+  tecnico: [
+    '<strong>Pacotes:</strong> <code>config</code> · <code>controller</code> (8) · <code>dto</code> (12 records) · <code>exception</code> · <code>factory</code> · <code>model</code> (+ <code>assinatura</code>) · <code>repository</code> (4) · <code>service</code> (4) · <code>strategy</code>.',
+    '<strong>Testes:</strong> <code>.\\mvnw.cmd clean test</code> → 11 testes, cada um com banco H2 próprio.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-7-5">
+      <pre class="fluxo">Insomnia / Swagger UI ──JSON──►  <b>controller/</b>   rotas HTTP, @Valid
                                       │
                                       ▼
-                                 service/      (regras de negócio)
+                                 <b>service/</b>      regras de negócio
                          ┌────────────┼──────────────┐
                          ▼            ▼              ▼
-                   factory/      strategy/      config/        ← padrões GoF
-                         │
-                         ▼
-                 repository/  (Spring Data JPA) ──► H2 (tabelas criadas a partir de model/)
+                    <b>factory/</b>     <b>strategy/</b>      <b>config/</b>   ← GoF
+                                      │
+                                      ▼
+                    <b>repository/</b> (Spring Data JPA) ──► H2
 
-  dto/        → o que entra e sai da API (records)
-  exception/  → ApiErrorHandler (@RestControllerAdvice): todo erro vira {"erro","mensagem"}</div>
-  <table>
-    <tr><th>Stack</th><th>Persistência</th><th>Qualidade</th></tr>
-    <tr><td>Java 21 · Spring Boot 4.1.2 · Maven</td><td>Spring Data JPA · H2 em memória</td><td>11 testes automatizados · 60 requisições no Insomnia · Swagger em <code class="i">/swagger-ui.html</code></td></tr>
-  </table>
-  <div class="nota"><b>🎤 Fala:</b> “Seguimos o MVC das aulas: o controller só recebe e valida, o service tem as regras, o repository fala com o banco. Os padrões ficam em pacotes próprios — config, factory, strategy — então dá para apontar exatamente onde cada um está.”</div>
-</section>
-
-<!-- ======================================================= 3 -->
-<section id="s3">
-  <h2>3. Modelo de dados</h2> <span class="quem">Erickson</span><span class="tempo">~30 s</span>
-<div class="fluxo">  Genero ◄──┐ generoPai (auto-relacionamento = Composite)
+  <b>dto/</b>        o que entra e sai da API (records)
+  <b>exception/</b>  todo erro vira {"erro","mensagem"}</pre>
+      <div class="stack">
+        <div class="card"><h4>Padrões em pacotes próprios</h4>
+          <table class="t"><tr><td>${ic('config/')}</td><td>Singleton</td></tr><tr><td>${ic('factory/')}</td><td>Factory</td></tr><tr><td>${ic('model/Genero')}</td><td>Composite</td></tr><tr><td>${ic('strategy/')}</td><td>Strategy</td></tr></table></div>
+        <div class="cols c3" style="text-align:center">
+          <div class="card"><div class="big" style="color:var(--p)">11</div>testes</div>
+          <div class="card"><div class="big" style="color:var(--p)">60</div>requisições</div>
+          <div class="card"><div class="big" style="color:var(--p)">15</div>rotas</div>
+        </div>
+        ${co('az', 'Stack', 'Java 21 · Spring Boot 4.1.2 · JPA · H2 · Swagger em ' + ic('/swagger-ui.html'))}
+      </div>
+    </div>`); }
+},
+{
+  id: 4, curto: 'Modelo de dados e fluxo', presenter: 'Erickson', tempo: 30,
+  sec: '1. Contexto', titulo: 'Modelo de dados e fluxo principal', rodape: '4 entidades · 2 enums · Spring Data JPA',
+  roteiro: [
+    '<strong>Fala:</strong> “São quatro entidades. Repare no <strong>Genero apontando para ele mesmo</strong> — é a base do Composite. E o <strong>tipo do usuário</strong> é o que liga a Factory e a Strategy.”',
+    '<strong>Fluxo:</strong> o empréstimo valida usuário e livro (404), estoque e limite (409) e baixa 1 exemplar; a devolução calcula a multa e repõe o exemplar.',
+    '<strong>Transição:</strong> “Agora o Felipe mostra os dois primeiros padrões.”'
+  ],
+  sabatina: [
+    '<strong>Por que BigDecimal?</strong> <code>double</code> tem erro de arredondamento; dinheiro usa <code>BigDecimal</code> com 2 casas.',
+    '<strong>O que garante o estoque?</strong> <code>quantidadeDisponivel &gt; 0</code> senão 409; −1 no empréstimo, +1 na devolução, dentro de <code>@Transactional</code>.',
+    '<strong>Por que LAZY?</strong> Só busca a relação quando alguém pede; a conversão para DTO acontece dentro da transação.'
+  ],
+  tecnico: [
+    '<strong>Tabelas:</strong> <code>generos</code> (FK <code>genero_pai_id</code>) · <code>livros</code> (ISBN único) · <code>usuarios</code> (e-mail único) · <code>emprestimos</code> (FKs usuário e livro).',
+    '<strong>Enums:</strong> <code>TipoUsuario</code> (ESTUDANTE, PROFESSOR) e <code>StatusEmprestimo</code> (ATIVO, DEVOLVIDO).'
+  ],
+  render() { return slide(this, `
+    <pre class="fluxo" style="font-size:17px">  <b>Genero</b> ◄──┐ generoPai  (auto-relacionamento = Composite)
     │ 1     └──── subgeneros (N)
-    │
     ▼ N
-  Livro (titulo, isbn único, quantidadeTotal, quantidadeDisponivel)
+  <b>Livro</b>  titulo · isbn único · quantidadeTotal · quantidadeDisponivel
     │ 1
     ▼ N
-  Emprestimo (dataEmprestimo, dataPrevista, dataDevolucao, status ATIVO/DEVOLVIDO, valorMulta)
+  <b>Emprestimo</b>  dataEmprestimo · dataPrevista · dataDevolucao · status (ATIVO/DEVOLVIDO) · valorMulta
     ▲ N
     │ 1
-  Usuario (nome, email único, tipo ESTUDANTE/PROFESSOR)  ── o tipo decide a Factory e a Strategy</div>
-  <div class="co az"><h4>Fluxo principal</h4><code class="i">POST /emprestimos</code> → valida usuário/livro (404), estoque (409) e limite (409) → baixa 1 exemplar → <code class="i">PATCH /emprestimos/{id}/devolucao</code> → calcula atraso e multa → repõe o exemplar.</div>
-  <div class="nota"><b>🎤 Fala:</b> “São quatro entidades. Repare no Genero apontando para ele mesmo — é a base do Composite. E o tipo do usuário é o que liga a Factory e a Strategy. Agora o Felipe mostra os dois primeiros padrões.”</div>
-</section>
-
-<!-- ======================================================= 4 SINGLETON -->
-<section id="s4">
-  <h2>4. Singleton — configuração do sistema</h2> <span class="quem">Felipe</span><span class="tempo">~1,5 min</span>
-  <div class="grid2">
-    <div class="co vm" style="margin:0"><h4>Problema</h4>Prazo (14 dias), limite (3 livros) e multa (R$ 2,00) eram <b>constantes soltas</b> dentro do <code class="i">EmprestimoService</code>. Mudar uma regra = caçar números pelo código.</div>
-    <div class="co ve" style="margin:0"><h4>Solução</h4><b>Um único objeto de configuração</b>, criado uma vez e compartilhado por toda a aplicação. Imutável (só <code class="i">final</code> e getters), pois é usado por todas as requisições.</div>
-  </div>
-<pre><code><span class="c">// config/ConfiguracoesBiblioteca.java</span>
-<span class="an">@Component</span>   <span class="c">// escopo padrão do Spring = SINGLETON (1 instância por container)</span>
+  <b>Usuario</b>  nome · email único · tipo (ESTUDANTE/PROFESSOR)   ── o tipo decide a Factory e a Strategy</pre>
+    ${co('az', 'Fluxo principal', ic('POST /emprestimos') + ' → valida usuário/livro (404), estoque (409) e limite (409) → baixa 1 exemplar → ' + ic('PATCH /emprestimos/{id}/devolucao') + ' → calcula atraso e multa → repõe o exemplar.')}`); }
+},
+{
+  id: 5, curto: 'Singleton — problema e código', presenter: 'Felipe', tempo: 50,
+  sec: '2. Padrões GoF — Singleton', titulo: 'Singleton — configuração do sistema', rodape: 'Onde: br.com.biblioteca.config.ConfiguracoesBiblioteca',
+  roteiro: [
+    '<strong>Problema:</strong> “Prazo, limite e multa eram <strong>constantes soltas</strong> dentro do <code>EmprestimoService</code>. Mudar uma regra era caçar números pelo código.”',
+    '<strong>Solução:</strong> “<strong>Um único objeto de configuração</strong>, criado uma vez e compartilhado por toda a aplicação.”',
+    '<strong>Aponte no código:</strong> <code>@Component</code> (escopo singleton), campos <code>final</code> sem setters (imutável) e o <code>@PostConstruct</code> que registra no log uma única vez.'
+  ],
+  sabatina: [
+    '<strong>Por que não <code>static final</code>?</strong> Constantes estáticas espalham os valores e não podem ser injetadas nem trocadas em teste; o bean é único, injetável, e Factory e Strategy leem dele.',
+    '<strong>É thread-safe?</strong> Sim: imutável (só <code>final</code>, sem setters). Estado mutável compartilhado entre requisições seria corrida de dados.',
+    '<strong>E com <code>@Scope("prototype")</code>?</strong> Cada injeção ganharia um objeto novo: <code>mesmaInstancia</code> viraria <code>false</code>.'
+  ],
+  tecnico: [
+    '<strong>Arquivo:</strong> <code>src/main/java/br/com/biblioteca/config/ConfiguracoesBiblioteca.java</code>.',
+    '<strong>Usado por:</strong> <code>EmprestimoService</code>, <code>AssinaturaFactory</code>, as duas estratégias de multa e <code>DebugController</code>.',
+    '<strong>Aula:</strong> 10, Passo 1 (<code>ConfiguracoesFeiraViva</code>).'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-4-8">
+      <div class="stack">
+        ${co('vm', 'Problema', 'Prazo (14), limite (3) e multa (R$ 2,00) eram <b>constantes soltas</b> no ' + ic('EmprestimoService') + '. Mudar uma regra = caçar números.')}
+        ${co('ve', 'Solução', '<b>Um único objeto de configuração</b>, criado uma vez pelo Spring e injetado em quem precisar. <b>Imutável</b>: só ' + ic('final') + ' e getters.')}
+        ${co('pu', 'Onde está', ic('config/ConfiguracoesBiblioteca'))}
+      </div>
+<pre class="code"><span class="c">// config/ConfiguracoesBiblioteca.java</span>
+<span class="a">@Component</span>  <span class="c">// escopo padrão do Spring = SINGLETON</span>
 <span class="k">public class</span> ConfiguracoesBiblioteca {
-    <span class="k">private final int</span> prazoPadraoDias = 14;
-    <span class="k">private final int</span> limiteEmprestimosAtivos = 3;
-    <span class="k">private final</span> BigDecimal multaDiariaPadrao = <span class="k">new</span> BigDecimal(<span class="s">"2.00"</span>);
 
-    <span class="an">@PostConstruct</span>  <span class="c">// roda UMA vez: o log aparece uma única vez no console</span>
-    <span class="k">void</span> logInstancia() { log.info(<span class="s">"ConfiguracoesBiblioteca criada: identityHashCode={}"</span>, System.identityHashCode(<span class="k">this</span>)); }
+    <span class="k">private final int</span> prazoPadraoDias = <span class="n">14</span>;
+    <span class="k">private final int</span> limiteEmprestimosAtivos = <span class="n">3</span>;
+    <span class="k">private final</span> BigDecimal multaDiariaPadrao =
+            <span class="k">new</span> BigDecimal(<span class="s">"2.00"</span>);
 
-    <span class="k">public int</span> getPrazoPadraoDias() { <span class="k">return</span> prazoPadraoDias; }   <span class="c">// só getters: imutável</span>
+    <span class="a">@PostConstruct</span>  <span class="c">// roda UMA vez: log aparece uma vez</span>
+    <span class="k">void</span> logInstancia() {
+        log.info(<span class="s">"ConfiguracoesBiblioteca criada: {}"</span>,
+                 System.identityHashCode(<span class="k">this</span>));
+    }
+
+    <span class="c">// só getters: imutável, seguro entre requisições</span>
+    <span class="k">public int</span> getPrazoPadraoDias() { <span class="k">return</span> prazoPadraoDias; }
     <span class="c">// ...</span>
-}</code></pre>
-  <table>
-    <tr><th>Singleton GoF clássico</th><th>No Spring (o que usamos — Aula 10)</th></tr>
-    <tr><td>Construtor <code class="i">private</code> + <code class="i">getInstance()</code> estático</td><td>O container cria o bean uma vez e <b>injeta a mesma instância</b> em todo lugar</td></tr>
-    <tr><td>Acesso global estático: difícil de testar</td><td>Mantém injeção de dependência e testabilidade</td></tr>
-  </table>
-  <div class="co la"><h4>Sem o padrão</h4>Constantes copiadas em vários services → valores divergentes e mudança espalhada. <b>Prova:</b> <code class="i">GET /debug/instancias</code> → <code class="i">"mesmaInstancia": true</code>. <span class="mu">Onde: <code class="i">br.com.biblioteca.config.ConfiguracoesBiblioteca</code></span></div>
-  <div class="nota"><b>🎤 Fala:</b> “No Spring não escrevemos getInstance(): o próprio container garante uma instância só. Provamos com o /debug/instancias — o hash do objeto no controller e no service é o mesmo. E deixamos imutável porque é compartilhado por todas as requisições.”</div>
-</section>
-
-<!-- ======================================================= 5 FACTORY -->
-<section id="s5">
-  <h2>5. Factory — tipos de assinatura</h2> <span class="quem">Felipe</span><span class="tempo">~2 min</span>
-  <div class="grid2">
-    <div class="co vm" style="margin:0"><h4>Problema</h4>Estudante e professor têm <b>prazo e limite diferentes</b>. Sem fábrica, cada service decidiria com <code class="i">if (tipo == PROFESSOR)</code> e faria <code class="i">new</code> por conta própria.</div>
-    <div class="co ve" style="margin:0"><h4>Solução</h4>Classe abstrata <code class="i">Assinatura</code> + duas concretas. <b>Só a fábrica</b> decide qual criar, lendo os valores-base do Singleton.</div>
-  </div>
-<pre><code><span class="c">// factory/AssinaturaFactory.java</span>
-<span class="an">@Component</span>
+}</pre>
+    </div>`); }
+},
+{
+  id: 6, curto: 'Singleton — Spring × GoF e prova', presenter: 'Felipe', tempo: 40,
+  sec: '2. Padrões GoF — Singleton', titulo: 'Singleton no Spring × Singleton GoF clássico', rodape: 'O hash muda a cada vez que o servidor sobe; o que importa é ser igual nos dois pontos',
+  roteiro: [
+    '<strong>Fala:</strong> “No Spring <strong>não escrevemos <code>getInstance()</code></strong>: o container garante uma instância só e injeta a mesma em todo lugar. Assim mantemos injeção de dependência e testabilidade.”',
+    '<strong>Prova:</strong> “No <code>/debug/instancias</code> o hash do objeto no controller e no service é o mesmo: <code>mesmaInstancia: true</code>.” (A Larissa mostra ao vivo no D2.)',
+    '<strong>Sem o padrão:</strong> constantes copiadas em vários services → valores divergentes e mudança espalhada.'
+  ],
+  sabatina: [
+    '<strong>Por que não <code>getInstance()</code>?</strong> O Singleton manual quebra a injeção de dependência e dificulta testes; no Spring o escopo singleton resolve (Aula 10).',
+    '<strong>Como provam?</strong> <code>/debug/instancias</code> (identityHashCode), <code>SingletonConfiguracoesTest</code> com <code>assertSame</code> e o log do <code>@PostConstruct</code> uma vez só.',
+    '<strong>A Aula 12 manda remover o /debug. Por que existe?</strong> Decisão consciente: é a prova ao vivo exigida na AV2; fica no grupo “Diagnostico” do Swagger e sai depois.'
+  ],
+  tecnico: [
+    '<strong>Rotas:</strong> <code>GET /debug/instancias</code> e <code>GET /debug/configuracoes</code> (<code>DebugController</code>).',
+    '<strong>Escopo singleton:</strong> uma instância por <em>container</em> (ApplicationContext), não por JVM.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c2">
+      <div class="stack">
+        <table class="t"><tr><th>Singleton GoF clássico</th><th>No Spring (Aula 10)</th></tr>
+          <tr><td>Construtor ${ic('private')} + ${ic('getInstance()')} estático</td><td>${ic('@Component')}: o container cria <b>1 vez</b> e <b>injeta a mesma instância</b></td></tr>
+          <tr><td>Acesso global estático: difícil de testar</td><td>Mantém injeção de dependência e testabilidade</td></tr></table>
+        ${co('la', 'Sem o padrão', 'Constantes copiadas em vários services: valores divergentes e cada mudança espalhada pelo código.')}
+        ${co('ve', 'Regra de ouro', 'Bean compartilhado por todas as requisições deve ser <b>imutável</b>.')}
+      </div>
+      <div class="stack">
+        ${co('az', 'Prova ao vivo — GET /debug/instancias', 'O mesmo bean é injetado no ' + ic('DebugController') + ' e no ' + ic('EmprestimoService') + ':')}
+<pre class="code">{
+  <span class="s">"hashNoController"</span>: <span class="n">1262399289</span>,
+  <span class="s">"hashNoEmprestimoService"</span>: <span class="n">1262399289</span>,
+  <span class="s">"mesmaInstancia"</span>: <span class="a">true</span>
+}</pre>
+        <div class="cols c2"><div class="card">Teste ${ic('assertSame')} no ${ic('SingletonConfiguracoesTest')}</div><div class="card">Log do ${ic('@PostConstruct')} aparece <b>1 vez</b></div></div>
+      </div>
+    </div>`); }
+},
+{
+  id: 7, curto: 'Factory — problema e código', presenter: 'Felipe', tempo: 60,
+  sec: '2. Padrões GoF — Factory', titulo: 'Factory — tipos de assinatura', rodape: 'Onde: br.com.biblioteca.factory.AssinaturaFactory e model.assinatura',
+  roteiro: [
+    '<strong>Problema:</strong> “Estudante e professor têm prazo e limite diferentes. Sem fábrica, cada service decidiria com <code>if (tipo == PROFESSOR)</code> e faria <code>new</code> por conta própria.”',
+    '<strong>Solução:</strong> “Classe abstrata <code>Assinatura</code> com duas filhas, e <strong>só a <code>AssinaturaFactory</code></strong> decide qual criar, com um <code>switch</code> do Java 21.”',
+    '<strong>Ligação:</strong> “A fábrica lê os valores-base do Singleton.”',
+    '<strong>No service:</strong> ele pede a assinatura e usa prazo e limite sem saber qual classe veio — polimorfismo.'
+  ],
+  sabatina: [
+    '<strong>Como adicionar FUNCIONARIO?</strong> Novo valor no enum → o <code>switch</code> deixa de compilar até tratar o caso (exaustivo) → criar <code>AssinaturaFuncionario</code>. Service e controllers não mudam.',
+    '<strong>Por que a assinatura não é tabela?</strong> É um value object derivado do <code>tipo</code> do usuário (como o cupom da Aula 10): o banco guarda só o tipo.',
+    '<strong>Tipo inválido na URL?</strong> <code>GET /assinaturas/ALUNO</code> → 404 <code>"Assinatura invalida: ALUNO"</code>.'
+  ],
+  tecnico: [
+    '<strong>Arquivos:</strong> <code>factory/AssinaturaFactory</code> · <code>model/assinatura/Assinatura</code> (abstrata) · <code>AssinaturaEstudante</code> · <code>AssinaturaProfessor</code>.',
+    '<strong>Teste:</strong> <code>AssinaturaFactoryTest</code>. <strong>Aula:</strong> 10, Passos 3–5 (<code>CupomFactory</code>).'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-4-8">
+      <div class="stack">
+        ${co('vm', 'Problema', 'Estudante e professor têm <b>prazo e limite diferentes</b>. Sem fábrica: ' + ic('if (tipo == PROFESSOR)') + ' e ' + ic('new') + ' espalhados.')}
+        ${co('ve', 'Solução', 'Classe abstrata ' + ic('Assinatura') + ' + duas concretas. <b>Só a fábrica</b> decide qual criar, com os valores do Singleton.')}
+        ${co('pu', 'Onde está', ic('factory/AssinaturaFactory') + '<br>' + ic('model/assinatura/'))}
+      </div>
+<pre class="code"><span class="c">// factory/AssinaturaFactory.java</span>
+<span class="a">@Component</span>
 <span class="k">public class</span> AssinaturaFactory {
-    <span class="k">private final</span> ConfiguracoesBiblioteca configuracoes;   <span class="c">// Singleton com os valores-base</span>
+    <span class="k">private final</span> ConfiguracoesBiblioteca configuracoes; <span class="c">// Singleton</span>
 
     <span class="k">public</span> Assinatura criar(TipoUsuario tipo) {
-        <span class="k">int</span> prazoBase = configuracoes.getPrazoPadraoDias();          <span class="c">// 14</span>
-        <span class="k">int</span> limiteBase = configuracoes.getLimiteEmprestimosAtivos(); <span class="c">// 3</span>
-        <span class="k">return switch</span> (tipo) {                                       <span class="c">// Java 21: exaustivo</span>
-            <span class="k">case</span> ESTUDANTE -&gt; <span class="k">new</span> AssinaturaEstudante(prazoBase, limiteBase);  <span class="c">// 14 dias / 3 livros</span>
-            <span class="k">case</span> PROFESSOR -&gt; <span class="k">new</span> AssinaturaProfessor(prazoBase, limiteBase);  <span class="c">// 28 dias / 5 livros</span>
+        <span class="k">int</span> prazo = configuracoes.getPrazoPadraoDias();          <span class="c">// 14</span>
+        <span class="k">int</span> limite = configuracoes.getLimiteEmprestimosAtivos(); <span class="c">// 3</span>
+        <span class="k">return switch</span> (tipo) {               <span class="c">// Java 21: exaustivo</span>
+            <span class="k">case</span> ESTUDANTE -&gt; <span class="k">new</span> AssinaturaEstudante(prazo, limite);
+            <span class="k">case</span> PROFESSOR -&gt; <span class="k">new</span> AssinaturaProfessor(prazo, limite);
         };
     }
 }
 
-<span class="c">// service/EmprestimoService.java — o service só conhece o tipo abstrato</span>
-Assinatura assinatura = assinaturaFactory.criar(usuario.getTipo());
-<span class="k">if</span> (ativos &gt;= assinatura.getLimiteEmprestimosAtivos()) <span class="k">throw new</span> RegraDeNegocioException(...);
-LocalDate dataPrevista = dataEmprestimo.plusDays(assinatura.getPrazoDias());</code></pre>
-<div class="fluxo">           Assinatura (abstrata)  getPrazoDias() · getLimiteEmprestimosAtivos()
-               ┌──────────┴───────────┐
-   AssinaturaEstudante          AssinaturaProfessor
-   14 dias · 3 livros           14×2 = 28 dias · 3+2 = 5 livros</div>
-  <div class="co la"><h4>Sem o padrão</h4><code class="i">new AssinaturaProfessor(...)</code> e <code class="i">if</code> por tipo espalhados em services e controllers; um tipo novo (ex.: FUNCIONARIO) obrigaria a mexer em vários arquivos. <b>Com a fábrica, muda só ela.</b> <span class="mu">Onde: <code class="i">br.com.biblioteca.factory.AssinaturaFactory</code> e <code class="i">model.assinatura</code></span></div>
-  <div class="nota"><b>🎤 Fala:</b> “O service pede ‘a assinatura deste usuário’ e a fábrica decide qual classe criar. O efeito aparece na demonstração: mesmo livro, o professor ganha 28 dias e a estudante 14. Passo para o Haru.”</div>
-</section>
+<span class="c">// EmprestimoService.criar() — só conhece o tipo abstrato</span>
+Assinatura a = assinaturaFactory.criar(usuario.getTipo());
+<span class="k">if</span> (ativos &gt;= a.getLimiteEmprestimosAtivos()) <span class="k">throw</span> ...;
+LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
+    </div>`); }
+},
+{
+  id: 8, curto: 'Factory — hierarquia e efeito', presenter: 'Felipe', tempo: 60,
+  sec: '2. Padrões GoF — Factory', titulo: 'Hierarquia de assinaturas e efeito no empréstimo', rodape: 'GET /assinaturas mostra a classe concreta criada (classeCriada)',
+  roteiro: [
+    '<strong>Fala:</strong> “<code>AssinaturaEstudante</code> usa os valores-padrão; <code>AssinaturaProfessor</code> dobra o prazo e soma 2 livros.”',
+    '<strong>Efeito:</strong> “Mesmo livro: o professor ganha 28 dias e a estudante 14 — a Larissa mostra ao vivo.”',
+    '<strong>Sem o padrão:</strong> <code>new</code> e <code>if</code> por tipo espalhados; tipo novo obrigaria a mexer em vários arquivos. “Com a fábrica, muda só ela.”',
+    '<strong>Transição:</strong> “Passo para o Haru, com Composite e Strategy.”'
+  ],
+  sabatina: [
+    '<strong>Factory × Strategy?</strong> A Factory decide <strong>qual objeto criar</strong> (a assinatura); a Strategy decide <strong>qual algoritmo executar</strong> (a multa).',
+    '<strong>Por que classe abstrata e não interface?</strong> Há estado e código comuns (<code>tipo</code>, <code>descricao</code>, construtor); só o que varia é abstrato.',
+    '<strong>6º empréstimo do professor?</strong> 409 <code>"Usuario atingiu o limite de emprestimos ativos da assinatura"</code>.'
+  ],
+  tecnico: [
+    '<strong>Constantes:</strong> <code>MULTIPLICADOR_PRAZO = 2</code> e <code>LIVROS_EXTRAS = 2</code> em <code>AssinaturaProfessor</code>.',
+    '<strong>Rotas:</strong> <code>GET /assinaturas</code> e <code>GET /assinaturas/{tipo}</code> (aceita minúsculas).'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-7-5">
+<pre class="fluxo" style="font-size:17px;line-height:1.7">              <b>Assinatura</b>  (abstrata)
+     getPrazoDias() · getLimiteEmprestimosAtivos()
+                ┌──────────┴───────────┐
+   <b>AssinaturaEstudante</b>        <b>AssinaturaProfessor</b>
+   valores do Singleton         prazo × 2 · limite + 2
+   <b>14 dias · 3 livros</b>          <b>28 dias · 5 livros</b></pre>
+      <div class="stack">
+        <div class="card"><h4>Efeito real (demonstração)</h4>
+          <table class="t"><tr><th>Retirada</th><th>Usuário</th><th>Devolver até</th></tr>
+            <tr><td>01/11</td><td>Ana (estudante)</td><td><b>15/11</b></td></tr>
+            <tr><td>01/10</td><td>Carlos (professor)</td><td><b>29/10</b></td></tr></table></div>
+        ${co('la', 'Sem o padrão', ic('new AssinaturaProfessor(...)') + ' e ' + ic('if') + ' por tipo em vários arquivos. Um tipo novo (FUNCIONARIO) exigiria mexer em services e controllers. <b>Com a fábrica, muda só ela.</b>')}
+      </div>
+    </div>`); }
+},
+{
+  id: 9, curto: 'Composite — problema e código', presenter: 'Haru', tempo: 50,
+  sec: '2. Padrões GoF — Composite', titulo: 'Composite — gêneros e subgêneros', rodape: 'Onde: br.com.biblioteca.model.Genero',
+  roteiro: [
+    '<strong>Problema:</strong> “Gêneros formam uma <strong>árvore de profundidade variável</strong>: Literatura › Ficção › Fantasia. Colunas fixas de gênero e subgênero limitariam a dois níveis.”',
+    '<strong>Solução:</strong> “Uma única classe <code>Genero</code> que contém outros <code>Genero</code>. Folha e composto são tratados do mesmo jeito.”',
+    '<strong>Aponte:</strong> <code>generoPai</code> (filho → pai), <code>subgeneros</code> (pai → filhos, do mesmo tipo), proteção contra ciclo e <code>ehFolha()</code>.'
+  ],
+  sabatina: [
+    '<strong>Por que não dá loop infinito?</strong> <code>adicionarSubgenero</code> recusa o próprio gênero como filho, e a recursão para nas folhas.',
+    '<strong>Composite uniforme ou seguro?</strong> Uniforme: a mesma classe faz os dois papéis e <code>ehFolha()</code> distingue (Aula 11).',
+    '<strong>Como fica no banco?</strong> Uma tabela <code>generos</code> com a FK <code>genero_pai_id</code> apontando para ela mesma.'
+  ],
+  tecnico: [
+    '<strong>Arquivos:</strong> <code>model/Genero</code>, <code>GeneroService.arvore()</code>, <code>dto/GeneroArvoreDTO</code> (record recursivo).',
+    '<strong>Rotas:</strong> <code>POST /generos</code> (com <code>generoPaiId</code>), <code>GET /generos</code>, <code>GET /generos/arvore</code>. <strong>Aula:</strong> 11, Passo 1.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-4-8">
+      <div class="stack">
+        ${co('vm', 'Problema', 'Gêneros formam uma <b>árvore de profundidade variável</b>. Colunas fixas ' + ic('genero') + '/' + ic('subgenero') + ' limitam a 2 níveis.')}
+        ${co('ve', 'Solução', 'Uma única classe ' + ic('Genero') + ' que <b>contém outros</b> ' + ic('Genero') + '. Folha e composto tratados <b>do mesmo jeito</b>.')}
+        ${co('pu', 'Onde está', ic('model/Genero') + '<br>' + ic('GeneroService.arvore()'))}
+      </div>
+<pre class="code"><span class="c">// model/Genero.java</span>
+<span class="a">@ManyToOne</span>(fetch = FetchType.LAZY)
+<span class="a">@JoinColumn</span>(name = <span class="s">"genero_pai_id"</span>)
+<span class="k">private</span> Genero generoPai;                    <span class="c">// filho → pai</span>
 
-<!-- ======================================================= 6 COMPOSITE -->
-<section id="s6">
-  <h2>6. Composite — gêneros e subgêneros</h2> <span class="quem">Haru</span><span class="tempo">~1,5 min</span>
-  <div class="grid2">
-    <div class="co vm" style="margin:0"><h4>Problema</h4>Gêneros formam uma <b>árvore de profundidade variável</b>: Literatura › Ficção › Fantasia. Uma tabela por nível ou campos fixos (gênero, subgênero) não servem.</div>
-    <div class="co ve" style="margin:0"><h4>Solução</h4>Uma única classe <code class="i">Genero</code> que pode conter outros <code class="i">Genero</code>. <b>Folha e composto são tratados do mesmo jeito</b> (Composite uniforme).</div>
-  </div>
-<pre><code><span class="c">// model/Genero.java</span>
-<span class="an">@ManyToOne</span>(fetch = FetchType.LAZY) <span class="an">@JoinColumn</span>(name = <span class="s">"genero_pai_id"</span>)
-<span class="k">private</span> Genero generoPai;                              <span class="c">// filho → pai</span>
+<span class="a">@OneToMany</span>(mappedBy = <span class="s">"generoPai"</span>)
+<span class="k">private</span> List&lt;Genero&gt; subgeneros = <span class="k">new</span> ArrayList&lt;&gt;(); <span class="c">// mesmo tipo!</span>
 
-<span class="an">@OneToMany</span>(mappedBy = <span class="s">"generoPai"</span>)
-<span class="k">private</span> List&lt;Genero&gt; subgeneros = <span class="k">new</span> ArrayList&lt;&gt;();   <span class="c">// pai → filhos (mesmo tipo!)</span>
+<span class="k">public void</span> adicionarSubgenero(Genero filho) {
+    <span class="k">if</span> (filho == <span class="k">null</span> || filho == <span class="k">this</span>)      <span class="c">// evita ciclo</span>
+        <span class="k">throw new</span> IllegalArgumentException(<span class="s">"Subgenero invalido"</span>);
+    filho.setGeneroPai(<span class="k">this</span>);
+    subgeneros.add(filho);
+}
 
-<span class="k">public boolean</span> ehFolha() { <span class="k">return</span> subgeneros.isEmpty(); }
-
-<span class="c">// service/GeneroService.java — 1 SELECT só e montagem RECURSIVA da árvore</span>
-<span class="k">private</span> GeneroArvoreDTO montarArvore(Genero genero, List&lt;Genero&gt; todos) {
-    List&lt;GeneroArvoreDTO&gt; filhos = todos.stream()
-            .filter(g -&gt; g.getGeneroPai() != <span class="k">null</span> &amp;&amp; g.getGeneroPai().getId().equals(genero.getId()))
-            .map(g -&gt; montarArvore(g, todos))     <span class="c">// recursão: cada filho monta sua subárvore</span>
+<span class="k">public boolean</span> ehFolha() { <span class="k">return</span> subgeneros.isEmpty(); }</pre>
+    </div>`); }
+},
+{
+  id: 10, curto: 'Composite — árvore recursiva', presenter: 'Haru', tempo: 40,
+  sec: '2. Padrões GoF — Composite', titulo: 'Árvore montada com 1 SELECT e recursão', rodape: 'Composite + 1 SELECT + recursão = qualquer profundidade sem N+1',
+  roteiro: [
+    '<strong>Fala:</strong> “Buscamos <strong>todos os gêneros em um SELECT só</strong> e montamos a árvore em memória com recursão: cada nó monta a subárvore dos filhos.”',
+    '<strong>Por quê:</strong> “Navegar <code>subgeneros</code> nó a nó geraria uma consulta por nó — o problema N+1 da Aula 11.”',
+    '<strong>Resultado:</strong> a árvore do D1 da demonstração, com o campo <code>folha</code>.'
+  ],
+  sabatina: [
+    '<strong>Por que 1 SELECT?</strong> <code>findAll()</code> uma vez e montagem em memória; com LAZY nó a nó seriam N+1 consultas.',
+    '<strong>O que é <code>folha</code>?</strong> <code>true</code> quando o gênero não tem subgêneros.',
+    '<strong>Sem o padrão?</strong> Limite fixo de níveis ou um <code>if</code> “é folha?” em todo código que percorre o acervo.'
+  ],
+  tecnico: [
+    '<strong>Método:</strong> <code>GeneroService.montarArvore(Genero, List&lt;Genero&gt;)</code> — recursivo, para nas folhas.',
+    '<strong>DTO:</strong> <code>GeneroArvoreDTO(id, nome, descricao, folha, List&lt;GeneroArvoreDTO&gt; subgeneros)</code>.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-7-5">
+<pre class="code"><span class="c">// service/GeneroService.java</span>
+<span class="k">public</span> List&lt;GeneroArvoreDTO&gt; arvore() {
+    List&lt;Genero&gt; todos = generoRepository.findAll(); <span class="c">// 1 SELECT</span>
+    <span class="k">return</span> todos.stream()
+            .filter(g -&gt; g.getGeneroPai() == <span class="k">null</span>)    <span class="c">// raízes</span>
+            .map(g -&gt; montarArvore(g, todos))
             .toList();
-    <span class="k">return new</span> GeneroArvoreDTO(genero.getId(), genero.getNome(), genero.getDescricao(), filhos.isEmpty(), filhos);
-}</code></pre>
-<div class="fluxo">GET /generos/arvore
-Literatura      (folha: false)
-└── Ficção      (folha: false)
-    └── Fantasia (folha: true)
-Tecnologia      (folha: true)</div>
-  <div class="co la"><h4>Sem o padrão</h4>Colunas fixas <code class="i">genero</code>/<code class="i">subgenero</code> limitam a 2 níveis; ou um <code class="i">if</code> para “é folha?” em todo código que percorre o acervo. <span class="mu">Onde: <code class="i">br.com.biblioteca.model.Genero</code>, <code class="i">GeneroService.arvore()</code>, <code class="i">GeneroArvoreDTO</code></span></div>
-  <div class="nota"><b>🎤 Fala:</b> “Um gênero pode ter subgêneros, que podem ter subgêneros. A mesma classe faz os dois papéis. Buscamos tudo em um SELECT só e montamos a árvore com recursão — evitando o problema N+1 que vimos na Aula 11.”</div>
-</section>
+}
 
-<!-- ======================================================= 7 STRATEGY -->
-<section id="s7">
-  <h2>7. Strategy — multa por tipo de usuário</h2> <span class="quem">Haru</span><span class="tempo">~1,5 min</span>
-  <div class="grid2">
-    <div class="co vm" style="margin:0"><h4>Problema</h4>Toda devolução atrasada usava a <b>mesma conta</b> (<code class="i">dias × 2,00</code>). Regra por tipo viraria <code class="i">if/else</code> crescendo dentro do service.</div>
-    <div class="co ve" style="margin:0"><h4>Solução</h4>Uma <b>família de algoritmos</b> atrás da mesma interface. Cada estratégia é um bean com o <b>nome do tipo</b>; o Spring injeta todas num <code class="i">Map</code>.</div>
-  </div>
-<pre><code><span class="c">// strategy/MultaStrategy.java</span>
-<span class="k">public interface</span> MultaStrategy { BigDecimal calcular(<span class="k">long</span> diasAtraso); }
+<span class="k">private</span> GeneroArvoreDTO montarArvore(Genero g, List&lt;Genero&gt; todos) {
+    List&lt;GeneroArvoreDTO&gt; filhos = todos.stream()
+            .filter(x -&gt; ehFilhoDe(x, g))
+            .map(x -&gt; montarArvore(x, todos))  <span class="c">// RECURSÃO</span>
+            .toList();
+    <span class="k">return new</span> GeneroArvoreDTO(g.getId(), g.getNome(),
+            g.getDescricao(), filhos.isEmpty(), filhos);  <span class="c">// folha?</span>
+}</pre>
+      <div class="stack">
+        <div class="card"><h4>GET /generos/arvore</h4>
+<pre class="fluxo" style="font-size:17px;border:0;background:transparent;padding:4px 0">Literatura      folha: false
+└─ Ficção       folha: false
+   └─ Fantasia  <b style="color:var(--v)">folha: true</b>
+Tecnologia      <b style="color:var(--v)">folha: true</b></pre></div>
+        ${co('la', 'Sem o padrão', 'Limite fixo de níveis, ou um ' + ic('if') + ' “é folha?” em todo código. Navegar nó a nó = <b>N+1 consultas</b>.')}
+      </div>
+    </div>`); }
+},
+{
+  id: 11, curto: 'Strategy — problema e código', presenter: 'Haru', tempo: 50,
+  sec: '2. Padrões GoF — Strategy', titulo: 'Strategy — multa por tipo de usuário', rodape: 'Onde: br.com.biblioteca.strategy',
+  roteiro: [
+    '<strong>Problema:</strong> “Toda devolução atrasada usava a <strong>mesma conta</strong>, dias × R$ 2,00. Regra por tipo viraria um <code>if/else</code> crescendo no service.”',
+    '<strong>Solução:</strong> “Uma <strong>família de algoritmos</strong> atrás da interface <code>MultaStrategy</code>. Cada estratégia é um bean com o nome do tipo, e o Spring injeta todas num <code>Map</code> dentro da <code>CalculadoraMulta</code>.”',
+    '<strong>Aponte:</strong> <code>@Component("ESTUDANTE")</code> / <code>@Component("PROFESSOR")</code> e o <code>estrategias.get(tipo)</code> — sem <code>if</code>.'
+  ],
+  sabatina: [
+    '<strong>Como o Spring monta o Map?</strong> Injeta todos os beans que implementam <code>MultaStrategy</code>; a chave é o nome do bean.',
+    '<strong>Tipo sem estratégia?</strong> <code>ResourceNotFoundException</code> → 404 <code>"Estrategia de multa invalida"</code>. <strong>Dias negativos?</strong> 400.',
+    '<strong>Strategy × Factory?</strong> Strategy troca o <em>comportamento</em>; Factory decide o <em>objeto criado</em>.'
+  ],
+  tecnico: [
+    '<strong>Arquivos:</strong> <code>MultaStrategy</code> (interface) · <code>MultaEstudanteStrategy</code> · <code>MultaProfessorStrategy</code> · <code>CalculadoraMulta</code> (contexto).',
+    '<strong>Uso:</strong> <code>EmprestimoService.devolver()</code> e <code>GET /multas/simular?tipo=&amp;diasAtraso=</code>. <strong>Aula:</strong> 11, Passos 3–4.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-4-8">
+      <div class="stack">
+        ${co('vm', 'Problema', 'Toda devolução usava a <b>mesma conta</b> (' + ic('dias × 2,00') + '). Regra por tipo viraria ' + ic('if/else') + ' crescendo.')}
+        ${co('ve', 'Solução', '<b>Família de algoritmos</b> atrás da mesma interface. Cada estratégia é um bean com o <b>nome do tipo</b>; o Spring injeta todas num ' + ic('Map') + '.')}
+        ${co('pu', 'Onde está', ic('strategy/CalculadoraMulta'))}
+      </div>
+<pre class="code"><span class="c">// strategy/MultaStrategy.java</span>
+<span class="k">public interface</span> MultaStrategy { BigDecimal calcular(<span class="k">long</span> dias); }
 
-<span class="an">@Component</span>(<span class="s">"ESTUDANTE"</span>) <span class="k">class</span> MultaEstudanteStrategy <span class="k">implements</span> MultaStrategy { <span class="c">/* dias × 2,00 (Singleton) */</span> }
-<span class="an">@Component</span>(<span class="s">"PROFESSOR"</span>) <span class="k">class</span> MultaProfessorStrategy <span class="k">implements</span> MultaStrategy { <span class="c">/* dias × 1,00 (metade) */</span> }
+<span class="a">@Component</span>(<span class="s">"ESTUDANTE"</span>) <span class="k">class</span> MultaEstudanteStrategy <span class="c">// dias × 2,00</span>
+<span class="a">@Component</span>(<span class="s">"PROFESSOR"</span>) <span class="k">class</span> MultaProfessorStrategy <span class="c">// dias × 1,00</span>
 
 <span class="c">// strategy/CalculadoraMulta.java — o CONTEXTO</span>
-<span class="an">@Component</span>
+<span class="a">@Component</span>
 <span class="k">public class</span> CalculadoraMulta {
-    <span class="k">private final</span> Map&lt;String, MultaStrategy&gt; estrategias;  <span class="c">// {"ESTUDANTE"→..., "PROFESSOR"→...} injetado pelo Spring</span>
+    <span class="c">// {"ESTUDANTE" → ..., "PROFESSOR" → ...} injetado pelo Spring</span>
+    <span class="k">private final</span> Map&lt;String, MultaStrategy&gt; estrategias;
 
-    <span class="k">public</span> BigDecimal calcular(String tipo, <span class="k">long</span> diasAtraso) {
-        <span class="k">return</span> estrategiaPara(tipo).calcular(diasAtraso);    <span class="c">// sem if/switch</span>
+    <span class="k">public</span> BigDecimal calcular(String tipo, <span class="k">long</span> dias) {
+        <span class="k">return</span> estrategiaPara(tipo).calcular(dias); <span class="c">// sem if</span>
     }
 }
 
-<span class="c">// service/EmprestimoService.devolver()</span>
-BigDecimal valorMulta = calculadoraMulta.calcular(emprestimo.getUsuario().getTipo().name(), diasAtraso);</code></pre>
-  <table>
-    <tr><th>Mesma entrada: 5 dias de atraso</th><th>Estratégia</th><th>Multa</th></tr>
-    <tr><td>Ana (ESTUDANTE)</td><td><code class="i">MultaEstudanteStrategy</code></td><td><b>R$ 10,00</b></td></tr>
-    <tr><td>Carlos (PROFESSOR)</td><td><code class="i">MultaProfessorStrategy</code></td><td><b>R$ 5,00</b></td></tr>
-  </table>
-  <div class="co la"><h4>Sem o padrão</h4>Um <code class="i">if/else</code> por tipo dentro do service, que cresce a cada regra nova. Com Strategy, um tipo novo = <b>uma classe nova</b> com <code class="i">@Component("NOVO")</code>, sem tocar no que existe (Open-Closed). <span class="mu">Onde: <code class="i">br.com.biblioteca.strategy</code></span></div>
-  <div class="nota"><b>🎤 Fala:</b> “A Factory decide qual objeto criar; a Strategy decide qual comportamento executar. Mesma quantidade de dias, conta diferente — e nenhum if no service.”</div>
-</section>
-
-<!-- ======================================================= 8 PADRÕES JUNTOS -->
-<section id="s8">
-  <h2>8. Os quatro padrões no mesmo fluxo</h2> <span class="quem">Haru</span><span class="tempo">~30 s</span>
-<div class="fluxo">Livro "Clean Code" está no gênero Tecnologia ─────────────────────────────► COMPOSITE (árvore de gêneros)
+<span class="c">// EmprestimoService.devolver()</span>
+valorMulta = calculadoraMulta.calcular(usuario.getTipo().name(), dias);</pre>
+    </div>`); }
+},
+{
+  id: 12, curto: 'Strategy — R$ 10 × R$ 5', presenter: 'Haru', tempo: 40,
+  sec: '2. Padrões GoF — Strategy', titulo: 'Mesma entrada, comportamentos diferentes', rodape: 'GET /multas/simular?tipo=PROFESSOR&diasAtraso=5 → R$ 5,00',
+  roteiro: [
+    '<strong>Fala:</strong> “Mesmos 5 dias de atraso: a Ana, estudante, paga <strong>R$ 10,00</strong>; o Carlos, professor, paga <strong>R$ 5,00</strong> — e nenhum <code>if</code> no service.”',
+    '<strong>Open-Closed:</strong> “Um tipo novo é só uma classe nova com <code>@Component(\"NOVO\")</code>; nada do que existe muda.”',
+    '<strong>Frase-chave:</strong> “A Factory decide qual objeto criar; a Strategy decide qual comportamento executar.”'
+  ],
+  sabatina: [
+    '<strong>Onde está a diária?</strong> No Singleton (<code>2.00</code>); a estratégia do professor aplica <code>FATOR_DESCONTO = 0.5</code>.',
+    '<strong>Devolução no prazo?</strong> <code>diasAtraso = 0</code> → multa <code>0.00</code> em qualquer estratégia.',
+    '<strong>Por que não um enum com método?</strong> Serviria para casos simples, mas misturaria regra no modelo e perderia a injeção do Spring (as estratégias dependem do Singleton).'
+  ],
+  tecnico: [
+    '<strong>Cálculo:</strong> estudante <code>2.00 × dias</code>; professor <code>2.00 × 0.5 × dias</code>; <code>setScale(2, HALF_UP)</code>.',
+    '<strong>Teste:</strong> <code>MultaStrategyTest</code> (contexto, rotas M1–M4 e devoluções reais).'
+  ],
+  render() { return slide(this, `
+    <div style="text-align:center"><span class="badge" style="background:#0f172a;color:#fff;border:0;font-size:19px;padding:8px 22px">5 dias de atraso</span></div>
+    <div class="cols c2" style="text-align:center">
+      <div class="card" style="border:2px solid var(--a);background:#eff6ff">
+        <div style="font-weight:700;color:var(--a)">Ana · ESTUDANTE</div><div>${ic('MultaEstudanteStrategy')}</div>
+        <div style="margin-top:6px;color:var(--mu)">5 × R$ 2,00</div><div class="big" style="font-size:52px">R$ 10,00</div></div>
+      <div class="card" style="border:2px solid var(--p);background:#f5f3ff">
+        <div style="font-weight:700;color:var(--p)">Carlos · PROFESSOR</div><div>${ic('MultaProfessorStrategy')}</div>
+        <div style="margin-top:6px;color:var(--mu)">5 × R$ 1,00</div><div class="big" style="font-size:52px;color:var(--p)">R$ 5,00</div></div>
+    </div>
+    <div class="cols c2">
+      ${co('la', 'Sem o padrão', 'Um ' + ic('if/else') + ' por tipo dentro do service, que cresce a cada regra nova.')}
+      ${co('ve', 'Open-Closed', 'Tipo novo = <b>uma classe nova</b> com ' + ic('@Component("NOVO")') + '. Contexto, service e controllers não mudam.')}
+    </div>`); }
+},
+{
+  id: 13, curto: 'Os 4 padrões no mesmo fluxo', presenter: 'Haru', tempo: 30,
+  sec: '2. Padrões GoF — Integração', titulo: 'Os quatro padrões no mesmo fluxo', rodape: 'Um empréstimo, quatro padrões',
+  roteiro: [
+    '<strong>Fala:</strong> “Os padrões não estão soltos: <strong>um único empréstimo passa pelos quatro</strong>.” Percorra o diagrama de cima para baixo.',
+    '<strong>Tabela:</strong> cada requisito da Opção B, onde está e como provamos.',
+    '<strong>Transição:</strong> “A Larissa vai mostrar isso rodando.”'
+  ],
+  sabatina: [
+    '<strong>Como se conectam?</strong> O Composite organiza o acervo; no empréstimo, a Factory cria a assinatura lendo o Singleton; na devolução, a Strategy calcula a multa lendo a diária do Singleton.',
+    '<strong>Qual foi o mais difícil?</strong> (Resposta pessoal — sugestão: Composite, pela recursão e pelo cuidado com N+1 e ciclos.)'
+  ],
+  tecnico: [
+    '<strong>Provas automatizadas:</strong> <code>SingletonConfiguracoesTest</code>, <code>AssinaturaFactoryTest</code>, <code>MultaStrategyTest</code>, <code>EmprestimoFluxoTest</code>, <code>LivroFluxoTest</code>.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-7-5">
+<pre class="fluxo" style="font-size:16px">Livro “Clean Code” no gênero Tecnologia ──────────► <span class="tag t-co">COMPOSITE</span>
 
 POST /emprestimos  (Carlos, PROFESSOR)
-   EmprestimoService
-     ├─ assinaturaFactory.criar(PROFESSOR) ──► AssinaturaProfessor ────────────► FACTORY
-     │     └─ lê prazo 14 e limite 3 de ConfiguracoesBiblioteca ──────────────► SINGLETON
-     ├─ limite 5? ok    estoque? ok (5 → 4)
-     └─ dataPrevista = retirada + 28 dias
+  ├─ assinaturaFactory.criar(PROFESSOR) ──────────► <span class="tag t-fa">FACTORY</span>
+  │    └─ lê prazo 14 e limite 3 da configuração ──► <span class="tag t-sg">SINGLETON</span>
+  ├─ limite 5 ok · estoque 5 → 4
+  └─ devolver em 28 dias
 
 PATCH /emprestimos/2/devolucao  (5 dias de atraso)
-   EmprestimoService
-     └─ calculadoraMulta.calcular("PROFESSOR", 5) ──► MultaProfessorStrategy ──► STRATEGY
-            └─ diária 2,00 vem do Singleton × 0,5 × 5 dias = R$ 5,00</div>
-  <table>
-    <tr><th>Padrão</th><th>Requisito da Opção B</th><th>Onde</th><th>Prova</th></tr>
-    <tr><td><b>Singleton</b></td><td>Configuração (prazos, limites)</td><td><code class="i">config/ConfiguracoesBiblioteca</code></td><td><code class="i">/debug/instancias</code></td></tr>
-    <tr><td><b>Factory</b></td><td>Tipos de assinatura</td><td><code class="i">factory/AssinaturaFactory</code></td><td>28 × 14 dias</td></tr>
-    <tr><td><b>Composite</b></td><td>Gêneros e subgêneros</td><td><code class="i">model/Genero</code></td><td><code class="i">/generos/arvore</code></td></tr>
-    <tr><td><b>Strategy</b></td><td>Multa por tipo de usuário</td><td><code class="i">strategy/CalculadoraMulta</code></td><td>R$ 5 × R$ 10</td></tr>
-  </table>
-  <div class="nota"><b>🎤 Fala:</b> “Os padrões não estão soltos: um único empréstimo passa pelos quatro. A Larissa vai mostrar isso rodando.”</div>
-</section>
+  └─ calculadoraMulta.calcular("PROFESSOR", 5) ──► <span class="tag t-st">STRATEGY</span>
+       └─ diária R$ 2,00 do Singleton × 0,5 × 5 = R$ 5,00</pre>
+      <table class="t"><tr><th>Padrão</th><th>Requisito</th><th>Prova</th></tr>
+        <tr><td><b>Singleton</b></td><td>Configuração (prazos, limites)</td><td>${ic('/debug/instancias')}</td></tr>
+        <tr><td><b>Factory</b></td><td>Tipos de assinatura</td><td>28 × 14 dias</td></tr>
+        <tr><td><b>Composite</b></td><td>Gêneros e subgêneros</td><td>${ic('/generos/arvore')}</td></tr>
+        <tr><td><b>Strategy</b></td><td>Multa por tipo</td><td>R$ 5 × R$ 10</td></tr></table>
+    </div>`); }
+},
+{
+  id: 14, curto: 'Demonstração ao vivo', presenter: 'Larissa', tempo: 140,
+  sec: '3. Demonstração', titulo: 'Sistema rodando ao vivo', rodape: 'Insomnia → pasta “0 - AV2 Demonstracao” · servidor em localhost:8081',
+  roteiro: [
+    '<strong>Antes da aula:</strong> <code>.\\mvnw.cmd spring-boot:run</code> e, no Insomnia, pasta <code>0 - AV2 Demonstracao</code>, rodar <strong>P1 a P7</strong>. Se o servidor reiniciar, rodar P1–P7 de novo (banco em memória).',
+    '<strong>Na TV:</strong> mostre o Insomnia (ou Swagger) — dá para alternar a janela da TV para o Insomnia e voltar depois.',
+    '<strong>D1</strong> <code>GET /generos/arvore</code> — “Composite: Literatura › Ficção › Fantasia, com <code>folha</code>.”',
+    '<strong>D2</strong> <code>GET /debug/instancias</code> — “Singleton: hashes iguais, <code>mesmaInstancia: true</code>.”',
+    '<strong>D3</strong> <code>GET /assinaturas</code> — “Factory: estudante 14/3, professor 28/5.”',
+    '<strong>D4 / D5</strong> — Ana em 01/11 → <strong>15/11</strong>; Carlos em 01/10 → <strong>29/10</strong>. Se perguntarem: o <code>diasAtraso</code> do empréstimo ativo é contado até hoje; a multa só é gravada na devolução.',
+    '<strong>D6</strong> <code>GET /livros/1</code> — estoque <strong>5 → 3</strong>.',
+    '<strong>D7 / D8</strong> — Ana 5 dias → <strong>R$ 10,00</strong>; Carlos 5 dias → <strong>R$ 5,00</strong>. “Mesma entrada, multas diferentes: Strategy.”',
+    '<strong>D9</strong> devolver de novo → <strong>409</strong> com mensagem · <strong>D10</strong> estoque volta para <strong>5</strong>.',
+    '<strong>Tempo apertado?</strong> Só D1, D2, D3, D7 e D8 (~1 min). Alternativa: Swagger → Try it out.'
+  ],
+  sabatina: [
+    '<strong>E se o servidor cair?</strong> Subir de novo e rodar P1–P7 (H2 em memória); reserva: vídeo de backup (opcional na Aula 16).',
+    '<strong>Por que datas no passado?</strong> O DTO aceita <code>dataEmprestimo</code> e <code>dataDevolucao</code> para simular atraso; sem data, usa hoje.',
+    '<strong>Onde ver no banco?</strong> H2 Console <code>/h2-console</code> (JDBC <code>jdbc:h2:mem:bibliotech</code>, usuário <code>sa</code>).'
+  ],
+  tecnico: [
+    '<strong>Conferido com o servidor recém-ligado:</strong> D1 200 · D2 200 · D3 200 · D4 201 · D5 201 · D6 200 (disp. 3) · D7 200 (10.00) · D8 200 (5.00) · D9 409 · D10 200 (disp. 5).',
+    '<strong>Corpos:</strong> D4 <code>{"usuarioId":1,"livroId":1,"dataEmprestimo":"2026-11-01"}</code> · D7 <code>{"dataDevolucao":"2026-11-20"}</code> · D8 <code>{"dataDevolucao":"2026-11-03"}</code>.'
+  ],
+  render() { return slide(this, `
+    <div class="cols c-7-5">
+      <table class="t" style="font-size:14px">
+        <tr><th>#</th><th>Requisição</th><th>Resultado</th><th>Padrão</th></tr>
+        ${[
+          ['D1', 'GET /generos/arvore', 'Literatura › Ficção › Fantasia', 'Composite', 't-co'],
+          ['D2', 'GET /debug/instancias', 'mesmaInstancia: true', 'Singleton', 't-sg'],
+          ['D3', 'GET /assinaturas', '14/3 · 28/5', 'Factory', 't-fa'],
+          ['D4', 'POST /emprestimos (Ana, 01/11)', 'devolver até 15/11', 'Factory', 't-fa'],
+          ['D5', 'POST /emprestimos (Carlos, 01/10)', 'devolver até 29/10', 'Factory', 't-fa'],
+          ['D6', 'GET /livros/1', 'estoque 5 → 3', 'Regra', 't-re'],
+          ['D7', 'PATCH devolução Ana (20/11)', '5 dias → R$ 10,00', 'Strategy', 't-st'],
+          ['D8', 'PATCH devolução Carlos (03/11)', '5 dias → R$ 5,00', 'Strategy', 't-st'],
+          ['D9', 'PATCH devolução Ana de novo', '409 + mensagem', 'Erros', 't-er'],
+          ['D10', 'GET /livros/1', 'estoque volta a 5', 'Regra', 't-re']
+        ].map(([n, r, o, p, c]) => `<tr><td><b style="color:var(--p)">${n}</b></td><td>${ic(r)}</td><td>${o}</td><td><span class="tag ${c}">${p}</span></td></tr>`).join('')}
+      </table>
+      <div class="stack">
+        ${co('az', 'Insomnia', 'Pasta <b>“0 - AV2 Demonstracao”</b><br>P1–P7 preparo (antes da aula)<br>D1–D10 ao vivo')}
+        ${co('vm', 'Erro com mensagem (D9)', ic('409 {"erro":"regra_de_negocio", "mensagem":"Emprestimo ja foi devolvido"}'))}
+        ${co('pu', 'Alternativa', 'Swagger: ' + ic('localhost:8081/swagger-ui.html') + ' → Try it out')}
+      </div>
+    </div>`); }
+},
+{
+  id: 15, curto: 'Fechamento', presenter: 'Larissa', tempo: 30,
+  sec: '4. Fechamento', titulo: 'Lições aprendidas e próximos passos', rodape: 'BiblioTech — 4 padrões GoF aplicados num sistema funcional',
+  roteiro: [
+    '<strong>Lições:</strong> “No Spring, Singleton é escopo do bean; Factory cria e Strategy se comporta; o <code>Map</code> injetado elimina <code>if</code>; Composite com 1 SELECT evita N+1; erros centralizados deixam a API explicativa.”',
+    '<strong>Próximos passos:</strong> Flyway (Aula 13), Spring Security e JWT (Aulas 14–15), frontend React (Aulas 17–20).',
+    '<strong>Entregáveis:</strong> repositório Git, README, Swagger, documentação passo a passo e 11 testes.'
+  ],
+  sabatina: [
+    '<strong>Por que não tem login?</strong> A AV2 exige 4 padrões, fluxo ponta a ponta, banco e MVC; Security/JWT é o próximo passo (Aulas 14–15).',
+    '<strong>Por que H2 e ddl-auto=update?</strong> Banco em memória para desenvolvimento; o próximo passo é Flyway com migrações versionadas.',
+    '<strong>O que fariam diferente?</strong> (Sugestão) começar os testes automatizados mais cedo e versionar o banco desde o início.'
+  ],
+  tecnico: [
+    '<strong>Documentação:</strong> <code>README.md</code> · <code>docs/BiblioTech-Documentacao.md</code>/<code>.docx</code> · Swagger (<code>/swagger-ui.html</code>, <code>/api-docs</code>).'
+  ],
+  render() { return slide(this, `
+    <div class="cols c2">
+      <div class="card"><h4>Lições aprendidas</h4><ul style="font-size:16px">
+        <li>No Spring, <b>Singleton é escopo do bean</b>, não ${ic('getInstance()')}</li>
+        <li><b>Factory cria, Strategy se comporta</b>: os dois no mesmo empréstimo</li>
+        <li>${ic('Map&lt;String, Strategy&gt;')} injetado elimina ${ic('if/switch')} (Open-Closed)</li>
+        <li>Composite + <b>1 SELECT</b> + recursão evita N+1</li>
+        <li>Erros centralizados (${ic('@RestControllerAdvice')}) explicam o problema</li></ul></div>
+      <div class="card"><h4>Próximos passos</h4><ul style="font-size:16px">
+        <li>Flyway: banco versionado (Aula 13)</li>
+        <li>Spring Security + JWT: login e rotas protegidas (Aulas 14–15)</li>
+        <li>Frontend React consumindo a API (Aulas 17–20)</li>
+        <li>Rotas versionadas em ${ic('/api/v1')}</li></ul></div>
+    </div>
+    ${co('ve', 'Entregáveis', 'Repositório Git · ' + ic('README.md') + ' · Swagger · documentação passo a passo com a aula de referência de cada etapa · coleção Insomnia · 11 testes automatizados')}`); }
+},
+{
+  id: 16, curto: 'Obrigado — perguntas', presenter: 'Larissa', tempo: 10,
+  roteiro: [
+    '<strong>Fala:</strong> “Obrigado! Estamos à disposição para as perguntas.”',
+    '<strong>Sabatina (4 min):</strong> o professor pode perguntar a <strong>qualquer membro</strong> sobre <strong>qualquer padrão</strong>. Aperte <code>G</code>, vá ao slide do padrão perguntado e abra a aba <strong>❓ Sabatina</strong> (tecla <code>2</code>) — a TV mostra o slide junto.',
+    '<strong>Como responder:</strong> problema → solução → onde está no código; se não souber, diga como verificaria no projeto.'
+  ],
+  sabatina: [
+    '<strong>Singleton:</strong> por que não <code>static final</code>? · thread-safe? · como provam? → slides 5 e 6.',
+    '<strong>Factory:</strong> como adicionar FUNCIONARIO? · Factory × Strategy? · por que não é tabela? → slides 7 e 8.',
+    '<strong>Composite:</strong> loop infinito? · por que 1 SELECT? → slides 9 e 10.',
+    '<strong>Strategy:</strong> como o Spring monta o Map? · tipo sem estratégia? → slides 11 e 12.',
+    '<strong>Projeto:</strong> DTO × entidade, erros, estoque, BigDecimal, H2, testes, /debug, login → slides 3, 4 e 15.'
+  ],
+  tecnico: [
+    '<strong>Comandos:</strong> <code>.\\mvnw.cmd spring-boot:run</code> · <code>.\\mvnw.cmd clean test</code> · Swagger <code>localhost:8081/swagger-ui.html</code> · H2 <code>localhost:8081/h2-console</code>.'
+  ],
+  render: () => `<div class="capa">
+    <h1>Obrigado!</h1>
+    <p style="font-size:34px;color:#fff;margin-top:14px">Perguntas?</p>
+    <div style="margin-top:30px">${['Erickson', 'Felipe', 'Haru', 'Larissa'].map(n => `<span class="badge" style="font-size:19px">${n}</span>`).join('')}</div>
+    <div style="margin-top:40px;display:flex;gap:14px;justify-content:center">
+      ${[['Swagger', 'localhost:8081/swagger-ui.html'], ['Documentação', 'README.md · docs/'], ['Padrões', 'Singleton · Factory · Composite · Strategy']].map(([a, b]) => `<div style="background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:12px 18px"><div style="font-size:13px;color:#ddd6fe;text-transform:uppercase;font-weight:700">${a}</div><div style="font-size:17px">${b}</div></div>`).join('')}
+    </div>
+  </div>`
+}
+];
 
-<!-- ======================================================= 9 DEMO -->
-<section id="s9">
-  <h2>9. Demonstração ao vivo</h2> <span class="quem">Larissa</span><span class="tempo">~2,5 min</span>
-  <div class="co az"><h4>Antes da aula (não conta no tempo)</h4>
-  1) <code class="i">.\mvnw.cmd spring-boot:run</code> &nbsp; 2) No Insomnia, pasta <b>“0 - AV2 Demonstracao”</b>, rodar <b>P1 a P7</b> (preparo: 4 gêneros, Ana, Carlos e o livro Clean Code). Se o servidor reiniciar, rodar P1–P7 de novo (o banco H2 é em memória).</div>
-  <table>
-    <tr><th>#</th><th>Requisição (pasta “0 - AV2 Demonstracao”)</th><th>O que mostrar</th><th>Padrão</th></tr>
-    <tr><td>D1</td><td><code class="i">GET /generos/arvore</code></td><td>Literatura › Ficção › Fantasia, <code class="i">folha: true/false</code></td><td>Composite</td></tr>
-    <tr><td>D2</td><td><code class="i">GET /debug/instancias</code></td><td>hashes iguais, <code class="i">mesmaInstancia: true</code></td><td>Singleton</td></tr>
-    <tr><td>D3</td><td><code class="i">GET /assinaturas</code></td><td><code class="i">AssinaturaEstudante</code> 14/3 · <code class="i">AssinaturaProfessor</code> 28/5</td><td>Factory</td></tr>
-    <tr><td>D4</td><td><code class="i">POST /emprestimos</code> Ana, 01/11</td><td><code class="i">dataPrevista: 2026-11-15</code> (14 dias)</td><td>Factory</td></tr>
-    <tr><td>D5</td><td><code class="i">POST /emprestimos</code> Carlos, 01/10</td><td><code class="i">dataPrevista: 2026-10-29</code> (28 dias)</td><td>Factory</td></tr>
-    <tr><td>D6</td><td><code class="i">GET /livros/1</code></td><td>estoque disponível <b>5 → 3</b></td><td>regra de estoque</td></tr>
-    <tr><td>D7</td><td><code class="i">PATCH /emprestimos/1/devolucao</code> 20/11</td><td>Ana: 5 dias → <b>R$ 10,00</b></td><td>Strategy</td></tr>
-    <tr><td>D8</td><td><code class="i">PATCH /emprestimos/2/devolucao</code> 03/11</td><td>Carlos: 5 dias → <b>R$ 5,00</b></td><td>Strategy</td></tr>
-    <tr><td>D9</td><td><code class="i">PATCH /emprestimos/1/devolucao</code> de novo</td><td><b>409</b> <code class="i">{"erro":"regra_de_negocio","mensagem":"Emprestimo ja foi devolvido"}</code></td><td>erros centralizados</td></tr>
-    <tr><td>D10</td><td><code class="i">GET /livros/1</code></td><td>estoque voltou para <b>5</b></td><td>regra de estoque</td></tr>
-  </table>
-  <div class="co la"><h4>Se o tempo apertar</h4>Faça só D1, D2, D3, D7 e D8: cobrem os 4 padrões em ~1 min. Alternativa ao Insomnia: <code class="i">http://localhost:8081/swagger-ui.html</code> → <b>Try it out</b>.</div>
-  <div class="nota"><b>🎤 Fala (D4/D5):</b> “O <code class="i">diasAtraso</code> que aparece no empréstimo ainda ativo é calculado até hoje; a multa só é gravada na devolução.” &nbsp; <b>(D7/D8):</b> “Mesmos 5 dias de atraso, multas diferentes: é a Strategy.”</div>
-</section>
+// Fim planejado (acumulado) de cada slide, em segundos — total 12:00
+const FIM_PLANEJADO = [];
+SLIDES.reduce((acc, s, i) => (FIM_PLANEJADO[i] = acc + s.tempo), 0);
+const TOTAL_BLOCO = {};
+SLIDES.forEach(s => TOTAL_BLOCO[s.presenter] = (TOTAL_BLOCO[s.presenter] || 0) + s.tempo);
 
-<!-- ======================================================= 10 FECHAMENTO -->
-<section id="s10">
-  <h2>10. Fechamento</h2> <span class="quem">Larissa</span><span class="tempo">~30 s</span>
-  <div class="grid2">
-    <div class="card"><h4>Lições aprendidas</h4><ul>
-      <li><b>No Spring, Singleton é escopo do bean</b>, não <code class="i">getInstance()</code></li>
-      <li><b>Factory cria, Strategy se comporta</b>: os dois convivem no mesmo empréstimo</li>
-      <li><code class="i">Map&lt;String, Strategy&gt;</code> injetado elimina <code class="i">if/switch</code> (Open-Closed)</li>
-      <li>Composite + 1 SELECT + recursão evita N+1</li>
-      <li>Erros centralizados (<code class="i">@RestControllerAdvice</code>) deixam a API explicativa</li></ul></div>
-    <div class="card"><h4>Próximos passos</h4><ul>
-      <li>Flyway: tabelas e dados iniciais versionados (Aula 13)</li>
-      <li>Spring Security + JWT: login e rotas protegidas (Aulas 14–15)</li>
-      <li>Frontend React consumindo a API (Aulas 17–20)</li>
-      <li>Rotas versionadas em <code class="i">/api/v1</code></li></ul></div>
-  </div>
-  <div class="co ve"><h4>Entregáveis</h4>Código no repositório Git · <code class="i">README.md</code> · Swagger em <code class="i">/swagger-ui.html</code> · <code class="i">docs/BiblioTech-Documentacao</code> (passo a passo com a aula de referência de cada etapa) · coleção Insomnia · 11 testes automatizados.</div>
-  <p style="text-align:center;font-size:1.3rem;margin-top:1.5rem"><b>Obrigado! Perguntas?</b></p>
-</section>
+// =====================================================================
+// 2. QUAL TELA ESTÁ ABERTA? (notebook é o padrão; ?tela=tv é a da TV)
+// =====================================================================
+const params = new URLSearchParams(location.search);
+const EH_TV = params.get('tela') === 'tv';
 
-<!-- ======================================================= APOIO SABATINA -->
-<section id="a1">
-  <h2>A1. Apoio para a sabatina (não projetar) — os 4 padrões</h2> <span class="quem">Todos</span>
-  <p class="mu">A Aula 16 avisa: o professor pergunta a <b>qualquer membro</b> sobre <b>qualquer padrão</b>, aprofundando um nível. Estudem todas.</p>
-  <table>
-    <tr><th>Pergunta provável</th><th>Resposta curta</th></tr>
-    <tr><td>Por que não usar <code class="i">static final</code> em vez do Singleton?</td><td>Constantes estáticas espalham os valores e não podem ser injetadas nem trocadas em teste. O bean é único, injetável e centraliza tudo; Factory e Strategy leem dele.</td></tr>
-    <tr><td>Por que não escreveram <code class="i">getInstance()</code>?</td><td>No Spring o container já garante 1 instância por contexto (escopo singleton). Singleton manual quebra a injeção de dependência e dificulta testes (Aula 10).</td></tr>
-    <tr><td>O Singleton é thread-safe?</td><td>Sim: é imutável (só campos <code class="i">final</code>, sem setters). Estado mutável compartilhado entre requisições seria corrida de dados.</td></tr>
-    <tr><td>Como provam que é uma instância só?</td><td><code class="i">/debug/instancias</code> compara o <code class="i">identityHashCode</code> no controller e no service; o teste <code class="i">SingletonConfiguracoesTest</code> usa <code class="i">assertSame</code>; o log <code class="i">@PostConstruct</code> aparece 1 vez.</td></tr>
-    <tr><td>E se aparecer <code class="i">@Scope("prototype")</code>?</td><td>Cada injeção ganharia um objeto novo: <code class="i">mesmaInstancia</code> viraria <code class="i">false</code>.</td></tr>
-    <tr><td>Qual a diferença entre Factory e Strategy?</td><td>Factory decide <b>qual objeto criar</b> (a assinatura); Strategy decide <b>qual algoritmo executar</b> (o cálculo da multa).</td></tr>
-    <tr><td>Como adicionar um tipo FUNCIONARIO?</td><td>Valor novo no enum <code class="i">TipoUsuario</code>; o <code class="i">switch</code> da Factory deixa de compilar até tratar o caso (exaustivo) → criar <code class="i">AssinaturaFuncionario</code>; criar <code class="i">@Component("FUNCIONARIO")</code> de multa. Service e controllers não mudam.</td></tr>
-    <tr><td>Por que a assinatura não é tabela no banco?</td><td>É um value object derivado do <code class="i">tipo</code> do usuário (como o cupom da Aula 10): o banco guarda só o tipo e a fábrica recria a assinatura.</td></tr>
-    <tr><td>Como o Spring monta o <code class="i">Map</code> da Strategy?</td><td>Injeta todos os beans que implementam <code class="i">MultaStrategy</code>, com a chave = nome do bean (<code class="i">@Component("ESTUDANTE")</code>).</td></tr>
-    <tr><td>E um tipo sem estratégia?</td><td><code class="i">CalculadoraMulta</code> lança <code class="i">ResourceNotFoundException</code> → 404 <code class="i">"Estrategia de multa invalida"</code>.</td></tr>
-    <tr><td>Por que o Composite não dá loop infinito?</td><td><code class="i">adicionarSubgenero</code> recusa o próprio gênero como filho; a recursão para nas folhas (sem filhos).</td></tr>
-    <tr><td>Por que a árvore usa 1 SELECT só?</td><td><code class="i">findAll()</code> uma vez e montagem em memória; navegar <code class="i">subgeneros</code> (LAZY) nó a nó geraria N+1 consultas.</td></tr>
-  </table>
-</section>
+let atual = 0;
+let abaAtiva = 'roteiro';
+let tamanhoNotas = 15;
+let janelaTV = null;
+let tvConectada = false;
 
-<section id="a2">
-  <h2>A2. Apoio para a sabatina (não projetar) — projeto e Spring</h2> <span class="quem">Todos</span>
-  <table>
-    <tr><th>Pergunta provável</th><th>Resposta curta</th></tr>
-    <tr><td>Por que DTO e não a entidade no controller?</td><td>Controla o que entra e sai (o cliente não manda <code class="i">id</code> nem estoque), evita recursão no JSON (<code class="i">Genero</code>↔<code class="i">subgeneros</code>) e o <code class="i">LazyInitializationException</code> (Aula 08).</td></tr>
-    <tr><td>Onde ficam as regras de negócio?</td><td>Nos services. Controller só recebe, valida (<code class="i">@Valid</code>) e repassa.</td></tr>
-    <tr><td>Como a API trata erros?</td><td>Services lançam exceções do domínio; o <code class="i">ApiErrorHandler</code> (<code class="i">@RestControllerAdvice</code>) converte: 404 <code class="i">nao_encontrado</code>, 409 <code class="i">regra_de_negocio</code>, 400 <code class="i">validacao</code>/<code class="i">json_invalido</code>/<code class="i">parametro_invalido</code>/<code class="i">requisicao_invalida</code>.</td></tr>
-    <tr><td>O que garante o estoque?</td><td>No empréstimo: <code class="i">quantidadeDisponivel &gt; 0</code> senão 409, depois −1; na devolução +1. Tudo em <code class="i">@Transactional</code>.</td></tr>
-    <tr><td>Por que <code class="i">BigDecimal</code> na multa?</td><td><code class="i">double</code> tem erro de arredondamento; dinheiro usa <code class="i">BigDecimal</code> com escala 2.</td></tr>
-    <tr><td>Por que H2 e <code class="i">ddl-auto=update</code>?</td><td>Banco em memória para desenvolvimento; as tabelas nascem das <code class="i">@Entity</code>. Próximo passo é Flyway (Aula 13), com migrações versionadas.</td></tr>
-    <tr><td>Como testaram?</td><td>11 testes JUnit + MockMvc (cada um com banco H2 próprio) e 60 requisições na coleção do Insomnia; Swagger em <code class="i">/swagger-ui.html</code>.</td></tr>
-    <tr><td>Por que o <code class="i">/debug</code> ainda existe se a Aula 12 manda remover?</td><td>Decisão consciente: é a prova ao vivo do Singleton exigida na AV2. Está isolado no grupo “Diagnostico” e será removido depois; a prova permanece no <code class="i">SingletonConfiguracoesTest</code>.</td></tr>
-    <tr><td>Por que não tem login?</td><td>A AV2 exige os 4 padrões, um fluxo ponta a ponta, banco e MVC. Security/JWT (Aulas 14–15) são o próximo passo.</td></tr>
-  </table>
-  <div class="co pu"><h4>Checklist da Aula 16</h4>
-  ☐ Aplicação informada ao professor (Opção B — BiblioTech) · ☐ Sobe limpo com <code class="i">./mvnw spring-boot:run</code> · ☐ 4 padrões identificáveis · ☐ Fluxo ponta a ponta testado · ☐ Slides com o código dos 4 padrões · ☐ Todos ensaiaram (cronômetro: 12 min) · ☐ Vídeo de backup (opcional, até 2 min) · ☐ Slides + link do repositório enviados até o início da aula</div>
-</section>
+// =====================================================================
+// 3. SINCRONIZAÇÃO NOTEBOOK ⇄ TV (BroadcastChannel + localStorage + postMessage)
+// =====================================================================
+const CANAL = 'bibliotech_av2_sync_v2';
+const CHAVE = 'bibliotech_av2_slide';
+let canal = null;
+try { if ('BroadcastChannel' in window) canal = new BroadcastChannel(CANAL); } catch (e) {}
+try { const s = parseInt(localStorage.getItem(CHAVE), 10); if (s >= 0 && s < SLIDES.length) atual = s; } catch (e) {}
 
-<footer>BiblioTech · Seminário GoF + Mini-Projeto (AV2) · Desenvolvimento para Servidores II · 5º Semestre / 2026</footer>
-</div>
+function enviar(tipo) {
+  const msg = { tipo, slide: atual, bibliotech: true };
+  try { localStorage.setItem(CHAVE, String(atual)); } catch (e) {}
+  if (canal) canal.postMessage(msg);
+  if (janelaTV && !janelaTV.closed) { try { janelaTV.postMessage(msg, '*'); } catch (e) {} }
+  if (EH_TV && window.opener) { try { window.opener.postMessage(msg, '*'); } catch (e) {} }
+}
 
-<div class="contador" id="contador"></div>
-<div class="toolbar">
-  <button class="sec" id="btnNotas" title="Mostrar/ocultar notas de fala (N)" style="display:none">🎤 Notas</button>
-  <button id="btnModo" title="Modo apresentação (Esc para sair)">▶ Apresentar</button>
-</div>
-
-<script>
-// Botão "Copiar" em cada bloco de código (igual aos arquivos das aulas)
-document.querySelectorAll('pre').forEach(function (pre) {
-  var b = document.createElement('button');
-  b.className = 'copy-btn'; b.textContent = 'Copiar';
-  b.addEventListener('click', function () {
-    var txt = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
-    navigator.clipboard.writeText(txt).then(function () {
-      b.textContent = 'Copiado!'; b.classList.add('ok');
-      setTimeout(function () { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1500);
-    });
-  });
-  pre.appendChild(b);
+function receber(m) {
+  if (!m || !m.bibliotech) return;
+  if (m.tipo === 'SLIDE' && m.slide !== atual) irPara(m.slide, false);
+  else if (m.tipo === 'TV_PRONTA' && !EH_TV) { statusTV(true); enviar('SLIDE'); }
+  else if (m.tipo === 'TV_FECHOU' && !EH_TV) statusTV(false);
+}
+if (canal) canal.onmessage = e => receber(e.data);
+window.addEventListener('message', e => receber(e.data));
+window.addEventListener('storage', e => {
+  if (e.key === CHAVE && e.newValue !== null) { const i = parseInt(e.newValue, 10); if (i !== atual && i >= 0) irPara(i, false); }
 });
 
-// Modo apresentação: cada <section> (exceto o índice) vira um slide
-var slides = Array.prototype.slice.call(document.querySelectorAll('section:not(.indice)'));
-var atual = 0;
-var body = document.body;
-var btnModo = document.getElementById('btnModo');
-var btnNotas = document.getElementById('btnNotas');
-var contador = document.getElementById('contador');
-
-function mostrar(i) {
-  atual = Math.max(0, Math.min(slides.length - 1, i));
-  slides.forEach(function (s, k) { s.classList.toggle('ativo', k === atual); });
-  slides[atual].scrollTop = 0;
-  // Rótulo igual ao número do título: capa, 1 a 10, A1 e A2 (apoio da sabatina)
-  var id = slides[atual].id || '';
-  var rotulo = id === '' ? 'Capa' : (id.charAt(0) === 'a' ? 'Apoio ' + id.toUpperCase() : 'Slide ' + id.slice(1) + ' de 10');
-  contador.textContent = rotulo + '   ·   ← → navegar   ·   N notas   ·   F tela cheia   ·   Esc sair';
-}
-// Posição do slide pelo id da seção ("s4", "a1"...); a capa é a posição 0
-function posicaoDe(id) {
-  for (var k = 0; k < slides.length; k++) { if (slides[k].id === id) return k; }
-  return 0;
-}
-function entrar() {
-  body.classList.add('slides', 'sem-notas');
-  btnModo.textContent = '✕ Sair'; btnNotas.style.display = '';
-  mostrar(atual);
-}
-function sair() {
-  body.classList.remove('slides');
-  btnModo.textContent = '▶ Apresentar'; btnNotas.style.display = 'none';
-  slides.forEach(function (s) { s.classList.remove('ativo'); });
-  if (document.fullscreenElement) document.exitFullscreen();
-}
-btnModo.addEventListener('click', function () { body.classList.contains('slides') ? sair() : entrar(); });
-btnNotas.addEventListener('click', function () { body.classList.toggle('sem-notas'); });
-
-// Atalho para ensaiar: abrir o arquivo com #slide=N entra no modo apresentação no slide N
-// (bibliotech.html#slide=0 = capa, #slide=4 = Singleton, #slide=A1 = apoio da sabatina)
-var m = location.hash.match(/slide=(A?\d+)/i);
-if (m) {
-  var alvo = m[1].toUpperCase();
-  atual = alvo === '0' ? 0 : posicaoDe(alvo.charAt(0) === 'A' ? 'a' + alvo.slice(1) : 's' + alvo);
-  entrar();
+function statusTV(on) {
+  tvConectada = on;
+  const s = document.getElementById('status-tv');
+  s.textContent = on ? '📺 TV: conectada' : '📺 TV: desconectada';
+  s.classList.toggle('on', on);
 }
 
-document.addEventListener('keydown', function (e) {
-  if (!body.classList.contains('slides')) return;
-  if (['ArrowRight', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual + 1); }
-  else if (['ArrowLeft', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); mostrar(atual - 1); }
-  else if (e.key === 'Home') mostrar(0);
-  else if (e.key === 'End') mostrar(slides.length - 1);
-  else if (e.key === 'Escape') sair();
-  else if (e.key === 'n' || e.key === 'N') body.classList.toggle('sem-notas');
-  else if (e.key === 'f' || e.key === 'F') {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+function abrirTV() {
+  const base = location.href.split('?')[0].split('#')[0];
+  janelaTV = window.open(`${base}?tela=tv&slide=${atual}`, 'BiblioTechTV', 'popup=yes,width=1280,height=720');
+  if (!janelaTV) { aviso('O navegador bloqueou a janela. Permita pop-ups para este arquivo e tente de novo.'); return; }
+  janelaTV.focus();
+  statusTV(true);
+  aviso('Tela da TV aberta: arraste-a para a TV (ou transmita) e aperte F nela.');
+  setTimeout(() => enviar('SLIDE'), 400);
+  setTimeout(() => enviar('SLIDE'), 1200);
+}
+
+// =====================================================================
+// 4. ESCALA 16:9
+// =====================================================================
+function ajustar(vpId, cvId) {
+  const vp = document.getElementById(vpId), cv = document.getElementById(cvId);
+  if (!vp || !cv) return;
+  const esc = Math.min(Math.max(50, vp.clientWidth) / 1280, Math.max(50, vp.clientHeight) / 720);
+  cv.style.transform = `scale(${esc})`;
+}
+function ajustarTudo() {
+  if (EH_TV) { ajustar('vp-tv', 'cv-tv'); return; }
+  ajustar('vp-atual', 'cv-atual');
+  ajustar('vp-prox', 'cv-prox');
+}
+window.addEventListener('resize', ajustarTudo);
+
+// =====================================================================
+// 5. NAVEGAÇÃO E PAINEL DO NOTEBOOK
+// =====================================================================
+let inicioNoSlide = 0;
+
+function irPara(i, avisarOutraTela = true) {
+  if (i < 0 || i >= SLIDES.length) return;
+  if (i !== atual) inicioNoSlide = segundos;
+  atual = i;
+  const s = SLIDES[atual];
+
+  if (EH_TV) {
+    document.getElementById('cv-tv').innerHTML = `<div class="anima">${s.render()}</div>`;
+    ajustarTudo();
+    return;
   }
+
+  document.getElementById('cv-atual').innerHTML = `<div class="anima">${s.render()}</div>`;
+
+  const prox = SLIDES[atual + 1];
+  document.getElementById('cv-prox').innerHTML = prox ? prox.render() : '';
+  document.getElementById('prox-fim').style.display = prox ? 'none' : 'flex';
+  document.getElementById('prox-tit').textContent = prox ? `${prox.id}. ${prox.curto} (${prox.presenter})` : 'fim';
+
+  const p = PESSOAS[s.presenter];
+  const av = document.getElementById('av');
+  av.textContent = p.ini; av.style.background = p.cor;
+  document.getElementById('ap-nome').textContent = s.presenter;
+  document.getElementById('ap-bloco').textContent = p.bloco;
+  document.getElementById('ap-tempo').textContent = fmt(s.tempo);
+  document.getElementById('k-ate').textContent = fmt2(FIM_PLANEJADO[atual]);
+  document.getElementById('k-bloco').textContent = fmt(TOTAL_BLOCO[s.presenter]);
+
+  mostrarNotas();
+  document.getElementById('rod-tit').textContent = `${s.id}. ${s.curto} — ${s.presenter}`;
+  document.getElementById('rod-num').textContent = `${s.id} / ${SLIDES.length}`;
+  document.getElementById('btn-ant').disabled = atual === 0;
+  document.getElementById('btn-prox').disabled = atual === SLIDES.length - 1;
+  document.querySelectorAll('#barra button').forEach((b, k) => b.style.opacity = k <= atual ? '1' : '.25');
+
+  atualizarRitmo();
+  ajustarTudo();
+  if (avisarOutraTela) enviar('SLIDE');
+}
+const proximo = () => irPara(atual + 1);
+const anterior = () => irPara(atual - 1);
+
+function mostrarNotas() {
+  const s = SLIDES[atual];
+  const el = document.getElementById('notas');
+  el.style.fontSize = tamanhoNotas + 'px';
+  el.innerHTML = (s[abaAtiva] || []).map(t => `<div class="n">${t}</div>`).join('');
+  el.scrollTop = 0;
+  document.querySelectorAll('.aba').forEach(b => b.classList.toggle('ativa', b.dataset.aba === abaAtiva));
+}
+function trocarAba(a) { abaAtiva = a; mostrarNotas(); }
+
+// =====================================================================
+// 6. CRONÔMETRO E RITMO (compara com o tempo planejado de cada slide)
+// =====================================================================
+let segundos = 0, relogio = null;
+
+function atualizarRitmo() {
+  if (EH_TV) return;
+  const s = SLIDES[atual];
+  const noSlide = Math.max(0, segundos - inicioNoSlide);
+  const kno = document.getElementById('k-no');
+  kno.textContent = fmt(noSlide);
+  kno.classList.toggle('estourou', noSlide > s.tempo);
+
+  const r = document.getElementById('ritmo');
+  const ini = atual === 0 ? 0 : FIM_PLANEJADO[atual - 1], fim = FIM_PLANEJADO[atual];
+  let txt = 'no ritmo', cls = 'ok';
+  if (!relogio && segundos === 0) { txt = 'parado'; cls = ''; }
+  else if (segundos > 720) { txt = 'passou de 12:00'; cls = 'atr'; }
+  else if (segundos > fim + 10) { txt = 'atrasado ' + fmt(segundos - fim); cls = 'atr'; }
+  else if (segundos < ini - 10) { txt = 'adiantado ' + fmt(ini - segundos); cls = 'adi'; }
+  r.textContent = txt; r.className = 'ritmo ' + cls;
+}
+
+function alternarCronometro() {
+  const b = document.getElementById('cron-btn');
+  if (relogio) { clearInterval(relogio); relogio = null; b.textContent = '▶'; }
+  else {
+    relogio = setInterval(() => {
+      segundos++;
+      const c = document.getElementById('cron');
+      c.textContent = fmt2(segundos);
+      c.style.color = segundos > 720 ? '#fca5a5' : segundos > 660 ? '#fde68a' : '#fff';
+      atualizarRitmo();
+    }, 1000);
+    b.textContent = '⏸';
+  }
+  atualizarRitmo();
+}
+function zerarCronometro() {
+  if (relogio) { clearInterval(relogio); relogio = null; }
+  segundos = 0; inicioNoSlide = 0;
+  document.getElementById('cron').textContent = '00:00';
+  document.getElementById('cron').style.color = '#fff';
+  document.getElementById('cron-btn').textContent = '▶';
+  atualizarRitmo();
+}
+
+// =====================================================================
+// 7. GRADE, AJUDA, TELA CHEIA E AVISOS
+// =====================================================================
+function montarBarra() {
+  document.getElementById('barra').innerHTML = SLIDES.map((s, k) =>
+    `<button title="${s.id}. ${s.curto} — ${s.presenter} (${fmt(s.tempo)})" style="flex:${s.tempo};background:${PESSOAS[s.presenter].cor};opacity:.25" onclick="irPara(${k})"></button>`).join('');
+}
+function abrirGrade() {
+  document.getElementById('grade').style.display = 'block';
+  document.getElementById('grade-lista').innerHTML = SLIDES.map((s, k) => `
+    <div class="item ${k === atual ? 'atual' : ''}" onclick="fecharGrade();irPara(${k})">
+      <div class="thumb"><div style="transform:scale(.2125)">${s.render()}</div></div>
+      <div class="leg"><span>${s.id}. ${s.curto}</span><span class="tag" style="background:${PESSOAS[s.presenter].cor}">${s.presenter} · ${fmt(s.tempo)}</span></div>
+    </div>`).join('');
+  // Ajusta a escala das miniaturas à largura real
+  document.querySelectorAll('#grade .thumb').forEach(t => t.firstElementChild.style.transform = `scale(${t.clientWidth / 1280})`);
+}
+const fecharGrade = () => document.getElementById('grade').style.display = 'none';
+const abrirAjuda = () => document.getElementById('ajuda').style.display = 'flex';
+const fecharAjuda = () => document.getElementById('ajuda').style.display = 'none';
+
+function telaCheia() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => aviso('Use a tecla F11 para tela cheia.'));
+  else document.exitFullscreen();
+}
+let tAviso = null;
+function aviso(msg) {
+  const a = document.getElementById('aviso');
+  a.textContent = msg; a.style.opacity = '1';
+  clearTimeout(tAviso); tAviso = setTimeout(() => a.style.opacity = '0', 4200);
+}
+
+// =====================================================================
+// 8. TECLADO, TOQUE E INÍCIO
+// =====================================================================
+document.addEventListener('keydown', e => {
+  const gradeAberta = document.getElementById('grade').style.display === 'block';
+  const ajudaAberta = document.getElementById('ajuda').style.display === 'flex';
+  if (e.key === 'Escape') { fecharGrade(); fecharAjuda(); return; }
+  if (gradeAberta || ajudaAberta) return;
+  const k = e.key.toLowerCase();
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); proximo(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); anterior(); }
+  else if (e.key === 'Home') irPara(0);
+  else if (e.key === 'End') irPara(SLIDES.length - 1);
+  else if (k === 'f') telaCheia();
+  else if (EH_TV) return;
+  else if (k === 'g') abrirGrade();
+  else if (k === 'p') abrirTV();
+  else if (k === 't') alternarCronometro();
+  else if (e.key === '1') trocarAba('roteiro');
+  else if (e.key === '2') trocarAba('sabatina');
+  else if (e.key === '3') trocarAba('tecnico');
+});
+
+let toqueX = 0;
+document.addEventListener('touchstart', e => toqueX = e.changedTouches[0].screenX, { passive: true });
+document.addEventListener('touchend', e => { const d = e.changedTouches[0].screenX - toqueX; if (Math.abs(d) > 55) d < 0 ? proximo() : anterior(); }, { passive: true });
+
+window.addEventListener('DOMContentLoaded', () => {
+  const ini = parseInt(params.get('slide'), 10);
+  if (ini >= 0 && ini < SLIDES.length) atual = ini;
+
+  if (EH_TV) {
+    // ---- TELA DA TV: só o slide, fundo preto, sem controles ----
+    document.title = 'BiblioTech — TV';
+    document.body.classList.add('modo-tv');
+    document.getElementById('notebook').style.display = 'none';
+    document.getElementById('tv').style.display = 'block';
+    irPara(atual, false);
+    const dica = document.getElementById('tv-dica');
+    document.getElementById('tv-cheia').onclick = telaCheia;
+    let t = setTimeout(() => dica.style.opacity = '0', 4000);
+    document.addEventListener('mousemove', () => {
+      document.body.classList.add('mouse'); dica.style.opacity = '1'; clearTimeout(t);
+      t = setTimeout(() => { dica.style.opacity = '0'; document.body.classList.remove('mouse'); }, 2500);
+    });
+    enviar('TV_PRONTA');
+    window.addEventListener('beforeunload', () => enviar('TV_FECHOU'));
+  } else {
+    // ---- NOTEBOOK: painel do apresentador ----
+    montarBarra();
+    irPara(atual, false);
+    document.getElementById('btn-tv').onclick = abrirTV;
+    document.getElementById('btn-grade').onclick = abrirGrade;
+    document.getElementById('grade-fechar').onclick = fecharGrade;
+    document.getElementById('btn-ajuda').onclick = abrirAjuda;
+    document.getElementById('ajuda-fechar').onclick = fecharAjuda;
+    document.getElementById('btn-ant').onclick = anterior;
+    document.getElementById('btn-prox').onclick = proximo;
+    document.getElementById('prox').onclick = proximo;
+    document.getElementById('cron-btn').onclick = alternarCronometro;
+    document.getElementById('cron-zerar').onclick = zerarCronometro;
+    document.getElementById('f-menos').onclick = () => { tamanhoNotas = Math.max(12, tamanhoNotas - 1); mostrarNotas(); };
+    document.getElementById('f-mais').onclick = () => { tamanhoNotas = Math.min(24, tamanhoNotas + 1); mostrarNotas(); };
+    document.querySelectorAll('.aba').forEach(b => b.onclick = () => trocarAba(b.dataset.aba));
+    setInterval(() => { if (tvConectada && janelaTV && janelaTV.closed) { statusTV(false); janelaTV = null; } }, 1200);
+  }
+  setTimeout(ajustarTudo, 50);
 });
 </script>
 </body>

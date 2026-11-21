@@ -3676,33 +3676,40 @@ src/test/java/br/com/biblioteca/
 
 | Entregável da Aula 16 | Onde está |
 |---|---|
-| Slides com o código real dos 4 padrões | `bibliotech.html` (raiz do projeto), no mesmo estilo dos HTMLs das aulas |
-| Roteiro dos 12 minutos (4 blocos) | `bibliotech.html`, seção "Como usar este arquivo" + selo de apresentador e tempo em cada slide |
-| Sequência da demonstração ao vivo | Slide 9 + pasta **"0 - AV2 Demonstracao"** do Insomnia (P1 a P7 preparo, D1 a D10 demonstração) |
-| Preparação da sabatina | Slides de apoio A1 e A2 (não projetar): 21 perguntas prováveis com respostas curtas |
+| Slides com o código real dos 4 padrões | `bibliotech.html` (raiz do projeto): tela do notebook (painel do apresentador) + tela da TV (só slides) |
+| Roteiro dos 12 minutos (4 blocos) | Aba **Roteiro** do painel + tempo planejado de cada slide e cronômetro com ritmo |
+| Sequência da demonstração ao vivo | Slide 14 + pasta **"0 - AV2 Demonstracao"** do Insomnia (P1 a P7 preparo, D1 a D10 demonstração) |
+| Preparação da sabatina | Aba **Sabatina** do painel do notebook: perguntas prováveis com respostas para cada slide |
 | Repositório | Repositório Git local criado (`git init`, branch `main`, primeiro commit); falta publicar no GitHub |
 
-#### O arquivo bibliotech.html
+#### O arquivo bibliotech.html (duas telas)
 
-Arquivo único, abre direto no navegador (sem internet). Funciona de dois jeitos:
-- **Modo documento:** rolar a página para estudar. Tem o roteiro, todos os slides em sequência e as notas de fala (caixas cinzas "🎤 Fala").
-- **Modo apresentação:** botão **▶ Apresentar** (canto inferior direito). Mostra um bloco por tela. Teclas: `→`/`Espaço` próximo, `←` anterior, `N` mostra/oculta as notas, `F` tela cheia, `Esc` sai.
-- **Para ensaiar um bloco direto:** abrir `bibliotech.html#slide=4` (Singleton), `#slide=9` (demonstração) ou `#slide=A1` (sabatina) e recarregar.
+Arquivo único, no mesmo visual dos HTMLs das aulas (cabeçalho em degradê, cartões brancos, código escuro), que abre direto no navegador e funciona **sem internet**. São duas telas sincronizadas:
+
+| Tela | Onde fica | O que mostra |
+|---|---|---|
+| **📒 Notebook** (`bibliotech.html`) | Com quem apresenta | Slide atual, prévia do próximo, quem apresenta, tempo planejado do slide e do bloco, "terminar até", cronômetro com ritmo (no ritmo / atrasado / adiantado) e notas em 3 abas: **Roteiro** (fala), **Sabatina** (perguntas prováveis daquele slide) e **Técnico** (arquivos, classes, rotas) |
+| **📺 TV** (`bibliotech.html?tela=tv`) | Na TV, por cabo ou Wi-Fi | Só os slides, em 16:9, fundo preto, sem controles; segue o notebook sozinha |
+
+**Como ligar na TV** (também explicado no botão "❔ Como ligar na TV" do painel):
+- **Cabo HDMI:** `Windows + P` → **Estender** → botão **📺 Abrir tela da TV** → arrastar a janela para a TV → tecla `F` (tela cheia).
+- **Wi-Fi (Miracast):** `Windows + K` → escolher a TV → modo **Estender** → mesmos passos do cabo.
+- **Wi-Fi (Chromecast / Google TV):** abrir a tela da TV → menu do Chrome (⋮) → **Transmitir…** → escolher a TV.
+
+**Atalhos no notebook:** `→`/`Espaço` próximo · `←` anterior · `G` grade de slides · `P` abrir tela da TV · `T` cronômetro · `1` `2` `3` abas · `F` tela cheia.
 
 | Slide | Conteúdo | Quem | Tempo |
 |---|---|---|---|
-| Capa | BiblioTech, equipe e papéis | — | — |
-| 1 | O problema (regras diferentes por usuário) | Erickson | ~40 s |
-| 2 | Arquitetura MVC em camadas | Erickson | ~50 s |
-| 3 | Modelo de dados e fluxo principal | Erickson | ~30 s |
-| 4 | Singleton: problema, solução, código, GoF x Spring, alternativa, onde | Felipe | ~1,5 min |
-| 5 | Factory: problema, solução, código, hierarquia, alternativa, onde | Felipe | ~2 min |
-| 6 | Composite: problema, solução, código, árvore, alternativa, onde | Haru | ~1,5 min |
-| 7 | Strategy: problema, solução, código, R$ 10 x R$ 5, alternativa, onde | Haru | ~1,5 min |
-| 8 | Os 4 padrões no mesmo fluxo de empréstimo | Haru | ~30 s |
-| 9 | Demonstração ao vivo (D1 a D10) | Larissa | ~2,5 min |
-| 10 | Fechamento: lições aprendidas e próximos passos | Larissa | ~30 s |
-| A1, A2 | Apoio para a sabatina (não projetar) | Todos | — |
+| 1 | Capa | Equipe | 0:10 |
+| 2 a 4 | Problema, arquitetura MVC, modelo de dados e fluxo | Erickson | 1:50 |
+| 5 e 6 | Singleton: problema/solução/código; Spring × GoF e prova | Felipe | 1:30 |
+| 7 e 8 | Factory: problema/solução/código; hierarquia e efeito (28 × 14 dias) | Felipe | 2:00 |
+| 9 e 10 | Composite: código; árvore com 1 SELECT e recursão | Haru | 1:30 |
+| 11 e 12 | Strategy: código; R$ 10,00 × R$ 5,00 | Haru | 1:30 |
+| 13 | Os 4 padrões no mesmo fluxo | Haru | 0:30 |
+| 14 | Demonstração ao vivo (D1 a D10) | Larissa | 2:20 |
+| 15 e 16 | Fechamento; Obrigado/perguntas | Larissa | 0:40 |
+| **Total** | | | **12:00** |
 
 #### Pasta "0 - AV2 Demonstracao" do Insomnia
 
@@ -3749,8 +3756,8 @@ gh repo create bibliotech --public --source=. --push       # cria o repositório
 | O sistema sobe limpo com `./mvnw spring-boot:run` | OK |
 | Os 4 padrões GoF identificáveis no código | OK (`config/`, `factory/`, `model/Genero`, `strategy/`) |
 | Fluxo principal testado de ponta a ponta | OK (demonstração D1 a D10 + 11 testes + 60 requisições) |
-| Slides prontos, com os trechos de código dos 4 padrões | OK (`bibliotech.html`) |
-| Todos os membros ensaiaram e sabem responder sobre qualquer padrão | Com a equipe (usar os slides A1 e A2) |
+| Slides prontos, com os trechos de código dos 4 padrões | OK (`bibliotech.html`: notebook + TV) |
+| Todos os membros ensaiaram e sabem responder sobre qualquer padrão | Com a equipe (usar a aba Sabatina) |
 | Vídeo de backup (opcional, até 2 min) | Opcional, com a equipe |
 | Slides e link do repositório enviados no prazo | Falta publicar no GitHub e enviar |
 

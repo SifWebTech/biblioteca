@@ -95,7 +95,7 @@ src/main/java/br/com/biblioteca/
 
 ## Apresentação (AV2)
 
-Slides do seminário em `bibliotech.html` (abrir no navegador → **▶ Apresentar**). A demonstração ao vivo está na pasta **"0 - AV2 Demonstracao"** do Insomnia (rodar sozinha, com o servidor recém-ligado: P1–P7 preparo, D1–D10 demonstração).
+Slides do seminário em `bibliotech.html`: abrir no notebook (painel do apresentador com notas, cronômetro e próximo slide) e clicar em **📺 Abrir tela da TV** para a janela que vai para a TV por cabo HDMI ou Wi-Fi (só os slides, sincronizada). A demonstração ao vivo está na pasta **"0 - AV2 Demonstracao"** do Insomnia (rodar sozinha, com o servidor recém-ligado: P1–P7 preparo, D1–D10 demonstração).
 
 ## Documentação
 
