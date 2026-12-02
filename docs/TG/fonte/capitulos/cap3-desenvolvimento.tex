@@ -1,0 +1,381 @@
+% =====================================================================
+\chapter{Desenvolvimento}\label{cap:desenvolvimento}
+% =====================================================================
+
+Este capítulo descreve como o BiblioTech foi construído: ferramentas, requisitos, arquitetura, modelo de dados, contrato da API e a implementação de cada um dos quatro padrões GoF. Os trechos de código reproduzidos são do próprio repositório, com a numeração de linhas do arquivo original, para que possam ser localizados com facilidade.
+
+\section{Ferramentas e tecnologias}
+
+O \autoref{qua:tecnologias} relaciona as tecnologias utilizadas e suas versões. As versões das bibliotecas são as resolvidas pelo Maven para o \cod{pom.xml} do projeto, conforme o relatório de dependências gerado na pasta \cod{target/site}.
+
+\begin{quadro}[htb]
+\caption{Tecnologias e versões utilizadas}\label{qua:tecnologias}
+\centering\small
+\begin{tabular}{|L{4.6cm}|L{2.4cm}|L{7.0cm}|}
+\hline
+\textbf{Tecnologia} & \textbf{Versão} & \textbf{Uso no projeto} \\ \hline
+Java (nível de linguagem) & 21 & Linguagem do projeto (\cod{java.version} no \cod{pom.xml}) \\ \hline
+Spring Boot & 4.1.2 & Configuração automática e servidor embutido \\ \hline
+Spring Framework (core e Web MVC) & 7.0.10 & Contêiner IoC e \textit{controllers} REST \\ \hline
+Apache Tomcat (embutido) & 11.0.27 & Servidor HTTP da aplicação (porta 8081) \\ \hline
+Spring Data JPA & 4.1.2 & Repositórios e consultas derivadas \\ \hline
+Hibernate ORM & 7.4.13.Final & Implementação da JPA \\ \hline
+Jakarta Persistence & 3.2.0 & Anotações de mapeamento das entidades \\ \hline
+H2 Database & 2.4.240 & Banco relacional em memória e console web \\ \hline
+Jakarta Validation / Hibernate Validator & 3.1.1 / 9.1.5.Final & Validação dos DTOs de entrada \\ \hline
+springdoc-openapi (webmvc-ui) & 3.0.1 & Geração da especificação OpenAPI 3.1 \\ \hline
+Swagger UI & 5.31.0 & Interface web de documentação e teste \\ \hline
+JUnit Jupiter & 6.0.3 & Testes automatizados \\ \hline
+Mockito / AssertJ & 5.23.0 / 3.27.7 & Suporte aos testes \\ \hline
+Maven Wrapper (\cod{mvnw}) & -- & Compilação, testes e execução sem Maven instalado \\ \hline
+Insomnia & 13.2.0 & Coleção de testes manuais da API \\ \hline
+Git e GitHub & 2.55.0 & Controle de versão e publicação do repositório \\ \hline
+IntelliJ IDEA e Visual Studio Code & -- & Ambientes de desenvolvimento \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026), com base no relatório de dependências do Maven.}
+\end{quadro}
+
+\section{Requisitos}
+
+Os requisitos foram derivados do enunciado da Opção B da AV2, que pede a aplicação dos padrões Singleton (configuração do sistema: prazos e limites), Factory (tipos de assinatura: estudante e professor), Composite (gêneros e subgêneros literários) e Strategy (cálculo de multa por tipo de usuário) \cite{campos2026}. Os quadros a seguir apresentam os requisitos funcionais, os não funcionais e as regras de negócio implementadas.
+
+\begin{quadro}[htb]
+\caption{Requisitos funcionais}\label{qua:rf}
+\centering\small
+\begin{tabular}{|c|L{8.4cm}|L{4.6cm}|}
+\hline
+\textbf{Código} & \textbf{Descrição} & \textbf{Rotas} \\ \hline
+RF01 & Cadastrar gênero raiz ou subgênero vinculado a um gênero pai & \cod{POST /generos} \\ \hline
+RF02 & Listar gêneros e exibir a árvore completa de gêneros & \cod{GET /generos}, \cod{GET /generos/arvore} \\ \hline
+RF03 & Cadastrar, listar e consultar usuários do tipo estudante ou professor & \cod{/usuarios} \\ \hline
+RF04 & Cadastrar, listar e consultar livros com estoque total e disponível & \cod{/livros} \\ \hline
+RF05 & Registrar empréstimo com cálculo da data prevista de devolução & \cod{POST /emprestimos} \\ \hline
+RF06 & Listar empréstimos, com filtro opcional por usuário, e consultar por id & \cod{GET /emprestimos} \\ \hline
+RF07 & Registrar devolução, repor o estoque e calcular a multa por atraso & \cod{PATCH /emprestimos/} \newline \cod{\{id\}/devolucao} \\ \hline
+RF08 & Consultar as assinaturas disponíveis e seus prazos e limites & \cod{GET /assinaturas} \\ \hline
+RF09 & Simular o valor da multa para um tipo de usuário e uma quantidade de dias & \cod{GET /multas/simular} \\ \hline
+RF10 & Informar se a API está no ar e expor diagnóstico do Singleton & \cod{GET /api/status}, \cod{/debug} \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\begin{quadro}[htb]
+\caption{Requisitos não funcionais}\label{qua:rnf}
+\centering\small
+\begin{tabular}{|c|L{13.2cm}|}
+\hline
+\textbf{Código} & \textbf{Descrição} \\ \hline
+RNF01 & A aplicação deve ser desenvolvida em Java 21 com Spring Boot e subir sem erros com \cod{./mvnw spring-boot:run}. \\ \hline
+RNF02 & Os dados devem ser persistidos em banco relacional por meio da JPA (H2 em memória). \\ \hline
+RNF03 & O código deve estar organizado em camadas MVC, com os quatro padrões GoF identificáveis em pacotes próprios. \\ \hline
+RNF04 & Todas as respostas devem ser em JSON, e todo erro deve seguir o formato \cod{\{"erro", "mensagem"\}} com o código HTTP adequado. \\ \hline
+RNF05 & O contrato da API deve ser documentado no padrão OpenAPI e testável pelo Swagger UI. \\ \hline
+RNF06 & As regras principais e os quatro padrões devem ser cobertos por testes automatizados. \\ \hline
+RNF07 & Valores monetários devem usar \cod{BigDecimal} com duas casas decimais e arredondamento \cod{HALF\_UP}. \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\begin{quadro}[htb]
+\caption{Regras de negócio}\label{qua:rn}
+\centering\small
+\begin{tabular}{|c|L{10.6cm}|c|}
+\hline
+\textbf{Código} & \textbf{Regra} & \textbf{Violação} \\ \hline
+RN01 & Só há empréstimo se o livro tiver exemplar disponível; o empréstimo baixa 1 unidade e a devolução repõe 1 unidade. & 409 \\ \hline
+RN02 & O usuário não pode ultrapassar o limite de empréstimos ativos da sua assinatura (estudante: 3; professor: 5). & 409 \\ \hline
+RN03 & A data prevista é a data do empréstimo somada ao prazo da assinatura (estudante: 14 dias; professor: 28 dias). & -- \\ \hline
+RN04 & A multa é dias de atraso multiplicados pela diária do tipo de usuário (estudante: R\$ 2,00; professor: R\$ 1,00); devolução no prazo gera multa zero. & -- \\ \hline
+RN05 & O e-mail do usuário é único, comparado após remover espaços e converter para minúsculas. & 409 \\ \hline
+RN06 & O ISBN do livro é único. & 409 \\ \hline
+RN07 & Um empréstimo já devolvido não pode ser devolvido novamente. & 409 \\ \hline
+RN08 & A data de devolução não pode ser anterior à data do empréstimo. & 400 \\ \hline
+RN09 & O gênero pai de um subgênero e o gênero de um livro precisam existir. & 404 \\ \hline
+RN10 & A quantidade total de exemplares deve ser maior que zero; ao cadastrar, o disponível é igual ao total. & 400 \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\section{Arquitetura e organização de pacotes}
+
+A aplicação é um monólito organizado em camadas, sob o pacote base \cod{br.com.biblioteca}. A \autoref{fig:arquitetura} mostra as camadas, os pacotes dos padrões GoF e o caminho de uma requisição.
+
+\begin{figure}[htb]
+\caption{Arquitetura em camadas do BiblioTech}\label{fig:arquitetura}
+\centering
+\includegraphics[width=0.98\textwidth]{figuras/arquitetura.pdf}
+\fonte{Elaborado pelos autores (2026).}
+\end{figure}
+
+O fluxo de uma requisição é sempre o mesmo: o \textit{controller} recebe o JSON, que é convertido em um DTO e validado com \cod{@Valid}; o \textit{service} correspondente aplica as regras de negócio dentro de um método \cod{@Transactional}; o \textit{repository} lê ou grava as entidades; e o \textit{service} devolve um DTO de resposta, que o \textit{controller} transforma em JSON. Quando uma regra é violada, o \textit{service} lança uma exceção do domínio, interceptada pelo \cod{ApiErrorHandler}, que monta a resposta de erro padronizada. O \textit{controller} nunca acessa o \textit{repository} diretamente. O \autoref{qua:pacotes} resume a responsabilidade de cada pacote.
+
+\begin{quadro}[htb]
+\caption{Pacotes da aplicação}\label{qua:pacotes}
+\centering\small
+\begin{tabular}{|L{3.1cm}|L{5.2cm}|L{6.2cm}|}
+\hline
+\textbf{Pacote} & \textbf{Responsabilidade} & \textbf{Classes principais} \\ \hline
+\cod{controller} & Rotas HTTP, anotações OpenAPI, conversão JSON/DTO & \cod{GeneroController}, \cod{UsuarioController}, \cod{LivroController}, \cod{EmprestimoController}, \cod{AssinaturaController}, \cod{MultaController}, \cod{StatusController}, \cod{DebugController} \\ \hline
+\cod{dto} & Contrato de entrada e saída (\textit{records}) com validação & \cod{GeneroDTO}, \cod{LivroDTO}, \cod{EmprestimoDTO}, \cod{EmprestimoResponseDTO}, \cod{GeneroArvoreDTO} e outros \\ \hline
+\cod{service} & Regras de negócio e transações & \cod{GeneroService}, \cod{UsuarioService}, \cod{LivroService}, \cod{EmprestimoService} \\ \hline
+\cod{repository} & Acesso a dados (Spring Data JPA) & \cod{GeneroRepository}, \cod{UsuarioRepository}, \cod{LivroRepository}, \cod{EmprestimoRepository} \\ \hline
+\cod{model} & Entidades JPA e enumerações & \cod{Usuario}, \cod{Genero}, \cod{Livro}, \cod{Emprestimo}, \cod{TipoUsuario}, \cod{StatusEmprestimo} \\ \hline
+\cod{model.assinatura} & Produtos da Factory & \cod{Assinatura}, \cod{AssinaturaEstudante}, \cod{AssinaturaProfessor} \\ \hline
+\cod{config} & Singleton de configuração e OpenAPI & \cod{ConfiguracoesBiblioteca}, \cod{OpenApiConfig} \\ \hline
+\cod{factory} & Fábrica de assinaturas & \cod{AssinaturaFactory} \\ \hline
+\cod{strategy} & Estratégias de multa e contexto & \cod{MultaStrategy}, \cod{MultaEstudanteStrategy}, \cod{MultaProfessorStrategy}, \cod{CalculadoraMulta} \\ \hline
+\cod{exception} & Exceções do domínio e tratamento central & \cod{ResourceNotFoundException}, \cod{RegraDeNegocioException}, \cod{RequisicaoInvalidaException}, \cod{ApiErrorHandler} \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\section{Modelagem de dados}
+
+O domínio tem quatro entidades persistidas. As tabelas são criadas pelo Hibernate a partir das classes anotadas, com a propriedade \cod{spring.jpa.hibernate.ddl-auto=update}. A \autoref{fig:der} apresenta o diagrama entidade-relacionamento.
+
+\begin{figure}[htb]
+\caption{Diagrama entidade-relacionamento}\label{fig:der}
+\centering
+\includegraphics[width=0.82\textwidth]{figuras/der.pdf}
+\legend{Legenda: PK = chave primária; FK = chave estrangeira; UK = valor único; NN = obrigatório.}
+\fonte{Elaborado pelos autores (2026), a partir das entidades do pacote \cod{model}.}
+\end{figure}
+
+\begin{alineas}
+  \item \textbf{usuarios}: estudante ou professor. O campo \cod{tipo} é gravado como texto (\cod{@Enumerated(EnumType.STRING)}) e define a assinatura e a estratégia de multa;
+  \item \textbf{generos}: tabela com autorrelacionamento pela coluna \cod{genero\_pai\_id}. Gêneros raiz têm essa coluna nula; é a base do padrão Composite;
+  \item \textbf{livros}: catálogo com ISBN único, quantidade total e quantidade disponível, vinculado obrigatoriamente a um gênero;
+  \item \textbf{emprestimos}: liga um usuário a um livro, com data do empréstimo, data prevista, data de devolução, status (\cod{ATIVO}, \cod{DEVOLVIDO} ou \cod{ATRASADO}) e valor da multa em \cod{DECIMAL(10,2)}.
+\end{alineas}
+
+Os relacionamentos \cod{@ManyToOne} foram declarados com carregamento sob demanda (\cod{FetchType.LAZY}), e a conversão para DTO ocorre dentro das transações dos \textit{services}, o que evita acessar dados não carregados fora da sessão do Hibernate. As assinaturas não são persistidas: o banco guarda apenas o tipo do usuário, e a fábrica recria a assinatura quando necessário.
+
+\section{Contrato da API}
+
+A API expõe 15 caminhos e 19 operações, agrupados em oito grupos (\textit{tags}) no Swagger UI. O \autoref{qua:endpoints} apresenta o contrato completo, com os códigos de status documentados para cada operação.
+
+\begin{quadro}[p]
+\caption{Rotas da API BiblioTech}\label{qua:endpoints}
+\centering\footnotesize
+\begin{tabular}{|L{1.25cm}|L{4.9cm}|L{5.7cm}|L{2.3cm}|}
+\hline
+\textbf{Método} & \textbf{Caminho} & \textbf{Descrição} & \textbf{Status} \\ \hline
+\multicolumn{4}{|l|}{\textbf{Status}} \\ \hline
+GET & \cod{/api/status} & Teste de vida da API & 200 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Gêneros (Composite)}} \\ \hline
+POST & \cod{/generos} & Cadastra gênero raiz ou subgênero & 201, 400, 404 \\ \hline
+GET & \cod{/generos} & Lista simples com o id do pai & 200 \\ \hline
+GET & \cod{/generos/arvore} & Árvore de gêneros aninhados & 200 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Usuários}} \\ \hline
+POST & \cod{/usuarios} & Cadastra estudante ou professor & 201, 400, 409 \\ \hline
+GET & \cod{/usuarios} & Lista usuários & 200 \\ \hline
+GET & \cod{/usuarios/\{id\}} & Busca usuário por id & 200, 404 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Livros}} \\ \hline
+POST & \cod{/livros} & Cadastra livro no catálogo & 201, 400, 404, 409 \\ \hline
+GET & \cod{/livros} & Lista o catálogo com estoque & 200 \\ \hline
+GET & \cod{/livros/\{id\}} & Busca livro por id & 200, 404 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Empréstimos}} \\ \hline
+POST & \cod{/emprestimos} & Realiza empréstimo (Factory define prazo e limite) & 201, 400, 404, 409 \\ \hline
+GET & \cod{/emprestimos} \newline \cod{?usuarioId=} & Lista todos ou filtra por usuário & 200, 404 \\ \hline
+GET & \cod{/emprestimos/\{id\}} & Busca empréstimo por id & 200, 404 \\ \hline
+PATCH & \cod{/emprestimos/\{id\}/} \newline \cod{devolucao} & Registra devolução (Strategy calcula a multa) & 200, 400, 404, 409 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Assinaturas (Factory)}} \\ \hline
+GET & \cod{/assinaturas} & Uma assinatura de cada tipo, criada pela fábrica & 200 \\ \hline
+GET & \cod{/assinaturas/\{tipo\}} & Assinatura de um tipo (aceita minúsculas) & 200, 404 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Multas (Strategy)}} \\ \hline
+GET & \cod{/multas/simular} \newline \cod{?tipo=\&diasAtraso=} & Simula a multa e informa a estratégia usada & 200, 400, 404 \\ \hline
+\multicolumn{4}{|l|}{\textbf{Diagnóstico (Singleton)}} \\ \hline
+GET & \cod{/debug/instancias} & Compara a identidade da configuração em dois pontos de injeção & 200 \\ \hline
+GET & \cod{/debug/configuracoes} & Mostra prazo, limite e multa diária centralizados & 200 \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026), a partir dos \textit{controllers} e da especificação em \cod{/api-docs}.}
+\end{quadro}
+
+\section{Fluxo de empréstimo e devolução}
+
+O fluxo principal do sistema está no \cod{EmprestimoService}. O \autoref{cod:emprestimo-criar} mostra a criação do empréstimo. As verificações seguem uma ordem deliberada: primeiro a existência do usuário e do livro (404), depois o estoque (RN01) e, por fim, o limite da assinatura (RN02). Só então o estoque é baixado e a data prevista é calculada com o prazo da assinatura (RN03). Como o método é transacional, se qualquer passo falhar nenhuma alteração é gravada.
+
+\codigo{codigo/EmprestimoService.java}{95}{142}{Criação do empréstimo no \cod{EmprestimoService}}{cod:emprestimo-criar}{\cod{service/EmprestimoService.java} (repositório do projeto).}
+
+Na devolução (\autoref{cod:emprestimo-devolver}), o serviço impede a devolução em duplicidade (RN07) e com data anterior ao empréstimo (RN08), calcula os dias de atraso em relação à data prevista e delega o valor da multa à \cod{CalculadoraMulta}, passando apenas o nome do tipo de usuário. Em seguida, marca o empréstimo como \cod{DEVOLVIDO} e repõe o exemplar no estoque.
+
+\codigo{codigo/EmprestimoService.java}{174}{212}{Devolução com cálculo da multa pela Strategy}{cod:emprestimo-devolver}{\cod{service/EmprestimoService.java} (repositório do projeto).}
+
+\section{Aplicação dos padrões GoF}\label{sec:padroes}
+
+Para cada padrão, a AV2 pede que sejam respondidas cinco questões: qual problema ele resolve, como foi implementado, qual seria a alternativa sem o padrão, onde está no código e qual o efeito observável \cite{campos2026}. O \autoref{qua:padroes} resume as respostas, detalhadas nas subseções seguintes.
+
+\begin{quadro}[htb]
+\caption{Resumo dos padrões GoF aplicados}\label{qua:padroes}
+\centering\footnotesize
+\begin{tabular}{|L{1.8cm}|L{3.0cm}|L{3.3cm}|L{3.0cm}|L{2.6cm}|}
+\hline
+\textbf{Padrão} & \textbf{Problema no BiblioTech} & \textbf{Solução} & \textbf{Sem o padrão} & \textbf{Onde está} \\ \hline
+Singleton (criacional) & Prazo, limite e multa diária precisam ter um único valor para todo o sistema & \textit{Bean} imutável com escopo \textit{singleton} gerenciado pelo Spring & Constantes duplicadas em vários \textit{services}, com risco de divergência & \cod{config/} \newline \cod{Configuracoes\-Biblioteca} \\ \hline
+Factory (criacional) & Estudante e professor têm prazos e limites diferentes & Fábrica parametrizada que recebe o tipo e devolve a assinatura concreta & \cod{if}/\cod{switch} e \cod{new} de subclasses espalhados nos clientes & \cod{factory/} \newline \cod{Assinatura\-Factory} \\ \hline
+Composite (estrutural) & Gêneros contêm subgêneros em profundidade arbitrária & Mesma entidade para folha e composto, com autorrelacionamento e árvore montada recursivamente & Tabelas fixas por nível ou consultas recursivas ao banco (N+1) & \cod{model/Genero} \newline e \cod{Genero\-Service} \\ \hline
+Strategy (comportamental) & O cálculo da multa muda conforme o tipo de usuário & Interface comum, uma classe por tipo e contexto que escolhe a estratégia pelo nome do \textit{bean} & Condicional no serviço, alterado a cada novo tipo & \cod{strategy/} \newline \cod{Calculadora\-Multa} \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\subsection{Singleton: configuração única do sistema}
+
+\textbf{Problema.} Nas primeiras etapas, o prazo de 14 dias, o limite de 3 empréstimos e a multa de R\$ 2,00 por dia eram constantes locais do \cod{EmprestimoService}. Com a chegada da Factory e da Strategy, esses mesmos valores passariam a ser necessários em outras classes, e mantê-los duplicados abriria espaço para divergências.
+
+\textbf{Solução e implementação.} Os parâmetros foram reunidos na classe \cod{ConfiguracoesBiblioteca} (\autoref{cod:singleton}), anotada com \cod{@Component}. Como o escopo padrão do Spring é \textit{singleton}, o contêiner cria uma única instância e a injeta em todos os pontos que a solicitam \cite{springioc}. Por ser compartilhada por todas as requisições, a classe é imutável: todos os campos são \cod{final} e não há métodos de alteração. O método \cod{@PostConstruct} registra no log, uma única vez, o código de identidade da instância criada.
+
+\codigo{codigo/ConfiguracoesBiblioteca.java}{36}{60}{Singleton \cod{ConfiguracoesBiblioteca}}{cod:singleton}{\cod{config/ConfiguracoesBiblioteca.java} (repositório do projeto).}
+
+\textbf{Spring e GoF clássico.} A implementação não usa construtor privado nem método estático \cod{getInstance()}. A garantia de instância única é dada pelo contêiner, o que mantém a injeção pelo construtor e permite substituir a configuração em testes. A diferença em relação à forma clássica é que a unicidade vale por contêiner, e não pela máquina virtual inteira, o que é suficiente para a aplicação.
+
+\textbf{Prova.} A rota \cod{GET /debug/instancias} compara o \cod{System.identityHashCode} da configuração recebida pelo \cod{DebugController} com a recebida pelo \cod{EmprestimoService}; o resultado \cod{mesmaInstancia: true} é apresentado no \autoref{cap:resultados}. A \autoref{fig:singleton} mostra as classes que dependem do Singleton.
+
+\begin{figure}[htb]
+\caption{Classes que recebem o Singleton por injeção}\label{fig:singleton}
+\centering
+\includegraphics[width=0.95\textwidth]{figuras/singleton.pdf}
+\fonte{Elaborado pelos autores (2026).}
+\end{figure}
+
+\subsection{Factory: tipos de assinatura}
+
+\textbf{Problema.} Estudantes e professores têm regras diferentes de empréstimo. Sem uma fábrica, cada cliente precisaria saber qual subclasse instanciar e com quais valores, repetindo condicionais em serviços e \textit{controllers}.
+
+\textbf{Solução e implementação.} A classe abstrata \cod{Assinatura} define o contrato (\cod{getPrazoDias()} e \cod{getLimiteEmprestimosAtivos()}), e cada tipo tem sua subclasse concreta. A \cod{AssinaturaFactory} (\autoref{cod:factory}) recebe o tipo do usuário, lê os valores-base do Singleton e devolve a assinatura correta. A expressão \cod{switch} sobre o \textit{enum} \cod{TipoUsuario} é exaustiva: se um novo tipo for criado no \textit{enum} sem tratamento na fábrica, o código deixa de compilar. A sobrecarga que recebe texto atende a rota \cod{GET /assinaturas/\{tipo\}} e transforma um tipo desconhecido em resposta 404.
+
+\codigo{codigo/AssinaturaFactory.java}{32}{68}{Fábrica de assinaturas}{cod:factory}{\cod{factory/AssinaturaFactory.java} (repositório do projeto).}
+
+A regra do professor está encapsulada na própria subclasse (\autoref{cod:assinatura-professor}): o prazo é o dobro do padrão (28 dias) e o limite é o padrão acrescido de dois livros (5 empréstimos ativos). A \autoref{fig:factory} mostra a hierarquia.
+
+\codigo{codigo/AssinaturaProfessor.java}{15}{34}{Produto concreto \cod{AssinaturaProfessor}}{cod:assinatura-professor}{\cod{model/assinatura/AssinaturaProfessor.java} (repositório do projeto).}
+
+\begin{figure}[htb]
+\caption{Diagrama de classes do padrão Factory}\label{fig:factory}
+\centering
+\includegraphics[width=0.85\textwidth]{figuras/factory.pdf}
+\fonte{Elaborado pelos autores (2026).}
+\end{figure}
+
+\textbf{Efeito.} No \cod{EmprestimoService}, a chamada \cod{assinaturaFactory.\allowbreak criar(usuario.\allowbreak getTipo())} substitui qualquer condicional: o prazo e o limite vêm do objeto devolvido. Incluir um novo tipo de usuário exige alterar apenas o \textit{enum}, a fábrica e criar a nova subclasse.
+
+\subsection{Composite: gêneros e subgêneros}
+
+\textbf{Problema.} Gêneros literários formam uma hierarquia de profundidade variável, como Literatura, que contém Ficção, que contém Fantasia. Uma tabela por nível limitaria a profundidade, e montar a árvore com uma consulta ao banco por nó geraria o problema conhecido como N+1 consultas.
+
+\textbf{Solução e implementação.} Foi adotada a variante uniforme do Composite: a mesma entidade \cod{Genero} representa folhas e nós compostos (\autoref{cod:composite-genero} e \autoref{cod:composite-genero-op}). O lado filho para pai é o campo \cod{generoPai} (\cod{@ManyToOne}); o lado pai para filhos é a lista \cod{subgeneros} (\cod{@OneToMany}). O método \cod{ehFolha()} distingue os dois papéis, e \cod{adicionarSubgenero()} liga os dois lados da relação, recusando nulo e autorreferência.
+
+\codigo{codigo/Genero.java}{38}{48}{Relacionamentos da entidade \cod{Genero}}{cod:composite-genero}{\cod{model/Genero.java} (repositório do projeto).}
+
+\codigo{codigo/Genero.java}{90}{106}{Operações do Composite na entidade \cod{Genero}}{cod:composite-genero-op}{\cod{model/Genero.java} (repositório do projeto).}
+
+A árvore é montada pelo \cod{GeneroService} (\autoref{cod:composite-arvore}) com uma única consulta (\cod{findAll}). Em memória, o serviço parte dos gêneros sem pai e desce recursivamente, produzindo \cod{GeneroArvoreDTO}, um \textit{record} que contém uma lista de si mesmo. O campo \cod{folha} indica ao cliente se o nó tem filhos. A \autoref{fig:composite} mostra as classes envolvidas.
+
+\codigo{codigo/GeneroService.java}{83}{116}{Montagem recursiva da árvore de gêneros}{cod:composite-arvore}{\cod{service/GeneroService.java} (repositório do projeto).}
+
+\begin{figure}[htb]
+\caption{Diagrama de classes do padrão Composite}\label{fig:composite}
+\centering
+\includegraphics[width=0.85\textwidth]{figuras/composite.pdf}
+\fonte{Elaborado pelos autores (2026).}
+\end{figure}
+
+\subsection{Strategy: multa por tipo de usuário}
+
+\textbf{Problema.} A multa diária do estudante é a padrão (R\$ 2,00), enquanto a do professor é metade dela (R\$ 1,00). Um condicional no serviço resolveria o caso atual, mas precisaria ser alterado a cada novo tipo de usuário e misturaria a regra de cálculo com o fluxo da devolução.
+
+\textbf{Solução e implementação.} A interface \cod{MultaStrategy} define o contrato \cod{calcular(long diasAtraso)}. Cada implementação é um \textit{bean} cujo nome é igual ao valor do \textit{enum} \cod{TipoUsuario}: \cod{@Component("ESTUDANTE")} e \cod{@Component("PROFESSOR")}. O \autoref{cod:strategy-professor} mostra a estratégia do professor, que aplica o fator 0,5 sobre a diária do Singleton.
+
+\codigo{codigo/MultaStrategy.java}{20}{24}{Interface \cod{MultaStrategy}}{cod:strategy-interface}{\cod{strategy/MultaStrategy.java} (repositório do projeto).}
+
+\codigo{codigo/MultaProfessorStrategy.java}{18}{36}{Estratégia \cod{MultaProfessorStrategy}}{cod:strategy-professor}{\cod{strategy/MultaProfessorStrategy.java} (repositório do projeto).}
+
+O contexto é a \cod{CalculadoraMulta} (\autoref{cod:strategy-contexto}). Ao injetar um \cod{Map<String, MultaStrategy>}, o Spring entrega todas as implementações da interface, indexadas pelo nome do \textit{bean}. A escolha da estratégia passa a ser uma consulta ao mapa, sem \cod{if} nem \cod{switch}. Tipo sem estratégia resulta em 404 e dias negativos em 400.
+
+\codigo{codigo/CalculadoraMulta.java}{27}{53}{Contexto \cod{CalculadoraMulta}}{cod:strategy-contexto}{\cod{strategy/CalculadoraMulta.java} (repositório do projeto).}
+
+\begin{figure}[htb]
+\caption{Diagrama de classes do padrão Strategy}\label{fig:strategy}
+\centering
+\includegraphics[width=0.95\textwidth]{figuras/strategy.pdf}
+\fonte{Elaborado pelos autores (2026).}
+\end{figure}
+
+\textbf{Efeito.} A \autoref{fig:strategy} mostra que o \cod{EmprestimoService} depende apenas do contexto. Um novo tipo de usuário com regra própria de multa exige somente uma nova classe anotada com \cod{@Component("NOVO\_TIPO")}, sem alterar o contexto nem o serviço, o que caracteriza o princípio aberto-fechado.
+
+\textbf{Strategy e Factory.} Os dois padrões trabalham juntos na devolução, mas têm papéis diferentes: a Factory decide \emph{qual objeto criar} (a assinatura, que define prazo e limite), e a Strategy decide \emph{qual comportamento executar} (o cálculo da multa).
+
+\section{Tratamento centralizado de erros}
+
+As exceções do domínio (\cod{ResourceNotFoundException}, \cod{RegraDeNegocioException} e \cod{RequisicaoInvalidaException}) são lançadas pelos \textit{services} e tratadas em um único ponto, a classe \cod{ApiErrorHandler}, anotada com \cod{@RestControllerAdvice} (\autoref{cod:erros}). Além das exceções próprias, ela trata falhas de validação do \cod{@Valid}, JSON malformado ou \textit{enum} inexistente e parâmetros de URL ausentes ou inválidos. O \autoref{qua:erros} apresenta o contrato de erros resultante.
+
+\codigo{codigo/ApiErrorHandler.java}{34}{64}{Trecho do \cod{ApiErrorHandler}}{cod:erros}{\cod{exception/ApiErrorHandler.java} (repositório do projeto).}
+
+\begin{quadro}[htb]
+\caption{Contrato de erros da API}\label{qua:erros}
+\centering\small
+\begin{tabular}{|L{4.9cm}|c|L{3.0cm}|>{\raggedright\arraybackslash\scriptsize}p{4.9cm}|}
+\hline
+\textbf{Situação} & \textbf{Status} & \textbf{Campo \cod{erro}} & \textbf{Origem} \\ \hline
+DTO inválido (\cod{@Valid}) & 400 & \cod{validacao} & \cod{MethodArgumentNotValid\-Exception} \\ \hline
+JSON malformado ou \textit{enum} inexistente & 400 & \cod{json\_invalido} & \cod{HttpMessageNotReadable\-Exception} \\ \hline
+Parâmetro de URL ausente ou de tipo errado & 400 & \cod{parametro\_invalido} & \cod{MissingServletRequest\-ParameterException} e \cod{MethodArgumentType\-MismatchException} \\ \hline
+Regra de entrada (data anterior, dias negativos) & 400 & \cod{requisicao\_invalida} & \cod{RequisicaoInvalida\-Exception} \\ \hline
+Recurso inexistente & 404 & \cod{nao\_encontrado} & \cod{ResourceNotFound\-Exception} \\ \hline
+Regra de negócio (duplicidade, estoque, limite, devolução repetida) & 409 & \cod{regra\_de\_negocio} & \cod{RegraDeNegocio\-Exception} \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\section{Documentação com OpenAPI e Swagger UI}
+
+A especificação OpenAPI é gerada em tempo de execução pelo springdoc a partir dos \textit{controllers}. A classe \cod{OpenApiConfig} define título, versão (0.9.0), descrição, licença e os oito grupos; os \textit{controllers} usam \cod{@Tag}, \cod{@Operation}, \cod{@ApiResponse} e \cod{@Parameter}; e os DTOs usam \cod{@Schema} com exemplos. A especificação fica em \cod{/api-docs} e a interface em \cod{/swagger-ui.html} (\autoref{fig:swagger}).
+
+\begin{figure}[htb]
+\caption{Swagger UI do BiblioTech (parte superior)}\label{fig:swagger}
+\centering
+\includegraphics[width=0.88\textwidth]{figuras/swagger-ui.png}
+\fonte{Captura de tela do sistema em execução, elaborada pelos autores (2026).}
+\end{figure}
+
+\section{Etapas de desenvolvimento}
+
+O desenvolvimento seguiu as etapas do \autoref{qua:etapas}. Cada etapa terminou com o projeto compilando, os testes automatizados existentes aprovados e as requisições correspondentes executadas no Insomnia.
+
+\begin{quadro}[htb]
+\caption{Etapas de desenvolvimento}\label{qua:etapas}
+\centering\footnotesize
+\begin{tabular}{|L{1.5cm}|L{8.4cm}|L{4.5cm}|}
+\hline
+\textbf{Etapa} & \textbf{Entrega} & \textbf{Aula de referência} \\ \hline
+1 & Projeto Spring Boot, \cod{application.properties} (porta 8081, H2, JPA) e \cod{GET /api/status} & Aula 06 \\ \hline
+2 & Entidades \cod{Usuario}, \cod{Genero}, \cod{Livro}, \cod{Emprestimo} e \textit{enums} & Aula 07 \\ \hline
+1.5 & Repositórios, DTOs, \cod{GeneroService} e \cod{GeneroController} (árvore Composite) & Aulas 08, 09 e 11 \\ \hline
+1.6 a 1.8 & Usuários, livros, empréstimos e devoluções com regras de estoque e limite & Aulas 08 e 09 \\ \hline
+1.9 & Singleton \cod{ConfiguracoesBiblioteca} e \cod{DebugController} & Aula 10 \\ \hline
+1.10 & Factory de assinaturas & Aula 10 \\ \hline
+1.11 & Strategy de multa & Aula 11 \\ \hline
+1.12 & Tratamento centralizado de erros & Aula 08 \\ \hline
+1.13 & OpenAPI/Swagger UI e README & Aula 12 \\ \hline
+1.14 e 1.15 & Slides do seminário, coleção de demonstração, vídeo e roteiro de estudo & Aula 16 \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026), a partir do registro do projeto em \cod{docs/BiblioTech-Documentacao.md}.}
+\end{quadro}
+
+\section{Divisão da apresentação}
+
+O seminário da AV2 tem 12 minutos de apresentação e 4 minutos de sabatina, divididos em quatro blocos \cite{campos2026}. O \autoref{qua:equipe} mostra a divisão adotada pela equipe. Todos os integrantes estudaram o conteúdo completo, pois a sabatina pode abordar qualquer padrão.
+
+\begin{quadro}[htb]
+\caption{Divisão da apresentação entre os integrantes}\label{qua:equipe}
+\centering\small
+\begin{tabular}{|L{2.4cm}|L{4.4cm}|L{7.8cm}|}
+\hline
+\textbf{Integrante} & \textbf{Bloco} & \textbf{Conteúdo} \\ \hline
+Erickson & 1. Contexto & Problema, tecnologias, arquitetura MVC e modelagem das entidades \\ \hline
+Felipe & 2. Padrões criacionais & Singleton (configuração) e Factory (assinaturas) \\ \hline
+Haru & 2. Padrões estrutural e comportamental & Composite (gêneros) e Strategy (multa) \\ \hline
+Larissa & 3. Demonstração e 4. Fechamento & Fluxo de ponta a ponta, lições aprendidas e próximos passos \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}

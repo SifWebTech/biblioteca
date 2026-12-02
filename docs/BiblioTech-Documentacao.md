@@ -3700,20 +3700,22 @@ Arquivo único, no mesmo visual dos HTMLs das aulas (cabeçalho em degradê, car
 
 | Slide | Conteúdo | Quem | Tempo |
 |---|---|---|---|
-| 1 | Capa | Equipe | 0:10 |
+| 1 | Capa (com logo oficial Fatec Jales · Centro Paula Souza) | Equipe (Erickson abre) | 0:10 |
 | 2 a 4 | Problema, arquitetura MVC, modelo de dados e fluxo | Erickson | 1:50 |
-| 5 e 6 | Singleton: problema/solução/código; Spring × GoF e prova | Felipe | 1:30 |
-| 7 e 8 | Factory: problema/solução/código; hierarquia e efeito (28 × 14 dias) | Felipe | 2:00 |
-| 9 e 10 | Composite: código; árvore com 1 SELECT e recursão | Haru | 1:30 |
-| 11 e 12 | Strategy: código; R$ 10,00 × R$ 5,00 | Haru | 1:30 |
+| 5 e 6 | Singleton: problema/solução/código comentado; Spring × GoF e prova | Felipe | 1:30 |
+| 7 e 8 | Factory: problema/solução/código comentado; hierarquia e efeito (28 × 14 dias) | Felipe | 1:50 |
+| 9 e 10 | Composite: código comentado; árvore com 1 SELECT e recursão | Haru | 1:30 |
+| 11 e 12 | Strategy: código comentado; R$ 10,00 × R$ 5,00 | Haru | 1:25 |
 | 13 | Os 4 padrões no mesmo fluxo | Haru | 0:30 |
-| 14 | Demonstração ao vivo (D1 a D10) | Larissa | 2:20 |
-| 15 e 16 | Fechamento; Obrigado/perguntas | Larissa | 0:40 |
-| **Total** | | | **12:00** |
+| 14 | Roteiro da demonstração (tabela D1 a D10) | Larissa | 0:25 |
+| 15 | Vídeo da demonstração no Swagger UI (D1 a D10, tela ampla, 2:10) | Larissa | 2:10 |
+| 16 | Fechamento: lições aprendidas e próximos passos | Larissa | 0:30 |
+| 17 | Obrigado — perguntas (com logo oficial Fatec Jales · Centro Paula Souza) | Larissa | 0:10 |
+| **Total** | **17 slides (apresentação + vídeo dentro dos 12 min da Aula 16)** | | **12:00** |
 
 #### Pasta "0 - AV2 Demonstracao" do Insomnia
 
-Fica no topo da coleção e foi feita para **rodar sozinha, com o servidor recém-ligado** (os ids dependem da ordem). Antes da apresentação: subir o servidor e rodar P1 a P7. Durante a apresentação: D1 a D10.
+Fica no topo da coleção e foi feita para **rodar sozinha, com o servidor recém-ligado** (os ids dependem da ordem). Antes da apresentação: subir o servidor e rodar P1 a P7. Durante a apresentação, o fluxo completo D1 a D10 é exibido no vídeo do slide 15 (gravado rodando de verdade no Swagger UI), e o Insomnia fica pronto como reserva para eventuais testes ao vivo na sabatina.
 
 > As outras pastas (Etapa 1 a Etapa 1.12) continuam sendo a bateria de testes completa e também devem rodar num servidor recém-ligado, **sem** a pasta de demonstração antes. As duas sequências foram executadas, cada uma num servidor novo, e todos os status bateram.
 
@@ -3732,6 +3734,34 @@ Fica no topo da coleção e foi feita para **rodar sozinha, com o servidor recé
 | D8 | PATCH /emprestimos/2/devolucao, 2026-11-03 | 200: `diasAtraso: 5`, `valorMulta: 5.00` |
 | D9 | PATCH /emprestimos/1/devolucao de novo | 409: `{"erro":"regra_de_negocio","mensagem":"Emprestimo ja foi devolvido"}` |
 | D10 | GET /livros/1 | 200: `quantidadeDisponivel: 5` |
+
+### 4.22 Etapa 1.15: vídeo da demonstração, refinamentos visuais, logos institucionais e roteiro de estudo (PDF)
+
+**Aula de referência:** **Aula 16** (tempo rígido de **12 minutos totais** incluindo a demonstração + **4 minutos de sabatina individual/cruzada**, com interrupção ao fim do tempo).
+
+**O que foi feito nesta etapa:**
+
+1. **Vídeo da demonstração (`video/BiblioTech-Demonstracao.mp4` + `video/BiblioTech-Demonstracao-capa.jpg`):**
+   - Gravado executando a sequência completa **D1 a D10** no **Swagger UI** com o servidor rodando na porta `8081` (respostas reais da API, sem edição artificial dos dados).
+   - Re-encodado em `1280×720` (`30 fps`, sem áudio) com velocidade reduzida em ~24% (**duração final: `2:10`**) para permitir narração calma e leitura confortável dos retornos JSON na TV.
+   - Integrado ao **slide 15/17** do `bibliotech.html` em **modo cinema em tela ampla** (faixa superior fina escura e vídeo ocupando quase todo o quadro `1280×720`), iniciando automaticamente e sincronizando **play, pausa, posição e velocidade** do notebook para a TV.
+   - Os tempos dos slides 14 (`0:25`) e 15 (`2:10`) foram ajustados para somar `2:35` no bloco de Demonstração (dentro dos `2–3 min` sugeridos pela Aula 16) e fechar exatos **`12:00`** no total.
+
+2. **Refinamentos visuais e didáticos nos slides (`bibliotech.html`):**
+   - **Tela da TV mais limpa:** selo de tempo (`~0:40`) removido da tela da TV (`?tela=tv`), permanecendo visível apenas no painel do notebook.
+   - **Legibilidade ampliada:** aumento de `+1` a `+2 px` nas fontes de todos os slides.
+   - **Contornos neon reforçados:** bordas dos cards (`sl-card`, `card`, `co`, `fluxo`, `pre.code` e cards de comparação do Strategy) escurecidas em ~30% no mesmo tom de cada card com brilho neon (`box-shadow`) reforçado em +45%.
+   - **Cards de Problema, Solução e Onde está mais didáticos (slides 5, 7, 9 e 11):** textos reescritos mantendo os termos técnicos de Java/Spring/GoF acompanhados de **legendas explicativas em português simples** (para facilitar a compreensão de alunos e não alunos) e indicando explicitamente a ligação entre classes.
+   - **Diferenciação clara entre código e comentário (slides 5, 6, 7, 9, 10 e 11):** cada bloco de código ganhou legenda no topo (`● Código real (Java)` / `● Resposta real (JSON)` vs. `// Comentário explicativo`) e comentários destacados em faixa ciano com rótulos explícitos (**O QUE É**, **PRA QUE SERVE**, **O QUE FAZ** e **LIGAÇÃO/FUNÇÃO**).
+   - **Logos institucionais (slides 01/17 e 17/17):** inserido o cabeçalho institucional oficial da **Fatec Jales Prof. José Camargo** + **CPS — Centro Paula Souza** + **Governo do Estado de São Paulo**, embutido em WebP otimizado (24 KB em base64) diretamente no HTML para manter o arquivo 100% offline.
+
+3. **Painel do notebook reorganizado (`bibliotech.html`):**
+   - **Cronômetro compacto centralizado no cabeçalho:** todas as métricas de tempo (`00:00/12:00`, ritmo, `Slide`, `Até` e `Bloco`) saíram do contêiner lateral e ficaram pequenas e centralizadas na barra superior.
+   - **Card "Próximo slide" elevado:** subiu para o topo da lateral direita, seguido por uma faixa fina com o apresentador atual, ampliando o espaço de leitura das notas.
+   - **Roteiro didático detalhado em todos os 17 slides:** aba **🎤 Roteiro** estruturada com objetivo, fala sugerida passo a passo (incluindo guia linha a linha dos 6 slides de código), o que apontar na tela e transições.
+
+4. **Roteiro de Estudo Completo em PDF (`docs/BiblioTech-Roteiro-de-Estudo-AV2.pdf`):**
+   - Apostila distribuída para **todos os 4 integrantes**, organizada exatamente na ordem da apresentação (**Erickson → Felipe → Haru → Larissa**), detalhando o conteúdo de cada um dos 17 slides, códigos comentados, glossário de termos técnicos e **banco consolidado de perguntas e respostas para sabatina cruzada** (preparando cada membro para responder sobre qualquer slide dos colegas).
 
 #### Repositório Git
 
@@ -3756,10 +3786,10 @@ gh repo create bibliotech --public --source=. --push       # cria o repositório
 | O sistema sobe limpo com `./mvnw spring-boot:run` | OK |
 | Os 4 padrões GoF identificáveis no código | OK (`config/`, `factory/`, `model/Genero`, `strategy/`) |
 | Fluxo principal testado de ponta a ponta | OK (demonstração D1 a D10 + 11 testes + 60 requisições) |
-| Slides prontos, com os trechos de código dos 4 padrões | OK (`bibliotech.html`: notebook + TV) |
-| Todos os membros ensaiaram e sabem responder sobre qualquer padrão | Com a equipe (usar a aba Sabatina) |
-| Vídeo de backup (opcional, até 2 min) | Opcional, com a equipe |
-| Slides e link do repositório enviados no prazo | Falta publicar no GitHub e enviar |
+| Slides prontos, com os trechos de código dos 4 padrões | OK (`bibliotech.html`: 17 slides, notebook + TV, logos Fatec Jales/CPS, códigos comentados) |
+| Todos os membros ensaiaram e sabem responder sobre qualquer padrão | OK — material pronto (`docs/BiblioTech-Roteiro-de-Estudo-AV2.pdf` + aba Sabatina) |
+| Vídeo da demonstração (D1–D10 no Swagger UI) | OK (`video/BiblioTech-Demonstracao.mp4`, 2:10, em tela ampla no slide 15) |
+| Slides e link do repositório enviados no prazo | Falta commitar atualizações finais, publicar no GitHub e enviar |
 
 ## 5. Situação atual
 
@@ -3795,4 +3825,5 @@ gh repo create bibliotech --public --source=. --push       # cria o repositório
 | Etapa 1.13: Swagger/OpenAPI (springdoc 3.0.1, OpenApiConfig, anotações) e README.md | Concluído (BUILD SUCCESS, 11 testes passando) |
 | Swagger UI, /api-docs, H2 Console e seção 4.20 | Concluído (8 grupos, 15 rotas; coleção de 60 requisições OK) |
 | Etapa 1.14: slides bibliotech.html, roteiro, demonstração (Insomnia D1–D10), apoio da sabatina e repositório Git local | Concluído (seção 4.21) |
-| Próximo passo | Publicar o repositório no GitHub e enviar slides + link; ensaiar com cronômetro (12 min) |
+| Etapa 1.15: vídeo da demonstração (2:10, tela ampla), refinamentos visuais/didáticos, logos Fatec Jales/CPS e Roteiro de Estudo em PDF | Concluído (seção 4.22) |
+| Próximo passo | Commitar atualizações no Git, publicar no GitHub, enviar slides + link e ensaiar com o PDF de estudo (12 min + 4 min sabatina) |

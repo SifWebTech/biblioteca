@@ -1,0 +1,161 @@
+% =====================================================================
+\chapter{Resultados e discussão}\label{cap:resultados}
+% =====================================================================
+
+Este capítulo apresenta os resultados obtidos com o sistema em execução. A verificação foi feita em três frentes complementares: testes automatizados de integração, testes manuais organizados em uma coleção do Insomnia e uma demonstração de ponta a ponta. Os resultados numéricos e as respostas JSON reproduzidos aqui vêm de uma execução realizada em 2 de dezembro de 2026, no computador da equipe, com o código publicado no repositório.
+
+\section{Testes automatizados}
+
+O projeto possui 11 testes automatizados distribuídos em oito classes. Com exceção do teste de carga do contexto, todos sobem a aplicação completa com \cod{@SpringBootTest} e executam requisições HTTP com o MockMvc. Cada classe usa um banco H2 próprio, definido por \cod{@TestPropertySource} (por exemplo, \cod{jdbc:h2:mem:bibliotech\_emprestimos}), para que os identificadores gerados em um teste não interfiram nos demais. A \autoref{tab:testes} apresenta o resultado da execução.
+
+\begin{table}[htb]
+\caption{Resultado dos testes automatizados}\label{tab:testes}
+\centering\footnotesize
+\begin{tabular}{L{4.1cm}cL{7.6cm}c}
+\toprule
+\textbf{Classe de teste} & \textbf{Testes} & \textbf{O que verifica} & \textbf{Falhas} \\
+\midrule
+\cod{BibliotecaApplication\-Tests} & 1 & A aplicação sobe com todas as configurações e o banco & 0 \\
+\cod{LivroFluxoTest} & 1 & Cadastro, listagem, busca e validações de livros (cenários L1 a L9) & 0 \\
+\cod{EmprestimoFluxoTest} & 1 & Fluxo completo de empréstimo e devolução, estoque, atraso, multa, limite e erros 400/404/409 (E1 a E11) & 0 \\
+\cod{SingletonConfiguracoes\-Test} & 2 & O contêiner devolve sempre o mesmo objeto (\cod{assertSame}) e \cod{/debug} informa \cod{mesmaInstancia: true} & 0 \\
+\cod{AssinaturaFactoryTest} & 2 & A fábrica cria a classe certa para cada tipo; professor recebe 28 dias e o 6º empréstimo é recusado (409) & 0 \\
+\cod{MultaStrategyTest} & 2 & O mapa contém as duas estratégias; mesma quantidade de dias gera R\$ 10,00 e R\$ 5,00 & 0 \\
+\cod{ApiErrorHandlerTest} & 1 & Cada tipo de erro volta com o status e o JSON padronizado & 0 \\
+\cod{OpenApiDocumentacao\-Test} & 1 & \cod{/api-docs} contém título, grupos, rotas e exemplos & 0 \\
+\midrule
+\textbf{Total} & \textbf{11} & \multicolumn{1}{r}{\textbf{Resultado: BUILD SUCCESS}} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\fonte{Execução de \cod{mvnw test} pelos autores em 2 dez. 2026 (Maven Wrapper, JDK 25.0.2 compilando para Java 21).}
+\end{table}
+
+Os testes de fluxo reproduzem a mesma sequência das requisições manuais, de modo que uma regressão em qualquer regra aparece sem que seja preciso repetir os testes à mão. No total, os arquivos de teste contêm 184 linhas com expectativas (\cod{andExpect}) ou asserções.
+
+\section{Testes manuais}
+
+A coleção \cod{insomnia/BiblioTech-Insomnia.json} reúne 75 requisições em dez pastas. Nove pastas acompanham as etapas de desenvolvimento e somam 58 requisições: status (1), gêneros (6), usuários (9), livros (9), empréstimos (11), Singleton (2), Factory (8), Strategy (6) e erros centralizados (6). A décima pasta, ``0 - AV2 Demonstracao'', tem 17 requisições: sete de preparação (P1 a P7) e dez de demonstração (D1 a D10). Como o banco é em memória e os identificadores dependem da ordem de criação, cada conjunto deve ser executado em sequência, com o servidor recém-iniciado.
+
+\section{Demonstração de ponta a ponta}
+
+A demonstração percorre os quatro padrões e as regras de estoque em um único fluxo. A preparação cria a árvore de gêneros Literatura, Ficção e Fantasia, além do gênero Tecnologia; uma estudante (Ana) e um professor (Carlos); e o livro \textit{Clean Code}, com cinco exemplares. O \autoref{qua:demo} mostra cada passo e o resultado obtido.
+
+\begin{quadro}[htb]
+\caption{Roteiro e resultados da demonstração}\label{qua:demo}
+\centering\footnotesize
+\begin{tabular}{|c|L{5.0cm}|L{1.6cm}|L{6.6cm}|}
+\hline
+\textbf{Passo} & \textbf{Requisição} & \textbf{Padrão} & \textbf{Resultado obtido} \\ \hline
+D1 & \cod{GET /generos/arvore} & Composite & 200: Literatura $\rightarrow$ Ficção $\rightarrow$ Fantasia, com \cod{folha: true} apenas em Fantasia e em Tecnologia \\ \hline
+D2 & \cod{GET /debug/instancias} & Singleton & 200: códigos de identidade iguais e \cod{mesmaInstancia: true} \\ \hline
+D3 & \cod{GET /assinaturas} & Factory & 200: \cod{AssinaturaEstudante} (14 dias, 3 livros) e \cod{AssinaturaProfessor} (28 dias, 5 livros) \\ \hline
+D4 & \cod{POST /emprestimos} (Ana, 01/11/2026) & Factory & 201: \cod{dataPrevista} 15/11/2026 (14 dias) \\ \hline
+D5 & \cod{POST /emprestimos} (Carlos, 01/10/2026) & Factory & 201: \cod{dataPrevista} 29/10/2026 (28 dias) \\ \hline
+D6 & \cod{GET /livros/1} & -- & 200: \cod{quantidadeDisponivel} caiu de 5 para 3 \\ \hline
+D7 & \cod{PATCH /emprestimos/1/devolucao} (20/11/2026) & Strategy & 200: 5 dias de atraso, multa de estudante R\$ 10,00 \\ \hline
+D8 & \cod{PATCH /emprestimos/2/devolucao} (03/11/2026) & Strategy & 200: 5 dias de atraso, multa de professor R\$ 5,00 \\ \hline
+D9 & \cod{PATCH /emprestimos/1/devolucao} novamente & Erros & 409: \cod{regra\_de\_negocio}, ``Emprestimo ja foi devolvido'' \\ \hline
+D10 & \cod{GET /livros/1} & -- & 200: \cod{quantidadeDisponivel} voltou para 5 \\ \hline
+\end{tabular}
+\fonte{Execução da API pelos autores em 2 dez. 2026.}
+\end{quadro}
+
+O resultado de D1 confirma o Composite: a árvore é devolvida com profundidade três, e cada nó informa se é folha (\autoref{cod:json-arvore}).
+
+\codigojson{codigo/arvore.json}{Resposta de \cod{GET /generos/arvore} (D1)}{cod:json-arvore}{Execução da API pelos autores em 2 dez. 2026.}{32}
+
+Os resultados de D2 e D3 confirmam o Singleton e a Factory (\autoref{cod:json-instancias} e \autoref{cod:json-assinaturas}). O campo \cod{classeCriada} mostra a classe concreta que a fábrica instanciou para cada tipo.
+
+\codigojson{codigo/instancias.json}{Resposta de \cod{GET /debug/instancias} (D2)}{cod:json-instancias}{Execução da API pelos autores em 2 dez. 2026.}{6}
+
+\codigojson{codigo/assinaturas.json}{Resposta de \cod{GET /assinaturas} (D3)}{cod:json-assinaturas}{Execução da API pelos autores em 2 dez. 2026.}{16}
+
+Os passos D7 e D8 são o ponto central da Strategy: os dois usuários devolvem o mesmo livro com exatamente cinco dias de atraso, mas a multa é R\$ 10,00 para a estudante e R\$ 5,00 para o professor. Os dois resultados também mostram a Factory em ação, pois as datas previstas diferem em função da assinatura (\autoref{cod:json-dev-estudante} e \autoref{cod:json-dev-professor}).
+
+\codigojson{codigo/devolucao-estudante.json}{Devolução da estudante com atraso (D7)}{cod:json-dev-estudante}{Execução da API pelos autores em 2 dez. 2026.}{14}
+
+\codigojson{codigo/devolucao-professor.json}{Devolução do professor com atraso (D8)}{cod:json-dev-professor}{Execução da API pelos autores em 2 dez. 2026.}{14}
+
+A mesma sequência foi gravada no Swagger UI e integrada aos slides do seminário (\cod{video/BiblioTech-Demonstracao.mp4}, 2 min 10 s). As figuras a seguir são quadros extraídos dessa gravação.
+
+\begin{figure}[htb]
+\caption{Demonstração no Swagger UI: árvore de gêneros (D1) e prova do Singleton (D2)}\label{fig:demo-d1-d2}
+\centering
+\includegraphics[width=0.49\textwidth]{figuras/demo-d1-composite.png}\hfill
+\includegraphics[width=0.49\textwidth]{figuras/demo-d2-singleton.png}
+\fonte{Quadros do vídeo de demonstração gravado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[htb]
+\caption{Demonstração no Swagger UI: assinaturas criadas pela Factory (D3) e multa calculada pela Strategy (D7)}\label{fig:demo-d3-d7}
+\centering
+\includegraphics[width=0.49\textwidth]{figuras/demo-d3-factory.png}\hfill
+\includegraphics[width=0.49\textwidth]{figuras/demo-d7-strategy.png}
+\fonte{Quadros do vídeo de demonstração gravado pelos autores (2026).}
+\end{figure}
+
+\section{Validação do contrato de erros}
+
+Para verificar o tratamento centralizado, foram enviadas requisições inválidas propositalmente. O \autoref{qua:erros-resultado} mostra que cada caso retornou o status esperado e o corpo no formato padronizado.
+
+\begin{quadro}[htb]
+\caption{Respostas de erro obtidas}\label{qua:erros-resultado}
+\centering\footnotesize
+\begin{tabular}{|L{5.6cm}|c|L{7.4cm}|}
+\hline
+\textbf{Requisição} & \textbf{Status} & \textbf{Corpo da resposta} \\ \hline
+\cod{POST /usuarios} com nome vazio e e-mail inválido & 400 & \cod{validacao}: ``email: Email invalido | nome: Nome obrigatorio'' \\ \hline
+\cod{POST /usuarios} com e-mail já cadastrado & 409 & \cod{regra\_de\_negocio}: ``Email ja cadastrado'' \\ \hline
+\cod{POST /usuarios} com tipo \cod{VISITANTE} & 400 & \cod{json\_invalido}: corpo inválido, com orientação sobre os valores permitidos \\ \hline
+\cod{GET /livros/99} & 404 & \cod{nao\_encontrado}: ``Livro nao encontrado'' \\ \hline
+\cod{GET /assinaturas/visitante} & 404 & \cod{nao\_encontrado}: ``Assinatura invalida: visitante'' \\ \hline
+\cod{GET /multas/simular} \newline \cod{?tipo=ESTUDANTE\&diasAtraso=-1} & 400 & \cod{requisicao\_invalida}: ``Dias de atraso nao pode ser negativo'' \\ \hline
+\cod{GET /multas/simular} \newline \cod{?tipo=ESTUDANTE} & 400 & \cod{parametro\_invalido}: ``Parametro ausente ou invalido: diasAtraso'' \\ \hline
+\cod{PATCH /emprestimos/1/devolucao} repetido & 409 & \cod{regra\_de\_negocio}: ``Emprestimo ja foi devolvido'' \\ \hline
+\end{tabular}
+\fonte{Execução da API pelos autores em 2 dez. 2026.}
+\end{quadro}
+
+\begin{figure}[htb]
+\caption{Resposta 409 padronizada na devolução repetida (D9)}\label{fig:demo-d9}
+\centering
+\includegraphics[width=0.62\textwidth]{figuras/demo-d9-erro409.png}
+\fonte{Quadro do vídeo de demonstração gravado pelos autores (2026).}
+\end{figure}
+
+Na mesma execução, a especificação publicada em \cod{/api-docs} foi lida e confirmou a versão OpenAPI 3.1.0, o título ``BiblioTech API'' e os 15 caminhos descritos no \autoref{qua:endpoints}.
+
+\section{Atendimento aos requisitos da AV2}
+
+O \autoref{qua:checklist} confronta os requisitos mínimos do Mini-Projeto com as evidências produzidas.
+
+\begin{quadro}[htb]
+\caption{Requisitos mínimos da AV2 e evidências}\label{qua:checklist}
+\centering\small
+\begin{tabular}{|L{6.0cm}|L{8.6cm}|}
+\hline
+\textbf{Requisito} & \textbf{Evidência} \\ \hline
+Subir sem erros com \cod{./mvnw spring-boot:run} & Aplicação iniciada na porta 8081 e respondendo em \cod{/api/status} \\ \hline
+Quatro padrões GoF identificáveis no código & Pacotes \cod{config/}, \cod{factory/}, \cod{strategy/} e entidade \cod{model/Genero} (\autoref{sec:padroes}) \\ \hline
+Ao menos um fluxo funcional de ponta a ponta & Demonstração D1 a D10 (\autoref{qua:demo}) e \cod{EmprestimoFluxoTest} \\ \hline
+Persistência com banco de dados & JPA/Hibernate sobre H2, com quatro tabelas e chaves estrangeiras (\autoref{fig:der}) \\ \hline
+Camada MVC organizada & \textit{Controllers}, \textit{services}, \textit{repositories}, entidades e DTOs separados (\autoref{qua:pacotes}) \\ \hline
+Link do repositório & \url{\repositorio} \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026).}
+\end{quadro}
+
+\section{Discussão e limitações}
+
+Os resultados mostram que cada padrão tem um efeito verificável no comportamento do sistema e não apenas na estrutura do código. A Factory e a Strategy, em especial, retiraram do \cod{EmprestimoService} todas as decisões que dependem do tipo de usuário: o serviço não contém nenhum condicional sobre \cod{ESTUDANTE} ou \cod{PROFESSOR}. O Singleton eliminou constantes duplicadas e passou a ser a fonte única dos valores-base usados pelas outras duas estruturas. O Composite, combinado com a leitura única da tabela, resolveu a árvore de gêneros sem o problema das N+1 consultas.
+
+A análise da versão atual também identificou limitações, que não impedem o funcionamento exigido pela AV2, mas devem ser consideradas em uma evolução do sistema:
+
+\begin{alineas}
+  \item \textbf{dados voláteis}: o H2 em memória perde os dados ao encerrar a aplicação, e o esquema é gerado com \cod{ddl-auto=update}, sem versionamento das alterações;
+  \item \textbf{status de atraso}: o valor \cod{ATRASADO} existe no \textit{enum}, mas não é atribuído automaticamente. Para empréstimos ativos, o campo \cod{diasAtraso} da resposta é calculado em relação à data corrente, enquanto a multa só é gravada na devolução. Na execução de 2 de dezembro, por exemplo, o empréstimo registrado com data de 1º de novembro já foi retornado com \cod{diasAtraso: 17} e \cod{valorMulta: 0.00};
+  \item \textbf{unicidade sob concorrência}: e-mail e ISBN são verificados no serviço com \cod{existsBy...} e também têm restrição única no banco. Em requisições simultâneas, a restrição do banco impede a duplicidade, mas a exceção de integridade resultante não é tratada pelo \cod{ApiErrorHandler} e seria devolvida como erro 500;
+  \item \textbf{segurança}: não há autenticação nem autorização, e as rotas de diagnóstico \cod{/debug} foram mantidas de forma consciente para a demonstração do Singleton; em produção devem ser removidas ou protegidas;
+  \item \textbf{listagens}: as consultas de listagem devolvem todos os registros, sem paginação;
+  \item \textbf{convenção de nomes na Strategy}: a ligação entre o tipo de usuário e a estratégia depende de o nome do \textit{bean} ser igual ao valor do \textit{enum}. Um tipo sem estratégia só é detectado em tempo de execução (404), o que poderia ser antecipado por uma verificação na inicialização.
+\end{alineas}

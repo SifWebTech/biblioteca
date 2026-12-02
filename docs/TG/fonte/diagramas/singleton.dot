@@ -1,0 +1,11 @@
+digraph singleton {
+  graph [fontname="Liberation Sans", bgcolor="white", nodesep=0.5, ranksep=0.6];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+  edge  [fontname="Liberation Sans", fontsize=11, color="#404040", arrowsize=0.8];
+  rankdir=BT;
+  cfg [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#fff2cc"><i>«@Component — escopo singleton»</i><br/><b>ConfiguracoesBiblioteca</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- nomeBiblioteca: String = "BiblioTech"<br/>- moeda: String = "BRL"<br/>- prazoPadraoDias: int = 14<br/>- limiteEmprestimosAtivos: int = 3<br/>- multaDiariaPadrao: BigDecimal = 2.00</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ getPrazoPadraoDias(): int<br/>+ getLimiteEmprestimosAtivos(): int<br/>+ getMultaDiariaPadrao(): BigDecimal<br/>~ logInstancia() «@PostConstruct»</td></tr></table>>];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#404040"];
+  es [label="EmprestimoService"]; dc [label="DebugController"]; af [label="AssinaturaFactory"]; me [label="MultaEstudanteStrategy"]; mp [label="MultaProfessorStrategy"];
+  {es dc af me mp} -> cfg [style=dashed, label=" injeta", arrowhead=vee];
+  {rank=same; es; dc; af; me; mp;}
+}

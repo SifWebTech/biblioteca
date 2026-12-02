@@ -1,0 +1,14 @@
+{
+  "id": 2,
+  "usuarioId": 2,
+  "usuarioNome": "Carlos Souza",
+  "usuarioTipo": "PROFESSOR",
+  "livroId": 1,
+  "livroTitulo": "Clean Code",
+  "dataEmprestimo": "2026-10-01",
+  "dataPrevista": "2026-10-29",
+  "dataDevolucao": "2026-11-03",
+  "status": "DEVOLVIDO",
+  "diasAtraso": 5,
+  "valorMulta": 5.00
+}

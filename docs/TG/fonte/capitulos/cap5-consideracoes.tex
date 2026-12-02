@@ -1,0 +1,26 @@
+% =====================================================================
+\chapter{Considerações finais}\label{cap:consideracoes}
+% =====================================================================
+
+\section{Conclusões}
+
+O objetivo geral deste trabalho foi atingido: o BiblioTech é uma API REST funcional de gestão de biblioteca, desenvolvida em Java 21 com Spring Boot 4.1.2, organizada em camadas MVC, com persistência via JPA e com os padrões GoF Singleton, Factory, Composite e Strategy aplicados em pontos identificáveis do código. O fluxo principal, do cadastro do acervo até a devolução com multa, foi verificado por 11 testes automatizados aprovados, por 75 requisições manuais e por uma demonstração gravada.
+
+Os objetivos específicos também foram cumpridos. As entidades e seus relacionamentos foram modelados com JPA; as camadas foram separadas e o \textit{controller} nunca acessa o repositório diretamente; os parâmetros do sistema foram centralizados no Singleton; as assinaturas passaram a ser criadas pela fábrica; a árvore de gêneros foi resolvida pelo Composite com uma única consulta; e a multa passou a ser calculada pela Strategy, sem condicionais no serviço. O contrato de erros foi padronizado, a API foi documentada no padrão OpenAPI 3.1, e o código e esta documentação foram publicados no GitHub.
+
+Do ponto de vista do aprendizado, o principal resultado foi compreender que cada padrão responde a um problema concreto. O Singleton evita valores divergentes; a Factory isola a decisão de \emph{qual objeto criar}; a Strategy isola a decisão de \emph{qual comportamento executar}; e o Composite permite tratar folhas e nós da mesma maneira. A combinação dos três primeiros no \cod{EmprestimoService} mostrou, na prática, como os padrões reduzem o acoplamento e tornam o sistema mais fácil de estender: um novo tipo de usuário exige classes novas, e não alterações espalhadas pelas regras existentes.
+
+\section{Trabalhos futuros}
+
+As limitações discutidas no \autoref{cap:resultados} indicam os próximos passos para levar o BiblioTech a um ambiente de uso real:
+
+\begin{alineas}
+  \item substituir \cod{ddl-auto=update} por migrações versionadas com Flyway e trocar o H2 em memória por um banco relacional persistente, como o PostgreSQL;
+  \item implementar autenticação e autorização com Spring Security e tokens JWT, separando permissões de bibliotecário e de leitor;
+  \item remover ou proteger as rotas de diagnóstico \cod{/debug};
+  \item versionar as rotas com o prefixo \cod{/api/v1} e adicionar paginação às listagens;
+  \item criar uma rotina agendada que marque como \cod{ATRASADO} os empréstimos vencidos e tratar a exceção de integridade do banco como conflito (409);
+  \item validar na inicialização que todo tipo de usuário possui estratégia de multa correspondente;
+  \item configurar integração contínua no GitHub Actions para executar os testes a cada envio ao repositório;
+  \item desenvolver um cliente web ou móvel que consuma a API.
+\end{alineas}

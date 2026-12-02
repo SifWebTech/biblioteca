@@ -1,0 +1,256 @@
+% =====================================================================
+% BiblioTech — Documentação no modelo de Trabalho de Graduação (Fatec)
+% Classe abnTeX2 (ABNT NBR 14724:2011) — compilar com:
+%   pdflatex BiblioTech-TG && bibtex BiblioTech-TG && pdflatex BiblioTech-TG && pdflatex BiblioTech-TG
+% =====================================================================
+\documentclass[12pt, oneside, a4paper, english, brazil, sumario=tradicional]{abntex2}
+
+% ---------------------------------------------------------------------
+% Pacotes
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{helvet}                 % fonte sem serifa (equivalente a Arial)
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{indentfirst}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage[alf]{abntex2cite}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage[htt]{hyphenat}          % permite hifenizar nomes em fonte monoespaçada
+
+% ---------------------------------------------------------------------
+% Dados do trabalho
+% ---------------------------------------------------------------------
+\newcommand{\repositorio}{https://github.com/SifWebTech/biblioteca}
+\titulo{BiblioTech: API REST para gestão de biblioteca com aplicação dos padrões de projeto GoF Singleton, Factory, Composite e Strategy}
+\autor{Erickson \\ Felipe Iglesias Siqueira \\ Haru \\ Larissa}
+\local{Jales -- SP}
+\data{2026}
+\instituicao{%
+  Centro Estadual de Educação Tecnológica Paula Souza
+  \par
+  Faculdade de Tecnologia Professor José Camargo -- Fatec Jales
+  \par
+  Curso Superior de Tecnologia em Sistemas para Internet}
+\tipotrabalho{Trabalho acadêmico}
+\preambulo{Documentação técnica do projeto BiblioTech, apresentada à disciplina Desenvolvimento para Servidores II do Curso Superior de Tecnologia em Sistemas para Internet da Faculdade de Tecnologia Professor José Camargo -- Fatec Jales, como parte da Avaliação 2 (AV2): Mini-Projeto, Opção B, e Seminário de Padrões GoF.}
+\orientador[Professor responsável:]{Prof. James Campos}
+
+% ---------------------------------------------------------------------
+% Cores e metadados do PDF
+% ---------------------------------------------------------------------
+\definecolor{blue}{RGB}{41,5,195}
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={Erickson, Felipe Iglesias Siqueira, Haru, Larissa},
+  pdfsubject={Documentação do projeto BiblioTech - Fatec Jales},
+  pdfcreator={LaTeX com abnTeX2},
+  pdfkeywords={API REST}{Spring Boot}{padrões de projeto}{GoF}{biblioteca},
+  colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=blue,
+  bookmarksdepth=4}
+\makeatother
+
+% ---------------------------------------------------------------------
+% Quadros (ABNT: quadro para conteúdo textual; tabela para dados numéricos)
+% ---------------------------------------------------------------------
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+\newfloat[chapter]{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+\counterwithout{quadro}{chapter}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill--\hfill}
+\setfloatlocations{quadro}{hbtp}
+
+% ---------------------------------------------------------------------
+% Listagens de código
+% ---------------------------------------------------------------------
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Lista de códigos}
+\definecolor{cfundo}{RGB}{248,248,248}
+\definecolor{ccoment}{RGB}{90,110,90}
+\definecolor{cpalavra}{RGB}{0,0,128}
+\definecolor{ctexto}{RGB}{140,40,40}
+\lstset{
+  language=Java,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{cpalavra}\bfseries,
+  commentstyle=\color{ccoment}\itshape,
+  stringstyle=\color{ctexto},
+  backgroundcolor=\color{cfundo},
+  frame=single, rulecolor=\color{gray},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, tabsize=4, captionpos=t, aboveskip=0.8em, belowskip=0.3em,
+  xleftmargin=1.6em, framexleftmargin=1.4em,
+  extendedchars=true,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ê}{{\^e}}1
+           {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1
+           {Ã}{{\~A}}1 {É}{{\'E}}1 {Á}{{\'A}}1 {Ê}{{\^E}}1 {Ç}{{\c C}}1
+           {→}{{$\rightarrow$}}2 {—}{{---}}1 {×}{{$\times$}}1
+           {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+}
+\lstdefinelanguage{json}{
+  morestring=[b]", stringstyle=\color{ctexto},
+  literate={á}{{\'a}}1 {ç}{{\c c}}1 {ã}{{\~a}}1 {ê}{{\^e}}1
+}
+\newcommand{\fontecodigo}[1]{\vspace{-0.3em}\begin{center}\footnotesize Fonte: #1\end{center}}
+% Código de arquivo do repositório, em bloco flutuante (não quebra entre páginas):
+% \codigo{arquivo}{primeira linha}{última linha}{legenda}{rótulo}{fonte}
+\newcommand{\codigo}[6]{\begin{figure}[htbp]%
+  \lstinputlisting[firstline=#2, lastline=#3, firstnumber=#2, caption={#4}, label={#5}]{#1}%
+  \fontecodigo{#6}\end{figure}}
+% Resposta JSON real: \codigojson{arquivo}{legenda}{rótulo}{fonte}{número de linhas}
+\newcommand{\codigojson}[5]{\begin{figure}[htbp]%
+  \lstinputlisting[language=json, numbers=none, caption={#2}, label={#3}]{#1}%
+  \fontecodigo{#4}\end{figure}}
+
+% ---------------------------------------------------------------------
+% Espaçamentos e ajustes
+% ---------------------------------------------------------------------
+\setlength{\parindent}{1.25cm}
+\setlength{\emergencystretch}{2.5em}
+\addto\captionsbrazil{\renewcommand{\listfigurename}{Lista de figuras}}
+\setlength{\parskip}{0.2cm}
+\setlength{\ABNTEXcitacaorecuo}{4cm}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\cod}[1]{\texttt{#1}}
+\makeindex
+
+% ---------------------------------------------------------------------
+% Capa no padrão da Fatec (com cabeçalho institucional)
+% ---------------------------------------------------------------------
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \includegraphics[width=0.92\textwidth]{figuras/logo-fatec-cps.png}\par
+    \vspace{0.8cm}
+    {\large\textbf{CENTRO ESTADUAL DE EDUCAÇÃO TECNOLÓGICA PAULA SOUZA}\par
+     \textbf{FACULDADE DE TECNOLOGIA PROFESSOR JOSÉ CAMARGO -- FATEC JALES}\par
+     \textbf{CURSO SUPERIOR DE TECNOLOGIA EM SISTEMAS PARA INTERNET}\par}
+    \vspace{1.6cm}
+    {\large ERICKSON\par FELIPE IGLESIAS SIQUEIRA\par HARU\par LARISSA\par}
+    \vfill
+    \begin{center}
+      {\Large\textbf{BIBLIOTECH: API REST PARA GESTÃO DE BIBLIOTECA COM APLICAÇÃO DOS PADRÕES DE PROJETO GOF SINGLETON, FACTORY, COMPOSITE E STRATEGY}}
+    \end{center}
+    \vfill
+    \large\textbf{JALES -- SP}\par
+    \large\textbf{2026}
+    \vspace*{0.5cm}
+  \end{capa}
+}
+
+% =====================================================================
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+% ---------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ---------------------------------------------------------------------
+\pretextual
+\imprimircapa
+\imprimirfolhaderosto*
+
+% ---------------------------- Resumo --------------------------------
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+Este trabalho documenta o desenvolvimento do BiblioTech, uma interface de programação de aplicações (API) no estilo REST para gestão de biblioteca, construída como Mini-Projeto da Avaliação 2 da disciplina Desenvolvimento para Servidores II. O sistema cadastra gêneros literários organizados em árvore, usuários dos tipos estudante e professor e livros com controle de estoque; registra empréstimos e devoluções, calcula prazos e aplica multa por atraso. O objetivo central foi aplicar, de forma identificável no código, quatro padrões de projeto do catálogo GoF: Singleton, para a configuração única do sistema; Factory, para a criação dos tipos de assinatura; Composite, para a hierarquia de gêneros e subgêneros; e Strategy, para o cálculo da multa conforme o tipo de usuário. A aplicação foi implementada em Java 21 com Spring Boot 4.1.2, organizada em camadas no modelo MVC (controller, service, repository e model), com persistência via Spring Data JPA e Hibernate sobre o banco H2 em memória, validação com Jakarta Validation, tratamento centralizado de erros e documentação automática no padrão OpenAPI 3.1 com Swagger UI. A verificação combinou 11 testes automatizados de integração, todos aprovados em execução de 2 de dezembro de 2026, uma coleção de 75 requisições manuais no Insomnia e uma demonstração gravada de ponta a ponta. Os resultados mostram que cada padrão resolve um problema concreto do domínio, reduz condicionais espalhadas pelas regras de negócio e facilita a inclusão de novos tipos de usuário. São discutidas ainda as limitações da versão atual e os próximos passos, como migrações de banco versionadas, autenticação e persistência em banco relacional externo.
+
+\textbf{Palavras-chave}: API REST. Spring Boot. Padrões de projeto. GoF. Gestão de biblioteca.
+\end{resumo}
+
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+This work documents the development of BiblioTech, a REST application programming interface (API) for library management, built as the Mini-Project of the second assessment of the Server-Side Development II course. The system registers literary genres organized as a tree, users of the student and teacher types and books with stock control; it records loans and returns, computes due dates and applies late fees. The main goal was to apply, in a way that is identifiable in the source code, four design patterns from the GoF catalog: Singleton, for the single system configuration; Factory, for creating subscription types; Composite, for the genre and sub-genre hierarchy; and Strategy, for computing the late fee according to the user type. The application was implemented in Java 21 with Spring Boot 4.1.2, organized in MVC layers (controller, service, repository and model), with persistence through Spring Data JPA and Hibernate on the in-memory H2 database, validation with Jakarta Validation, centralized error handling and automatic OpenAPI 3.1 documentation with Swagger UI. Verification combined 11 automated integration tests, all passing in a run on December 2, 2026, a collection of 75 manual requests in Insomnia and a recorded end-to-end demonstration. The results show that each pattern solves a concrete problem of the domain, reduces conditionals scattered across business rules and makes it easier to add new user types. The limitations of the current version and the next steps are also discussed, such as versioned database migrations, authentication and persistence in an external relational database.
+
+\textbf{Keywords}: REST API. Spring Boot. Design patterns. GoF. Library management.
+\end{otherlanguage*}
+\end{resumo}
+
+% ---------------------------- Listas ---------------------------------
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+\pdfbookmark[0]{\listofquadrosname}{loq}
+\listofquadros*
+\cleardoublepage
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\pdfbookmark[0]{\lstlistlistingname}{lol}
+\begin{KeepFromToc}
+\lstlistoflistings
+\end{KeepFromToc}
+\cleardoublepage
+
+\begin{siglas}
+  \item[API] \textit{Application Programming Interface} (Interface de Programação de Aplicações)
+  \item[AV2] Avaliação 2
+  \item[CPS] Centro Paula Souza
+  \item[DER] Diagrama Entidade-Relacionamento
+  \item[DI] \textit{Dependency Injection} (Injeção de Dependência)
+  \item[DTO] \textit{Data Transfer Object} (Objeto de Transferência de Dados)
+  \item[FK] \textit{Foreign Key} (Chave Estrangeira)
+  \item[GoF] \textit{Gang of Four} (autores do catálogo de padrões de projeto)
+  \item[HTTP] \textit{Hypertext Transfer Protocol}
+  \item[IoC] \textit{Inversion of Control} (Inversão de Controle)
+  \item[ISBN] \textit{International Standard Book Number}
+  \item[JDBC] \textit{Java Database Connectivity}
+  \item[JPA] \textit{Jakarta Persistence API}
+  \item[JSON] \textit{JavaScript Object Notation}
+  \item[MVC] \textit{Model-View-Controller}
+  \item[OAS] \textit{OpenAPI Specification}
+  \item[ORM] \textit{Object-Relational Mapping} (Mapeamento Objeto-Relacional)
+  \item[PK] \textit{Primary Key} (Chave Primária)
+  \item[REST] \textit{Representational State Transfer}
+  \item[RF] Requisito Funcional
+  \item[RN] Regra de Negócio
+  \item[RNF] Requisito Não Funcional
+  \item[SQL] \textit{Structured Query Language}
+  \item[UML] \textit{Unified Modeling Language}
+  \item[URL] \textit{Uniform Resource Locator}
+\end{siglas}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ---------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ---------------------------------------------------------------------
+\textual
+
+\input{capitulos/cap1-introducao}
+\input{capitulos/cap2-fundamentacao}
+\input{capitulos/cap3-desenvolvimento}
+\input{capitulos/cap4-resultados}
+\input{capitulos/cap5-consideracoes}
+
+% ---------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ---------------------------------------------------------------------
+\postextual
+\bibliography{referencias}
+
+\begin{apendicesenv}
+\partapendices
+\input{capitulos/apendices}
+\end{apendicesenv}
+
+\end{document}

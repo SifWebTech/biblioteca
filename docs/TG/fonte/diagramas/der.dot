@@ -1,0 +1,54 @@
+digraph der {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.8, ranksep=0.7, bgcolor="white"];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+  edge  [fontname="Liberation Sans", fontsize=11, color="#404040", arrowsize=0.8];
+
+  usuarios [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#404040">
+      <tr><td bgcolor="#d9d9d9" colspan="2"><b>usuarios</b></td></tr>
+      <tr><td align="left"><u>id</u> (PK)</td><td align="left">BIGINT</td></tr>
+      <tr><td align="left">nome</td><td align="left">VARCHAR(120) NN</td></tr>
+      <tr><td align="left">email (UK)</td><td align="left">VARCHAR(150) NN</td></tr>
+      <tr><td align="left">tipo</td><td align="left">enum NN</td></tr>
+    </table>>];
+
+  generos [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#404040">
+      <tr><td bgcolor="#d9d9d9" colspan="2"><b>generos</b></td></tr>
+      <tr><td align="left"><u>id</u> (PK)</td><td align="left">BIGINT</td></tr>
+      <tr><td align="left">nome</td><td align="left">VARCHAR(100) NN</td></tr>
+      <tr><td align="left">descricao</td><td align="left">VARCHAR(255)</td></tr>
+      <tr><td align="left" port="pai">genero_pai_id (FK)</td><td align="left">BIGINT</td></tr>
+    </table>>];
+
+  livros [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#404040">
+      <tr><td bgcolor="#d9d9d9" colspan="2"><b>livros</b></td></tr>
+      <tr><td align="left"><u>id</u> (PK)</td><td align="left">BIGINT</td></tr>
+      <tr><td align="left">titulo</td><td align="left">VARCHAR(150) NN</td></tr>
+      <tr><td align="left">autor</td><td align="left">VARCHAR(120) NN</td></tr>
+      <tr><td align="left">isbn (UK)</td><td align="left">VARCHAR(20) NN</td></tr>
+      <tr><td align="left">ano_publicacao</td><td align="left">INTEGER</td></tr>
+      <tr><td align="left">quantidade_total</td><td align="left">INTEGER NN</td></tr>
+      <tr><td align="left">quantidade_disponivel</td><td align="left">INTEGER NN</td></tr>
+      <tr><td align="left">genero_id (FK)</td><td align="left">BIGINT NN</td></tr>
+    </table>>];
+
+  emprestimos [label=<
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#404040">
+      <tr><td bgcolor="#d9d9d9" colspan="2"><b>emprestimos</b></td></tr>
+      <tr><td align="left"><u>id</u> (PK)</td><td align="left">BIGINT</td></tr>
+      <tr><td align="left">usuario_id (FK)</td><td align="left">BIGINT NN</td></tr>
+      <tr><td align="left">livro_id (FK)</td><td align="left">BIGINT NN</td></tr>
+      <tr><td align="left">data_emprestimo</td><td align="left">DATE NN</td></tr>
+      <tr><td align="left">data_prevista</td><td align="left">DATE NN</td></tr>
+      <tr><td align="left">data_devolucao</td><td align="left">DATE</td></tr>
+      <tr><td align="left">status</td><td align="left">enum NN</td></tr>
+      <tr><td align="left">valor_multa</td><td align="left">DECIMAL(10,2) NN</td></tr>
+    </table>>];
+
+  emprestimos -> usuarios [label="N : 1", arrowhead=none, arrowtail=crow, dir=both];
+  emprestimos -> livros   [label="N : 1", arrowhead=none, arrowtail=crow, dir=both];
+  livros -> generos       [label="N : 1", arrowhead=none, arrowtail=crow, dir=both];
+  generos:pai -> generos  [label="0..1 pai : N subgêneros", arrowhead=none, arrowtail=crow, dir=both];
+}

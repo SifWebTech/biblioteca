@@ -1,0 +1,6 @@
+{
+  "hashNoController": 1294962407,
+  "hashNoEmprestimoService": 1294962407,
+  "mesmaInstancia": true,
+  "explicacao": "Escopo padrao do Spring e singleton: 1 instancia por container"
+}

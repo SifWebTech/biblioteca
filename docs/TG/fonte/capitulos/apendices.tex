@@ -1,0 +1,81 @@
+% =====================================================================
+\chapter{Guia de execução e testes}\label{ap:execucao}
+% =====================================================================
+
+\textbf{Pré-requisitos}: JDK 21 ou superior instalado e acesso à internet na primeira execução, para que o Maven Wrapper baixe as dependências. Não é necessário instalar o Maven nem um servidor de banco de dados.
+
+\textbf{1. Obter o código}
+
+\begin{lstlisting}[language=bash, numbers=none, caption={Clonagem do repositório}, label={cod:clone}]
+git clone https://github.com/SifWebTech/biblioteca.git
+cd biblioteca
+\end{lstlisting}
+\fontecodigo{Elaborado pelos autores (2026).}
+
+\textbf{2. Executar a aplicação}
+
+\begin{lstlisting}[language=bash, numbers=none, caption={Execução da aplicação}, label={cod:run}]
+./mvnw spring-boot:run          # Linux e macOS
+.\mvnw.cmd spring-boot:run      # Windows (PowerShell)
+\end{lstlisting}
+\fontecodigo{Elaborado pelos autores (2026).}
+
+Com a aplicação no ar, os endereços disponíveis são:
+
+\begin{alineas}
+  \item API: \url{http://localhost:8081};
+  \item Swagger UI: \url{http://localhost:8081/swagger-ui.html};
+  \item especificação OpenAPI: \url{http://localhost:8081/api-docs};
+  \item console do H2: \url{http://localhost:8081/h2-console}, com JDBC URL \cod{jdbc:h2:mem:bibliotech}, usuário \cod{sa} e senha vazia.
+\end{alineas}
+
+\textbf{3. Executar os testes automatizados}
+
+\begin{lstlisting}[language=bash, numbers=none, caption={Execução dos testes}, label={cod:test}]
+./mvnw clean test               # Windows: .\mvnw.cmd clean test
+\end{lstlisting}
+\fontecodigo{Elaborado pelos autores (2026).}
+
+O resultado esperado é \cod{Tests run: 11, Failures: 0, Errors: 0, Skipped: 0} e \cod{BUILD SUCCESS}.
+
+\textbf{4. Testes manuais}
+
+Importar o arquivo \cod{insomnia/BiblioTech-Insomnia.json} no Insomnia e executar as pastas em ordem, com o servidor recém-iniciado. A pasta ``0 - AV2 Demonstracao'' deve ser executada sozinha (P1 a P7 e depois D1 a D10), em um servidor que não tenha recebido outras requisições, pois os identificadores dependem da ordem de criação.
+
+% =====================================================================
+\chapter{Estrutura do repositório}\label{ap:repositorio}
+% =====================================================================
+
+O repositório está publicado em \url{\repositorio}. A estrutura principal é apresentada no \autoref{cod:arvore}.
+
+\begin{lstlisting}[language={}, numbers=none, caption={Estrutura de diretórios do repositório}, label={cod:arvore}]
+biblioteca/
+|-- pom.xml, mvnw, mvnw.cmd, .mvn/     Build com Maven Wrapper
+|-- README.md                          Visao geral, rotas e como executar
+|-- bibliotech.html                    Slides do seminario (notebook + TV)
+|-- docs/
+|   |-- TG/
+|   |   |-- BiblioTech-Documentacao-TG.pdf   Este documento
+|   |   `-- fonte/                     Codigo LaTeX (abnTeX2), figuras e diagramas
+|   |-- BiblioTech-Documentacao.md / .docx   Registro passo a passo do projeto
+|   `-- BiblioTech-Roteiro-de-Estudo-AV2.pdf Roteiro de estudo da equipe
+|-- insomnia/BiblioTech-Insomnia.json  Colecao com 75 requisicoes
+|-- video/BiblioTech-Demonstracao.mp4  Demonstracao D1 a D10 (2 min 10 s)
+`-- src/
+    |-- main/java/br/com/biblioteca/
+    |   |-- BibliotecaApplication.java
+    |   |-- config/      ConfiguracoesBiblioteca (Singleton), OpenApiConfig
+    |   |-- controller/  Status, Genero, Usuario, Livro, Emprestimo,
+    |   |                Assinatura, Multa, Debug
+    |   |-- dto/         records de entrada e saida
+    |   |-- exception/   excecoes do dominio e ApiErrorHandler
+    |   |-- factory/     AssinaturaFactory (Factory)
+    |   |-- model/       Usuario, Genero (Composite), Livro, Emprestimo, enums
+    |   |   `-- assinatura/  Assinatura, AssinaturaEstudante, AssinaturaProfessor
+    |   |-- repository/  interfaces Spring Data JPA
+    |   |-- service/     Genero, Usuario, Livro, Emprestimo
+    |   `-- strategy/    MultaStrategy, estrategias e CalculadoraMulta (Strategy)
+    |-- main/resources/application.properties
+    `-- test/java/br/com/biblioteca/   8 classes, 11 testes
+\end{lstlisting}
+\fontecodigo{Elaborado pelos autores (2026).}

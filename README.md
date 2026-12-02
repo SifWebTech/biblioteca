@@ -4,6 +4,8 @@ Gestão de biblioteca: catálogo de livros, empréstimos e multas. Backend monol
 
 **Java 21 LTS | Spring Boot 4.1.2 | Versão 0.9.0 | Status: AV2 (Opção B) concluída**
 
+Repositório: https://github.com/SifWebTech/biblioteca
+
 ## Sobre
 
 Trabalho da AV2 da disciplina **Desenvolvimento para Servidores II** (FATEC, 5º semestre, Prof. James Campos), Opção B: *BiblioTech — Gestão de Biblioteca*. A API cadastra gêneros, usuários e livros, controla empréstimos e devoluções com baixa e reposição de estoque e calcula multa por atraso, aplicando os quatro padrões GoF pedidos.
@@ -95,11 +97,13 @@ src/main/java/br/com/biblioteca/
 
 ## Apresentação (AV2)
 
-Slides do seminário em `bibliotech.html`: abrir no notebook (painel do apresentador com notas, cronômetro e próximo slide) e clicar em **📺 Abrir tela da TV** para a janela que vai para a TV por cabo HDMI ou Wi-Fi (só os slides, sincronizada). A demonstração ao vivo está na pasta **"0 - AV2 Demonstracao"** do Insomnia (rodar sozinha, com o servidor recém-ligado: P1–P7 preparo, D1–D10 demonstração).
+Slides do seminário em `bibliotech.html` (17 slides, soma exata de 12:00, com logos institucionais Fatec Jales / CPS): abrir no notebook (painel do apresentador com cronômetro no cabeçalho, próximo slide no topo e abas de roteiro didático, sabatina e técnico) e clicar em **📺 Abrir tela da TV** para a janela que vai para a TV por cabo HDMI ou Wi-Fi (só os slides, sincronizada). A demonstração completa (D1–D10) está gravada no sistema real em `video/BiblioTech-Demonstracao.mp4` (2:10, slide 15 em tela ampla), mantendo a pasta **"0 - AV2 Demonstracao"** do Insomnia como reserva para a sabatina.
 
 ## Documentação
 
-Passo a passo completo de cada etapa, com aula de referência, código comentado, testes e roteiro da apresentação: `docs/BiblioTech-Documentacao.md` (e `.docx`).
+- **Documentação completa no modelo de TG da Fatec (ABNT):** [`docs/TG/BiblioTech-Documentacao-TG.pdf`](docs/TG/BiblioTech-Documentacao-TG.pdf) — introdução, fundamentação teórica, requisitos, arquitetura, modelo de dados, contrato da API, os 4 padrões GoF com código e diagramas UML, resultados dos testes e da demonstração, limitações e trabalhos futuros. Fonte LaTeX (abnTeX2) em `docs/TG/fonte/`.
+- Passo a passo completo de cada etapa, com aula de referência, código comentado, testes e histórico completo: `docs/BiblioTech-Documentacao.md` e `docs/BiblioTech-Documentacao.docx`.
+- Roteiro de estudo completo para todos os integrantes do grupo (ordem Erickson → Felipe → Haru → Larissa, o que cada slide apresenta e guia de sabatina cruzada): `docs/BiblioTech-Roteiro-de-Estudo-AV2.pdf`.
 
 ## Próximos passos
 

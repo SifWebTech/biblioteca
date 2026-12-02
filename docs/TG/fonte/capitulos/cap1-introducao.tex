@@ -1,0 +1,62 @@
+% =====================================================================
+\chapter{Introdução}\label{cap:introducao}
+% =====================================================================
+
+\section{Contextualização}
+
+Bibliotecas acadêmicas e escolares dependem de controles simples, mas rigorosos: quais títulos existem no acervo, quantos exemplares estão disponíveis, quem retirou cada exemplar, até quando deve devolvê-lo e quanto deve pagar se atrasar. Quando esses controles são feitos em planilhas ou em sistemas sem regras centralizadas, surgem inconsistências conhecidas: estoque negativo, empréstimos acima do limite permitido, prazos diferentes aplicados ao mesmo tipo de leitor e multas calculadas de forma manual.
+
+No desenvolvimento de software para servidores, esse tipo de problema costuma ser resolvido por uma API que concentra as regras de negócio e expõe operações por meio do protocolo HTTP. Clientes diversos, como uma página web, um aplicativo móvel ou uma ferramenta de testes, consomem a mesma API e recebem respostas padronizadas em JSON \cite{fielding2000}.
+
+A disciplina Desenvolvimento para Servidores II, do 5º semestre do Curso Superior de Tecnologia em Sistemas para Internet da Fatec Jales, construiu ao longo das aulas um caso-base chamado Feira Viva, no qual foram apresentados o framework Spring Boot, a persistência com JPA, a organização em camadas e, nas Aulas 10 e 11, os padrões de projeto GoF Singleton, Factory, Composite e Strategy \cite{campos2026}. A Avaliação 2 (AV2) propôs aplicar esse conhecimento em um novo domínio. A equipe escolheu a Opção B: \textbf{BiblioTech -- Gestão de Biblioteca}.
+
+\section{Problema}
+
+O problema tratado neste trabalho pode ser formulado da seguinte maneira: como construir uma API de gestão de biblioteca em que regras que variam por tipo de usuário (prazo, limite de empréstimos e valor da multa), parâmetros globais do sistema e a classificação hierárquica do acervo sejam implementados de forma organizada, testável e extensível, sem espalhar condicionais pelo código?
+
+Sem uma estrutura de projeto adequada, cada nova regra tenderia a gerar blocos \cod{if}/\cod{switch} repetidos nos serviços, constantes duplicadas em várias classes e consultas recursivas ao banco de dados para montar a árvore de gêneros.
+
+\section{Objetivos}
+
+\subsection{Objetivo geral}
+
+Desenvolver e documentar uma API REST de gestão de biblioteca em Java com Spring Boot, aplicando de forma identificável no código os padrões de projeto GoF Singleton, Factory, Composite e Strategy, com persistência em banco de dados e ao menos um fluxo funcional de ponta a ponta.
+
+\subsection{Objetivos específicos}
+
+\begin{alineas}
+  \item modelar as entidades do domínio (usuário, gênero, livro e empréstimo) e seus relacionamentos com JPA;
+  \item organizar a aplicação em camadas no modelo MVC: \cod{controller}, \cod{service}, \cod{repository} e \cod{model}, com DTOs de entrada e saída;
+  \item centralizar os parâmetros do sistema (prazo, limite e multa diária) em um componente único, aplicando o padrão Singleton;
+  \item criar os tipos de assinatura de estudante e de professor por meio de uma fábrica, aplicando o padrão Factory;
+  \item representar gêneros e subgêneros como uma árvore de profundidade arbitrária, aplicando o padrão Composite;
+  \item calcular a multa de atraso conforme o tipo de usuário sem condicionais no serviço, aplicando o padrão Strategy;
+  \item padronizar as respostas de erro e documentar o contrato da API no padrão OpenAPI;
+  \item verificar o funcionamento por testes automatizados, testes manuais e uma demonstração de ponta a ponta;
+  \item publicar o código-fonte e esta documentação em repositório público no GitHub.
+\end{alineas}
+
+\section{Justificativa}
+
+Padrões de projeto registram soluções recorrentes para problemas de projeto orientado a objetos e oferecem um vocabulário comum entre desenvolvedores \cite{gamma2000}. Aplicá-los em um domínio diferente daquele visto em aula obriga a equipe a identificar o problema que cada padrão resolve, em vez de apenas reproduzir o exemplo. O domínio de biblioteca é adequado para isso porque reúne, em um sistema pequeno, quatro situações típicas: um conjunto de parâmetros que precisa ser único, uma família de objetos cuja criação depende de um tipo, uma estrutura hierárquica e um cálculo que muda conforme o perfil do usuário.
+
+Do ponto de vista técnico, o projeto exercita práticas usadas no mercado em aplicações de servidor: injeção de dependência, transações declarativas, validação de entrada, tratamento centralizado de exceções, documentação gerada a partir do código e testes de integração automatizados.
+
+\section{Metodologia}
+
+O trabalho seguiu uma abordagem incremental, em etapas curtas, cada uma com implementação, execução e teste antes da etapa seguinte. A sequência foi:
+
+\begin{alineas}
+  \item criação do projeto Spring Boot e primeiro endpoint de verificação (\cod{GET /api/status});
+  \item modelagem das entidades e criação das tabelas pelo Hibernate no banco H2;
+  \item implementação das funcionalidades por recurso (gêneros, usuários, livros e empréstimos), sempre na ordem \textit{repository} $\rightarrow$ DTO $\rightarrow$ \textit{service} $\rightarrow$ \textit{controller};
+  \item aplicação dos padrões GoF, um por etapa, com teste automatizado específico para cada padrão;
+  \item tratamento centralizado de erros, documentação OpenAPI e README;
+  \item testes manuais organizados em uma coleção do Insomnia, gravação da demonstração e preparação do seminário.
+\end{alineas}
+
+Cada etapa teve como referência a aula correspondente do professor da disciplina \cite{campos2026}. Os resultados de execução apresentados neste documento foram obtidos com o próprio sistema rodando, e não são exemplos fictícios.
+
+\section{Organização do trabalho}
+
+O \autoref{cap:fundamentacao} apresenta a fundamentação teórica: estilo REST, protocolo HTTP, arquitetura em camadas, Spring Boot, JPA, validação, os quatro padrões GoF, OpenAPI, testes e controle de versão. O \autoref{cap:desenvolvimento} descreve o desenvolvimento: tecnologias, requisitos, arquitetura, modelo de dados, contrato da API e a implementação de cada padrão. O \autoref{cap:resultados} reúne os resultados dos testes e da demonstração, além da discussão das limitações. O \autoref{cap:consideracoes} traz as considerações finais e os trabalhos futuros. Os apêndices trazem o guia de execução e a estrutura do repositório.

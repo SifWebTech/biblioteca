@@ -1,0 +1,75 @@
+% =====================================================================
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+% =====================================================================
+
+Este capítulo apresenta os conceitos e as tecnologias que sustentam o BiblioTech. A ordem segue o caminho de uma requisição: do cliente HTTP até o banco de dados, passando pela organização do código e pelos padrões de projeto aplicados.
+
+\section{Arquitetura cliente-servidor e o estilo REST}
+
+Na arquitetura cliente-servidor, o cliente solicita uma operação e o servidor a executa e devolve o resultado. \citeonline{fielding2000} descreveu o estilo arquitetural REST (\textit{Representational State Transfer}) como um conjunto de restrições aplicadas a esse modelo: comunicação sem estado entre requisições, interface uniforme baseada em recursos identificados por URL, representações desses recursos trocadas entre as partes, possibilidade de cache e sistema em camadas.
+
+No BiblioTech, os recursos são \cod{generos}, \cod{usuarios}, \cod{livros}, \cod{emprestimos}, \cod{assinaturas} e \cod{multas}. Cada um é acessado por uma URL própria, e a representação trocada é o JSON. O servidor não guarda sessão do cliente: tudo o que é necessário para processar a requisição chega nela mesma.
+
+\section{Protocolo HTTP: métodos e códigos de status}
+
+O HTTP define a semântica dos métodos e dos códigos de status usados pelas APIs REST \cite{rfc9110}. Os métodos empregados no projeto são \cod{GET} (consultar um recurso, sem efeito colateral), \cod{POST} (criar um recurso) e \cod{PATCH} (aplicar uma modificação parcial, usada no registro da devolução).
+
+Os códigos de status informam o resultado de forma padronizada. O projeto usa \cod{200 OK} para consultas e alterações bem-sucedidas, \cod{201 Created} para criação, \cod{400 Bad Request} para entrada inválida, \cod{404 Not Found} para recurso inexistente e \cod{409 Conflict} quando a requisição é válida, mas conflita com o estado atual do sistema, como um livro sem exemplares ou um e-mail já cadastrado.
+
+\section{Padrão MVC e arquitetura em camadas}
+
+O padrão MVC separa a aplicação em modelo (dados e regras), visão (apresentação) e controlador (recepção das requisições e coordenação). Em uma API, a ``visão'' é a própria representação JSON devolvida ao cliente. \citeonline{fowler2002} descreve a organização em camadas como forma de reduzir o acoplamento: cada camada depende apenas da camada logo abaixo e expõe a ela uma interface estável.
+
+O BiblioTech adota quatro camadas principais. A camada \cod{controller} recebe a requisição HTTP e converte o JSON em DTO; a camada \cod{service} aplica as regras de negócio dentro de transações; a camada \cod{repository} faz o acesso ao banco; e a camada \cod{model} contém as entidades persistidas. Os DTOs (\textit{Data Transfer Objects}) isolam o contrato da API das entidades, evitando expor campos internos e relacionamentos carregados sob demanda.
+
+\section{Plataforma Java e Spring Boot}
+
+O projeto usa a linguagem Java na versão 21, uma versão de suporte estendido (LTS) que traz recursos como \textit{records}, expressões \cod{switch} com setas e correspondência de padrões no operador \cod{instanceof}, todos usados no código \cite{java21}.
+
+O Spring Boot é um projeto do ecossistema Spring que configura automaticamente a aplicação a partir das dependências presentes no projeto e inclui um servidor web embutido, de modo que a API é executada como um programa Java comum \cite{springboot}. A versão usada foi a 4.1.2, sobre o Spring Framework 7.0.10.
+
+\subsection{Inversão de controle e injeção de dependência}
+
+No Spring, os objetos da aplicação, chamados \textit{beans}, são criados e gerenciados por um contêiner. Em vez de cada classe instanciar suas dependências, o contêiner as entrega prontas, normalmente pelo construtor. Esse mecanismo é chamado de inversão de controle (IoC) e sua forma mais comum é a injeção de dependência (DI) \cite{springioc}. O escopo padrão de um \textit{bean} é \textit{singleton}: o contêiner cria uma única instância e a compartilha com todos que a solicitam \cite{springioc}. Essa característica é a base da implementação do padrão Singleton descrita no \autoref{cap:desenvolvimento}.
+
+\section{Persistência com JPA, Hibernate e H2}
+
+A Jakarta Persistence (JPA) é a especificação Java para mapeamento objeto-relacional (ORM): classes anotadas com \cod{@Entity} são associadas a tabelas, e seus relacionamentos (\cod{@ManyToOne}, \cod{@OneToMany}) são associados a chaves estrangeiras \cite{jakartapersistence}. O Hibernate ORM é a implementação usada pelo Spring Boot \cite{hibernate}. O Spring Data JPA, por sua vez, gera em tempo de execução a implementação das interfaces de repositório, inclusive consultas derivadas do nome do método, como \cod{countByUsuarioIdAndStatus} \cite{springdatajpa}.
+
+O banco de dados escolhido foi o H2 em modo memória, que é criado ao iniciar a aplicação e descartado ao encerrá-la \cite{h2}. Essa escolha atende ao requisito de persistência da AV2 sem exigir instalação de servidor de banco, e o console web do H2 permite inspecionar as tabelas durante o desenvolvimento.
+
+\section{Validação de dados com Jakarta Validation}
+
+A especificação Jakarta Validation permite declarar restrições diretamente nos campos, como \cod{@NotBlank}, \cod{@Email}, \cod{@Positive} e \cod{@Size} \cite{jakartavalidation}. No Spring, a anotação \cod{@Valid} no parâmetro do \textit{controller} dispara a validação antes de o método ser executado; havendo violação, é lançada uma exceção que o projeto converte em resposta \cod{400} padronizada.
+
+\section{Padrões de projeto GoF}
+
+Padrões de projeto descrevem um problema recorrente, o núcleo de uma solução e as consequências de aplicá-la. O catálogo publicado por \citeonline{gamma2000}, conhecido como GoF (\textit{Gang of Four}), organiza 23 padrões em três famílias: criacionais, estruturais e comportamentais. Os quatro padrões aplicados no projeto pertencem às três famílias.
+
+\subsection{Singleton}
+
+O Singleton é um padrão criacional cujo propósito é garantir que uma classe tenha uma única instância e oferecer um ponto global de acesso a ela \cite{gamma2000}. A forma clássica usa construtor privado e um método estático de acesso. \citeonline{bloch2018} discute as fragilidades dessa forma e as alternativas para obter a mesma garantia. Em aplicações Spring, a unicidade costuma ser delegada ao contêiner (escopo \textit{singleton}), o que preserva a injeção de dependência e facilita os testes, com a diferença de que a garantia vale por contêiner, e não pela máquina virtual inteira.
+
+\subsection{Factory}
+
+Os padrões de fábrica encapsulam a criação de objetos, de modo que o código cliente não precise conhecer as classes concretas. No catálogo GoF, o Factory Method define uma interface para criar um objeto e deixa a decisão da classe concreta para outro ponto do código; uma de suas variações é o método de fábrica parametrizado, que recebe um identificador e devolve a subclasse correspondente \cite{gamma2000}. Essa variação, frequentemente chamada simplesmente de \textit{Factory}, é a utilizada no projeto: a fábrica recebe o tipo de usuário e devolve a assinatura concreta adequada.
+
+\subsection{Composite}
+
+O Composite é um padrão estrutural que compõe objetos em estruturas de árvore para representar hierarquias parte-todo e permite que o cliente trate objetos individuais (folhas) e composições (nós com filhos) de maneira uniforme \cite{gamma2000}. Ele é adequado para categorias, menus e organogramas, situações em que a profundidade da hierarquia não é conhecida de antemão.
+
+\subsection{Strategy}
+
+O Strategy é um padrão comportamental que define uma família de algoritmos, encapsula cada um deles e os torna intercambiáveis, permitindo que o algoritmo varie independentemente dos clientes que o utilizam \cite{gamma2000}. O cliente conversa com uma interface comum, e a escolha da implementação ocorre em tempo de execução. Isso evita condicionais extensos e segue o princípio aberto-fechado: um novo comportamento é adicionado por uma nova classe, sem alterar as existentes.
+
+\section{Documentação de APIs com OpenAPI e Swagger UI}
+
+A OpenAPI Specification (OAS) é um formato padronizado, independente de linguagem, para descrever APIs HTTP: caminhos, operações, parâmetros, corpos de requisição, respostas e esquemas de dados \cite{openapi}. A biblioteca springdoc-openapi gera essa descrição automaticamente a partir dos \textit{controllers} e das anotações do projeto e disponibiliza o Swagger UI, uma interface web na qual cada rota pode ser consultada e executada \cite{springdoc}.
+
+\section{Testes automatizados}
+
+Testes automatizados verificam o comportamento do software de forma repetível e ajudam a detectar regressões quando o código muda \cite{sommerville2018}. O projeto usa o JUnit, \textit{framework} de testes padrão no ecossistema Java \cite{junit}, em conjunto com o suporte de testes do Spring Boot: a anotação \cod{@SpringBootTest} sobe a aplicação completa, e o MockMvc executa requisições HTTP simuladas contra os \textit{controllers}, conferindo status e corpo das respostas \cite{springboot}. Por subirem a aplicação inteira com banco de dados, esses testes são de integração.
+
+\section{Controle de versão com Git e GitHub}
+
+O Git é um sistema de controle de versão distribuído que registra o histórico de alterações em \textit{commits} \cite{chacon2014}. O GitHub hospeda repositórios Git e permite publicá-los com acesso público, o que atende à exigência da AV2 de entregar o link do repositório \cite{githubdocs}.

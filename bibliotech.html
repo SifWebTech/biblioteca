@@ -8,7 +8,7 @@
 /* =====================================================================
    Visual igual ao dos arquivos das aulas (aula-XX.html) — 100% offline
    ===================================================================== */
-:root{--v:#16a34a;--a:#2563eb;--l:#f97316;--r:#dc2626;--p:#7c3aed;--bg:#f1f5f9;--cd:#0f172a;--ct:#e2e8f0;--bd:#e2e8f0;--mu:#64748b}
+:root{--v:#16a34a;--a:#2563eb;--l:#f97316;--r:#dc2626;--p:#7c3aed;--bg:#f1f5f9;--cd:#0f172a;--ct:#e2e8f0;--bd:#e2e8f0;--mu:#64748b;--bd-n:#7888a8;--a-n:#1a45a5;--l-n:#ae500f;--v-n:#0f7234;--r-n:#9a1b1b;--p-n:#5729a6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:system-ui,sans-serif;background:var(--bg);color:#1e293b;line-height:1.6;overflow:hidden}
@@ -21,80 +21,103 @@ button{font-family:inherit}
 .anima{animation:entra .3s ease-out both;width:100%;height:100%}
 
 /* ---------- Estrutura de um slide (mesmas peças das aulas) ---------- */
-.sl{width:100%;height:100%;padding:34px 48px 26px;display:flex;flex-direction:column}
-.sl-card{flex:1;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:24px 30px;display:flex;flex-direction:column;min-height:0}
-.sl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.sl h2{font-size:30px;line-height:1.2;margin:0;border-bottom:4px solid var(--p);display:inline-block;padding-bottom:4px}
-.sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
-.quem{display:inline-block;background:#f5f3ff;color:var(--p);border:1px solid #ddd6fe;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
-.tempo{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
-.num{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700;background:#e2e8f0;color:#334155;border-radius:8px;padding:3px 9px}
-.sl-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:14px}
-.sl-foot{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;padding-top:10px}
+.sl{width:100%;height:100%;padding:32px 46px 24px;display:flex;flex-direction:column}
+.sl-card{flex:1;background:#fff;border:2px solid var(--bd-n);box-shadow:0 0 23px rgba(124,58,237,.34),0 0 10px rgba(96,165,250,.44),inset 0 0 6px rgba(124,58,237,.12);border-radius:14px;padding:22px 28px;display:flex;flex-direction:column;min-height:0}
+.sl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sl h2{font-size:32px;line-height:1.2;margin:0;border-bottom:4px solid var(--p);display:inline-block;padding-bottom:4px}
+.sec{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-bottom:4px}
+.quem{display:inline-block;background:#f5f3ff;color:var(--p);border:2px solid #8c7bc4;box-shadow:0 0 12px rgba(124,58,237,.40);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:600}
+.tempo{display:inline-block;background:#fff7ed;color:#c2410c;border:1.5px solid #b39277;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
+.num{font-family:ui-monospace,Consolas,monospace;font-size:15px;font-weight:700;background:#e2e8f0;color:#334155;border-radius:8px;padding:3px 10px}
+.sl-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:13px}
+.sl-foot{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;padding-top:8px}
 .cols{display:grid;gap:18px;align-items:start}
 .c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
-.c-4-8{grid-template-columns:4fr 8fr}.c-5-7{grid-template-columns:5fr 7fr}.c-7-5{grid-template-columns:7fr 5fr}
-.stack{display:flex;flex-direction:column;gap:12px}
-.co{border-left:6px solid;border-radius:10px;padding:12px 16px;font-size:16px;line-height:1.45}
-.co h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
-.az{border-color:var(--a);background:#eff6ff}.la{border-color:var(--l);background:#fff7ed}.ve{border-color:var(--v);background:#f0fdf4}.vm{border-color:var(--r);background:#fef2f2}.pu{border-color:var(--p);background:#f5f3ff}
+.c-4-8{grid-template-columns:4.5fr 7.5fr}.c-5-7{grid-template-columns:5fr 7fr}.c-7-5{grid-template-columns:7fr 5fr}
+.stack{display:flex;flex-direction:column;gap:11px}
+.co{border:2px solid;border-left:6px solid;border-radius:10px;padding:10px 14px;font-size:17.5px;line-height:1.4}
+.c-4-8 .co{font-size:16px;line-height:1.38;padding:9px 13px}
+.co h4{margin:0 0 4px;font-size:14.5px;text-transform:uppercase;letter-spacing:.05em}
+.leg-t{color:#475569;font-style:italic;font-size:.92em}
+.az{border-color:var(--a-n);background:#eff6ff;box-shadow:0 0 18px rgba(37,99,235,.58),0 0 6px rgba(59,130,246,.76),inset 0 0 6px rgba(59,130,246,.22)}
+.la{border-color:var(--l-n);background:#fff7ed;box-shadow:0 0 18px rgba(249,115,22,.58),0 0 6px rgba(251,146,60,.76),inset 0 0 6px rgba(251,146,60,.22)}
+.ve{border-color:var(--v-n);background:#f0fdf4;box-shadow:0 0 18px rgba(22,163,74,.58),0 0 6px rgba(34,197,94,.76),inset 0 0 6px rgba(34,197,94,.22)}
+.vm{border-color:var(--r-n);background:#fef2f2;box-shadow:0 0 18px rgba(220,38,38,.58),0 0 6px rgba(239,68,68,.76),inset 0 0 6px rgba(239,68,68,.22)}
+.pu{border-color:var(--p-n);background:#f5f3ff;box-shadow:0 0 18px rgba(124,58,237,.61),0 0 6px rgba(167,139,250,.76),inset 0 0 6px rgba(167,139,250,.22)}
 .az h4{color:var(--a)}.la h4{color:#c2410c}.ve h4{color:var(--v)}.vm h4{color:var(--r)}.pu h4{color:var(--p)}
-.card{background:#f8fafc;border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
-.card h4{margin:0 0 6px;font-size:17px;color:var(--p)}
-.card ul{margin:4px 0 0;padding-left:20px;font-size:15px}.card li{margin:3px 0}
-.big{font-size:40px;font-weight:800;line-height:1.1}
+.card{background:#f8fafc;border:2px solid var(--bd-n);box-shadow:0 0 16px rgba(96,165,250,.48),0 0 7px rgba(124,58,237,.36),inset 0 0 5px rgba(96,165,250,.16);border-radius:12px;padding:13px 16px;font-size:17px}
+.card h4{margin:0 0 6px;font-size:19px;color:var(--p)}
+.card ul{margin:4px 0 0;padding-left:20px;font-size:17px}.card li{margin:3px 0}
+.big{font-size:42px;font-weight:800;line-height:1.1}
 .i{font-family:ui-monospace,Consolas,monospace;background:#e2e8f0;border-radius:5px;padding:1px 6px;font-size:.86em}
-pre.code{margin:0;background:var(--cd);color:var(--ct);border-radius:12px;padding:16px 20px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.58;white-space:pre;overflow:hidden}
-.code .k{color:#c4b5fd}.code .s{color:#86efac}.code .c{color:#94a3b8;font-style:italic}.code .a{color:#fbbf24}.code .n{color:#fca5a5}
-.fluxo{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:14px 18px;white-space:pre;line-height:1.55;margin:0}
-table.t{width:100%;border-collapse:collapse;font-size:15px}
-table.t th,table.t td{border:1px solid var(--bd);padding:7px 10px;text-align:left;vertical-align:top}
+pre.code{margin:0;background:var(--cd);color:#f8fafc;border:2px solid #4c3b8f;box-shadow:0 0 18px rgba(124,58,237,.44),0 0 6px rgba(139,92,246,.56);border-radius:12px;padding:10px 15px 12px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.42;white-space:pre;overflow:hidden}
+.code .k{color:#c4b5fd;font-weight:600}.code .s{color:#86efac}.code .a{color:#fbbf24;font-weight:600}.code .n{color:#fca5a5}
+.code .c{color:#7dd3fc;background:rgba(56,189,248,.14);border-left:3px solid #38bdf8;border-radius:4px;padding:0 6px;font-style:italic}
+.code .c b{color:#38bdf8;font-style:normal;font-weight:700}
+.code-leg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:6px;margin-bottom:7px;border-bottom:1px solid #334155;font-family:system-ui,sans-serif;font-size:12px;white-space:normal}
+.code-leg .lg-code{color:#f8fafc;font-weight:700}
+.code-leg .lg-com{color:#7dd3fc;background:rgba(56,189,248,.16);border-left:3px solid #38bdf8;border-radius:4px;padding:1px 7px;font-style:italic;font-weight:600}
+.fluxo{font-family:ui-monospace,Consolas,monospace;font-size:16px;background:#f8fafc;border:2px dashed #7484a0;box-shadow:0 0 15px rgba(96,165,250,.44),0 0 6px rgba(124,58,237,.28);border-radius:12px;padding:13px 16px;white-space:pre;line-height:1.52;margin:0}
+table.t{width:100%;border-collapse:collapse;font-size:17px}
+table.t th,table.t td{border:1px solid #b4c0d0;padding:6px 10px;text-align:left;vertical-align:top}
 table.t th{background:#f8fafc}
-.tag{display:inline-block;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.tag{display:inline-block;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:1px 8px}
 .t-sg{background:#2563eb}.t-fa{background:#7c3aed}.t-co{background:#16a34a}.t-st{background:#f97316}.t-re{background:#64748b}.t-er{background:#dc2626}
 
+/* Slide de vídeo — tela ampla para máximo aproveitamento na TV */
+.sl-video{width:100%;height:100%;padding:8px 14px 10px;display:flex;flex-direction:column;gap:7px;background:#0f172a}
+.sl-video-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px;flex-shrink:0}
+.sl-video-tit{display:flex;align-items:baseline;gap:10px;min-width:0}
+.sl-video-tit .sec{margin:0;color:#c4b5fd;font-size:13px}
+.sl-video-tit h2{margin:0;color:#fff;font-size:21px;line-height:1.15;border:0;padding:0}
+.video-box{flex:1;min-height:0;background:#000;border:2px solid #5729a6;box-shadow:0 0 22px rgba(124,58,237,.55),0 0 8px rgba(167,139,250,.65);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.video-box video,.video-box img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+
 /* Capa e encerramento: o cabeçalho em degradê das aulas */
-.capa{width:100%;height:100%;background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px}
-.capa h1{font-size:84px;margin:0 0 6px;line-height:1}
-.capa p{color:#ddd6fe;margin:6px 0;font-size:24px}
-.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:6px 16px;font-size:16px;margin:6px 4px 0}
+.capa{width:100%;height:100%;background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 54px}
+.capa-logos{background:#fff;border:2px solid #a78bfa;box-shadow:0 0 24px rgba(167,139,250,.60),0 8px 24px rgba(15,23,42,.38);border-radius:14px;padding:10px 24px;margin-bottom:22px;display:inline-flex;align-items:center;justify-content:center}
+.capa-logos img{height:82px;width:auto;display:block}
+.capa h1{font-size:82px;margin:0 0 6px;line-height:1}
+.capa p{color:#ddd6fe;margin:6px 0;font-size:26px}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:6px 16px;font-size:18px;margin:6px 4px 0}
 
 /* =====================================================================
    TELA 1 — NOTEBOOK (painel do apresentador)
    ===================================================================== */
 #notebook{height:100%;display:flex;flex-direction:column}
-.topo{background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;flex-shrink:0}
-.topo .marca{font-weight:800;font-size:17px}
-.topo .marca small{font-weight:500;color:#ddd6fe;font-size:12px;margin-left:8px}
-.topo .grupo{display:flex;align-items:center;gap:8px}
-.btn{border:1px solid #ffffff44;background:#ffffff1f;color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.topo{background:linear-gradient(135deg,#0f172a,#5b21b6 70%,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;flex-shrink:0}
+.topo .marca{font-weight:800;font-size:16px;white-space:nowrap}
+.topo .marca small{font-weight:500;color:#ddd6fe;font-size:11px;margin-left:6px}
+.topo .grupo{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.btn{border:1px solid #ffffff44;background:#ffffff1f;color:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#ffffff33}
 .btn.prim{background:#fff;color:#5b21b6;border-color:#fff}
 .btn.prim:hover{background:#ede9fe}
-.status{font-size:12px;border-radius:999px;padding:4px 10px;border:1px solid #ffffff44;background:#ffffff14}
+.status{font-size:11.5px;border-radius:999px;padding:3px 9px;border:1px solid #ffffff44;background:#ffffff14;white-space:nowrap}
 .status.on{background:#16a34a;border-color:#16a34a}
-.relogio{display:flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff33;border-radius:12px;padding:4px 10px}
-.relogio b{font-family:ui-monospace,Consolas,monospace;font-size:18px;letter-spacing:.04em}
-.relogio .meta{font-size:12px;color:#ddd6fe}
-.ritmo{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#ffffff26}
+.cron-topo{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;font-size:12px;color:#e2e8f0;margin:0 auto;white-space:nowrap}
+.cron-topo b{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;letter-spacing:.02em;color:#fff}
+.cron-topo .meta{font-size:11.5px;color:#ddd6fe}
+.cron-det{font-size:11.5px;color:#ddd6fe;display:inline-flex;align-items:center;gap:3px}
+.cron-det b{font-size:12px;color:#fff}
+.cron-det b.estourou{color:#fca5a5}
+.cron-sep{color:#ffffff44;font-size:11px}
+.ritmo{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#ffffff26;color:#fff}
 .ritmo.ok{background:#16a34a}.ritmo.atr{background:#dc2626}.ritmo.adi{background:#2563eb}
-.mini{border:0;background:transparent;color:#fff;cursor:pointer;font-size:15px;padding:2px 4px}
+.mini{border:0;background:transparent;color:#fff;cursor:pointer;font-size:13px;padding:1px 3px;line-height:1}
 
 .meio{flex:1;display:flex;min-height:0}
-.palco{flex:1;padding:16px;min-width:0;display:flex}
-.lado{width:430px;flex-shrink:0;border-left:1px solid var(--bd);background:#fff;display:flex;flex-direction:column;min-height:0}
-.lado .bloco{padding:12px 14px;border-bottom:1px solid var(--bd)}
-.lado h5{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
-.apres{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
-.apres .nome{font-weight:700}
-.apres .blk{font-size:12px;color:var(--mu)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
-.kpis div{background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:4px}
-.kpis small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
-.kpis b{font-family:ui-monospace,Consolas,monospace;font-size:14px}
-.kpis b.estourou{color:var(--r)}
-.prox{height:170px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;background:#e2e8f0}
+.palco{flex:1;padding:14px;min-width:0;display:flex}
+.lado{width:450px;flex-shrink:0;border-left:1px solid var(--bd);background:#fff;display:flex;flex-direction:column;min-height:0}
+.lado .bloco{padding:9px 14px;border-bottom:1px solid var(--bd)}
+.lado .bloco.prox-bloco{padding:9px 14px 10px}
+.lado .bloco.apres-bloco{padding:7px 14px;background:#f8fafc}
+.lado h5{margin:0 0 5px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.apres{display:flex;align-items:center;gap:9px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.apres .nome{font-weight:700;font-size:13.5px;line-height:1.2}
+.apres .blk{font-size:11.5px;color:var(--mu);line-height:1.2}
+.prox{height:165px;border:1.5px solid var(--bd-n);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;background:#e2e8f0}
 .prox:hover{outline:2px solid var(--p)}
 .prox .fim{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#f8fafc;color:var(--mu);font-size:14px;text-align:center;padding:10px}
 .abas{display:flex;gap:6px;align-items:center}
@@ -102,7 +125,7 @@ table.t th{background:#f8fafc}
 .aba.ativa{background:var(--p);border-color:var(--p);color:#fff}
 .fonte{margin-left:auto;display:flex;gap:4px}
 .fonte button{border:1px solid var(--bd);background:#f8fafc;border-radius:6px;font-size:12px;cursor:pointer;padding:2px 7px}
-.notas{flex:1;overflow-y:auto;padding:12px 14px;font-size:15px;line-height:1.5}
+.notas{flex:1;overflow-y:auto;padding:10px 14px;font-size:14.5px;line-height:1.52}
 .notas .n{background:#f8fafc;border:1px solid var(--bd);border-left:4px solid var(--p);border-radius:8px;padding:9px 11px;margin-bottom:9px}
 .notas .n strong{color:#5b21b6}
 .notas code{font-family:ui-monospace,Consolas,monospace;background:#e2e8f0;border-radius:4px;padding:0 4px;font-size:.88em}
@@ -144,6 +167,7 @@ table.t th{background:#f8fafc}
    ===================================================================== */
 #tv{display:none;height:100%;background:#000}
 #tv .canvas{box-shadow:none}
+#tv .tempo,body.modo-tv .tempo{display:none}
 #tv-dica{position:fixed;bottom:16px;right:16px;background:#0f172ad9;color:#e2e8f0;border-radius:12px;padding:8px 14px;font-size:13px;transition:opacity .5s;display:flex;gap:10px;align-items:center}
 #tv-dica button{background:var(--p);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer}
 body.modo-tv{background:#000;cursor:none}
@@ -158,18 +182,24 @@ body.modo-tv.mouse{cursor:default}
 <div id="notebook">
   <div class="topo">
     <div class="grupo">
-      <span class="marca">📚 BiblioTech <small>Seminário GoF · AV2 · Opção B</small></span>
-      <span id="status-tv" class="status">📺 TV: desconectada</span>
+      <span class="marca">📚 BiblioTech <small>AV2 · GoF</small></span>
+      <span id="status-tv" class="status">📺 TV: off</span>
     </div>
-    <div class="relogio" title="Cronômetro da apresentação (T inicia/pausa)">
-      ⏱ <b id="cron">00:00</b><span class="meta">/ 12:00</span>
+    <div class="cron-topo" title="Cronômetro da apresentação (tecla T inicia/pausa)">
+      <span>⏱ <b id="cron">00:00</b><span class="meta">/12:00</span></span>
       <span id="ritmo" class="ritmo">parado</span>
       <button class="mini" id="cron-btn" title="Iniciar / pausar (T)">▶</button>
       <button class="mini" id="cron-zerar" title="Zerar">↺</button>
+      <span class="cron-sep">|</span>
+      <span class="cron-det">Slide <b id="k-no">0:00</b>/<b id="ap-tempo">0:40</b></span>
+      <span class="cron-sep">·</span>
+      <span class="cron-det">Até <b id="k-ate">00:50</b></span>
+      <span class="cron-sep">·</span>
+      <span class="cron-det">Bloco <b id="k-bloco">2:00</b></span>
     </div>
     <div class="grupo">
       <button class="btn" id="btn-grade" title="Todos os slides (G)">▦ Slides</button>
-      <button class="btn" id="btn-ajuda" title="Como ligar na TV">❔ Como ligar na TV</button>
+      <button class="btn" id="btn-ajuda" title="Como ligar na TV">❔ TV</button>
       <button class="btn prim" id="btn-tv" title="Abre a tela da TV (P)">📺 Abrir tela da TV</button>
     </div>
   </div>
@@ -180,26 +210,18 @@ body.modo-tv.mouse{cursor:default}
     </div>
 
     <aside class="lado">
-      <div class="bloco">
-        <div class="apres">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="avatar" id="av">E</div>
-            <div><div class="nome" id="ap-nome">Erickson</div><div class="blk" id="ap-bloco">Bloco 1 — Contexto</div></div>
-          </div>
-          <div style="text-align:right"><div class="blk">Tempo deste slide</div><b id="ap-tempo" style="color:var(--p);font-family:ui-monospace,Consolas,monospace">0:40</b></div>
-        </div>
-        <div class="kpis">
-          <div><small>No slide há</small><b id="k-no">0:00</b></div>
-          <div><small>Terminar até</small><b id="k-ate">00:50</b></div>
-          <div><small>Bloco inteiro</small><b id="k-bloco">2:00</b></div>
-        </div>
-      </div>
-
-      <div class="bloco">
+      <div class="bloco prox-bloco">
         <h5>Próximo slide · <span id="prox-tit" style="color:var(--p);text-transform:none;letter-spacing:0">—</span></h5>
         <div class="prox" id="prox" title="Clique para avançar">
           <div class="viewport" id="vp-prox"><div class="canvas" id="cv-prox"></div></div>
           <div class="fim" id="prox-fim">Último slide.<br>Agora é a sabatina (4 min).</div>
+        </div>
+      </div>
+
+      <div class="bloco apres-bloco">
+        <div class="apres">
+          <div class="avatar" id="av">E</div>
+          <div style="display:flex;align-items:baseline;gap:8px;min-width:0"><span class="nome" id="ap-nome">Erickson</span><span class="blk" id="ap-bloco">Bloco 1 — Contexto</span></div>
         </div>
       </div>
 
@@ -217,7 +239,7 @@ body.modo-tv.mouse{cursor:default}
     <button class="nav" id="btn-ant">← Anterior</button>
     <button class="nav prox-btn" id="btn-prox">Próximo →</button>
     <div class="prog">
-      <div class="info"><span id="rod-tit">1. Capa</span><b id="rod-num">1 / 16</b></div>
+      <div class="info"><span id="rod-tit">1. Capa</span><b id="rod-num">1 / 17</b></div>
       <div class="barra" id="barra"></div>
     </div>
     <span class="atalhos">← → navegar · G grade · P TV · T cronômetro · 1 2 3 abas · F tela cheia</span>
@@ -275,15 +297,18 @@ const PESSOAS = {
 };
 
 const ic = t => `<span class="i">${t}</span>`;
+// Onde o slide está sendo desenhado: 'notebook', 'tv' ou 'miniatura' (prévia e grade não tocam vídeo)
+let MODO_RENDER = 'notebook';
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const fmt2 = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
 // Slide padrão: cartão branco com título sublinhado (igual às seções das aulas)
 function slide(s, corpo) {
+  const badgeTempo = MODO_RENDER === 'tv' ? '' : `<span class="tempo">~${fmt(s.tempo)}</span>`;
   return `<div class="sl"><div class="sl-card">
     <div class="sl-top">
       <div><div class="sec">${s.sec}</div><h2>${s.titulo}</h2></div>
-      <div style="display:flex;gap:8px;align-items:center"><span class="quem">${s.presenter}</span><span class="tempo">~${fmt(s.tempo)}</span><span class="num">${String(s.id).padStart(2, '0')}/16</span></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="quem">${s.presenter}</span>${badgeTempo}<span class="num">${String(s.id).padStart(2, '0')}/${SLIDES.length}</span></div>
     </div>
     <div class="sl-body">${corpo}</div>
     <div class="sl-foot"><span>${s.rodape || 'BiblioTech — catálogo de livros, empréstimos e multas'}</span><span>Desenvolvimento para Servidores II · AV2</span></div>
@@ -292,16 +317,19 @@ function slide(s, corpo) {
 const co = (cls, titulo, html) => `<div class="co ${cls}"><h4>${titulo}</h4>${html}</div>`;
 
 // =====================================================================
-// 1. OS 16 SLIDES — conteúdo, apresentador, tempo (s) e notas
-//    Soma dos tempos = 12:00 (Erickson 2:00 · Felipe 3:30 · Haru 3:30 · Larissa 3:00)
+// 1. OS 17 SLIDES — conteúdo, apresentador, tempo (s) e notas
+//    Soma dos tempos = 12:00 (capa 0:10 · Erickson 1:50 · Felipe 3:20 · Haru 3:25 · Larissa 3:15)
 // =====================================================================
+const LOGO_FATEC = 'data:image/webp;base64,UklGRkZfAABXRUJQVlA4IDpfAABwHAGdASrAA9AAPikSh0KhoQl05tIMAUJZW7hdKD+n5/su8lkvw/+N/vP9Q/zf5O/LvXX7F/Yv79/kf3b/1Py47OuoPLR8w/U/9N/jP3G/x//////3R/uX+8/uf7a/Iz86/8T/C/AF+o3+b/un+C/2n+M////t+q/9gPcl+5HqC/on9r/4n+P/eL5jP9r/0f8Z7nf7R/tP9V+pvyB/zX+xeuB/2/Yt/y//T9gT+Zf4r/reuN/5f9Z+//0ff1P/Xf9f/T/8P///Qf/N/7J/yvzp+QD/teoB6AHqv9J/6b+Mf7deo/9C/pP4y/2P/ieu/4b8k/Pv7d/hv7t/X/+1/oOnr0n/2f8h6kfw/6v/U/7d+xv96/+n+h+TP8X+Tnn777/538rfgF/Ev4n/UP6/+vv9u/9n+u+mv5b/X90tqn7p+oL6m/M/7z/cf8d/lP7t+5Xsk/vP5Wf0L4D/Nf61/e/7T+1H9t/9/4Afxj+af3/+4/uB/cf/99Xf5D/h+LD9q/1H/K/1vwA/yf+k/5X+4/5//2f4v////b8Tv3P/d/3//Lf/L/E///3iflP9v/2/+O/zf/q/zn///7X6Dfx/+gf53+4/5L/r/5H//f+P7mf+37ov2z//Hua/r5/7/z/MkMyb9CSZDuDE+OmnMrllWHqvamHvvqSZDuDE+OmnNTJvzblwwYxebSRUxMkH0iNTL8dwYnx00muiUMeg1B3JNZnPdCSZDt9Kfvv+feJlxa+y3HoBMiCo3lekwZ+kaXyTEDv0JJkO3u9fAIoh+XLklHaD5BPAzY3fzZmcOicc61jZtwUCXv/wtLK4MT46ackKjj9yrKdJxQKd8kGcnqQsIwVrHdUWrA+gJJ+comsvOiPxwAKyuTUyZ0/9I+Xf7QZlqaWvABnhxFGCvgVJbnU6D9lvz9p/oPM3+t/k+vZfbBvz+TUyb9CQgZUP6ke+fsmu8smczU2lkkEMQlB1mfVcdOzT5hDmlsNO6BQ0wIAWRxch3Biebiliv9ih/rXn40Y+wDM14gLq8fNUs5wV2B3kTihaHcuNwYnOKWjbMkZVdO5XDKNtTcHEFZy8MgJS311VOqmWrGs9hieR08HZ28vd6jKJCXFFPRKfYTtNbRdzFh4Er8DR7fzIcVNUR1MT/MgMWvpzUyb24fVlwYUjE1w1lUCmKraO4tA0N+jmWyaa4p67W0WutukvZJ3aGUdNOamQS39EcgzFMZe6MGpyZDdROebeM2//VOpRTzT5ZMYCnfFNb6tLMlSON//wXLUSL5Z6jK9t4iXkh3hp1Rxa4ZYcMyZz7CAqaol3+9fRiwi6cNeS4yKuCy4bi23ehk8TW2rb6ZGEKYvD9T6kEw/5LK5RYSDE+OmlQdTdJmjUV+/7/pH4UuZKCBf8I7WHNE68JzUzUNPVFKOU2hcZYmiN5DuDE765EGiCuNMFIeR/rWqdD7wiFp8hooSGdWw/lFJRqxkGqynjiIkKo/apGi7CtOo6UAmDppxrWrlskriPBduzJtj4WfWaU/juhyWrXC1XXDmRH+cHpQOCOPJGC6Q6mCU9IqsETH99HPdCSZCxNci87ZdNXa9fD1Z8havaDRpvGPR27xeDrnSzgHXEHpMiDwEVXTvyD+TdkFNZUlT+fTmpk36EkyHcF4x9exmGZ5DSAVdUNfNuf0RhwbgDDMm/MvgU6jZ/X5vsMFMsaEghGW+XNDWOu/HYWvpzUybT/807fk4/nr5Lbev8MEuwu7jhi3GashJ0dx+mnMZN+hJMh2+Zmx2mB9AZVSeOnp5VMl+12/NT6+kZhcLDMpiyZAfPsxnTs/fj5++AMtoXkO4MR/zQfyZliIE/DR7Lq1Qnwv1pTqFgD8KQXp2yvZ7PqTs9c90GknUl40LfhqN0/EnToVmHgRPETWWdz41A/fiwJFVoN6FYCA7BcyCtz0XzFed7Wm9m8cZtqdKua1o7HqcCqrfOPmxzuWdKgYZk3xThANPxMUYK0LFwOTIPsfrxUyGYicIprPZX7rIRyCwcVh98yKwAfYVHa0qR8ppzUyb50yvABrGNSAGbu6BSNY1TX44G7rIbqdJqolOHHn9Lzy1K5l/u65v+gY3iuFbF70JCV6irb1dFyIMX/EAGawCdsnEqELf5bfxe3E6kjAdQKtT+aAhz3W2Oq0I8NtAh72yTt/xJyf5PXLnvMVcBI5hItbZhO/p6SEVuMQvtwhQhQhsk2xuKFpUBU2SAAWXvEapBifHTTmpk36EkyHcGJ31yIODrpWqUelmcqfq5eaTpU38/yMSB4cvJYvs1xREEc7q++pRhuYjlkQV1IMTw17IsOpQzFzeD9By9ctOnetjgtxB8UTnzrL2ovJ+q74vb+8sGRfJXWXs2wBgLDTZ/aNFXgQbEFGLsmRhEh4qeHygZfOGl1mfrjZmaHazzkTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTS/xqO7yE0KWNCy1ZL/XB2dVk13pb106fOZ39nd6RFj4Ey/JPHRKhweT0SUwft+w5Az3QkmQ6+I+6uivayqy6ANbt+z4nbhh2OwnaPKVstdkncTyow/NA0+D1b9CeNaSMmXyJcql+8IZfD1jh3uLIcTz04BRO80EhBlJBKmGV7UDia7UHsZfkY9oTE5HLzm/uFQvjPL2QQ3tdgjRZwWKok2aGzCK6MIL/YAuwTKtVRL8iiWyhT8EB3BifHTTmpk36Ekxrhj9aRwBw9GjiG1w+WTG73lrzKfDFWF9sbP4zI0Z/Lsfz7dfDnp1BmUFTuf8rHTLlN07gsjOsPDoapHCciu/+rW4C/AUBd1MxCYOo7gEXx+kvov9ox25/vKFhYjJLYnJpH4hH+DTr31JVKGjG4BaJ9mrc5BAS8v3s/MsuSl+0092/d1QY0gdszQB5SiNYCoUf9bVNlUhKy/4Zviglirc/DcNLjYEc/E4tdQhJjcPD/qIEQd6LD2Gn2EfkuY0lQQem384zqHxS2r2PabFaOQWT3jhGUmWByN2vYNcVnPhV3MY9E8rQUoY9fpEQnF5uAO7uhk36EkyFgAAP7/690AC6Y/S42lvP3ZGmtrdm2KHjG4fnS/A5DpyjmsI3PxMekePidBeXj/3DLSvncGnlKN38GUw26fUSOT8CyJYMvt+d1ZA29yWRLM3/j/BEBRy6XBaAA5+RQfPeDKnWkFpcg62eAItdWVoAclTY6cZgTY/gnTuZaqhdjlu3mayFe2bWhX5mZjTAvdBOfxxZMGCvyTRxeAxK9+8b0VhPgtzrPrIk3k3LkEZLn0rFQsUqhyWO8Zj5zzLIBf4kwfKLuxjqS54SK75NyzLu/UpdJ326PSkxl5O20DIQOjur4alryOUxV1CwTtmbwuW2eFmxYb3LY2oOTyG7bPgBebX6qj03g9n99CVIW3tyn0cLdwSpK4AWsujfIPui6N+PgwOIQ8lUd//9H6UPcxvjwz2DBxjOBGsj+VzRhsNCDmgn8EaqzsIPauDHpwBX2SNmoJUqLhdSqFq4nkrelRp6v5N4XMb7M8/JH1TPxa7/roJGChaII3SDYR7pQhcWRkOX2hmSJq0sT+lUERsKfTvRCjNWaBTmbjT2E/eTkDQKXjYPZKZA0YrDJz1a7th9383axZemb6Aj+g4cqfrt35x6AwLsbv8PajwYjM94CB4xdgFcLVEDITuuYnYQvtsFBRNk2kyl0AwLHYhRsSEfRCWnTjg42U0+hQ0EjmoTeeloMSNmp7UvncpcAqh7cl+CBYUGIuLRWPY9/XzkAaGtWIHHgEDZngMyuFr2juP/2vH81AstpzTX+4Nm++c7ow5b0J4CmFLVkm2IFZAPEGFWzhW8p8ZafTQynL5HIpIb2Aaf+hLNWG5oS0tHHb5eGmAxCLNQWz2K69SeswcAjanrjaVsTZr2uuSyDdV8iJvgaAG5Pn13WXeNakGpXifpNyKZtl0ZRKqUBnALNHThpFLs5suKDLjRn2W+H0wNO6hAYi4JlpGL4Q98gd5hVRdnpDKki0puwofuLKYI8zwdXc1hx8ifil/y7juOYPQY4u2etfUxT2DHiq0RWtoMLZGYVeyJ2nnxMjqwAFHezA2lqNKOBLxOjUFn3vSq6DZyHhkOGlqmbPfk7eqVU7+chDvLCSRRFPLMxrC9mNQMxEiirGS+KtuTT7dxSKfd+8zyaadbqwFwiNm1h5fUZssTzH11pezMBTt5ocrAcugFZO0Hf7Q+gizvOQqevOusWhH+0Iumweko6MxiChLLvsKDwfI18GgFMdPqWQmU5fj16N+gk5/eYes5ZruJ+1oq3svntWvulghVqqQIZ1qVKaySMuFPz+iiR3yS9ffrlKOE7kTHw+eTOZOSTod+8Jo8Q+0DYEKOOVXiW57xX84sYqzyfJBe4X2TUCMi3heR/x+NGrGxZq7AaEuLjRKSbW9QOThmdd39HwlS5YfN6THsj48/5V9clInKb3cjsNgNUjYyfowLw33dZf4Q7mBIVJGH9nyNafVh4CB5JEJJd8EcDJxyri4J1XuHBS/iDoWuhpV7lj4huPzSbaPuybIJNxoAl4mBEvp+IsfrTJ32PjOhQeUTVGVhom4mqnYUGgychP6lha7zmkUNLg+i/ndc/dX1DUqV2grh0WrMFEmpMHlUSA54KvgA9DvrlpXM3uXlhlp81UDkFx7nzeb6z/0WO/9mD30I8nl7vpZs/Tsob+s5fiXywBeBK1vD6lW6WeR5PQu+T3gYmZqQvk8bODSFe6mBAsCiEcOTZKGcCGWoBT4NY9atsRN0/VX7cVOqZ/BKfjzl1WLyyvvVgD07Tv59EFd+2R0KT83XLeP6rKBUL8AVVxnJj7/jljQNYCCVEYW209jtpP+FupIt5M8QFAiNAqSkj99+Ofl1ShDb0TSvCaq5LsNgQexFnOjij9gjYt1KKJTlVdfte0N3uj6mR3VJ1tFPs6t3q1SDPqyon1zkc9H0s9y0fM1pdTYdYwoiD78pe5/g9tHokcKUJWvFmGXCtDx90AsVNh4KB+tyAEz9xNcA3/a/TCjx8SVZLDIV/TIGqndAJRwi99db7Gemcwh0g3p52K861Cxusa7HB2e3wgctAeKT/qaMyxZBzBhhUe4Zl6vWNZZ2Qio43bsa16YMcgC/Q3XGI56jSuMuvbSoh8GesUkrSVjm9v/2SUkl3Drkb9+kDdui3Xf4q0QmwHGItieo3sal3A9k3V6S6IzYXc3hRu16vyg7uWWTQEjb9CvVq1+aCl3VuCEbsSdEdYwcSxmoJrcprTas0F9YWKgEbzxGo5G5bcYpSsVTd0RESpySVTY0lGPGKCBLiUvP4JpUc6bkl55/mYBMKFRzEPIbFBcT0n29Dh2MUy2QHvuHyu9g57RvzEQf9aAciDSatJ2ifgu7PQVFC4GzUxLn6lGurgQsKCi8nsO51xAqpO45fzDxS6nCAPk804yo455WKm8AQxmhsbfou3MQk28RCnGeMVYxdMvy+qzpGgpuG1rVUgaw2xc7u/zzuJDgCtto1UekJb5ux7Mr/kcwucCYgGvO5i6fib3OeI9v3uN+tfN9y8LNjm5B2D3/diWtbW9NBRnHOilltcsoOZ0oU6GRtFzB2aRrDHgcvmbSoUgrwv2oyZ+M438+RMEzln4cwP71fx80EV9uWlLvMPlMSp+0RLxmoAXVjaVFjLZKYxqv+4patfyqNoOVc9DDrYczN9LHpT7KgNxD24yrY34lLuB+aNGZLoOd+hC3x0WlSzb4+0RWemMkb9vPP5u+ObG+IawZorHm72e9a6RABlJ0Tea0pGAu7pT0nwgA7l0N6PVPwhg/ipFGYBxgK1aReuzeQmi7WF6+Xv55OEoV/tWuxbYdGEjBPf4g5zfYyLljWFU7cxf2ITsN3FkMvU39NQi71vpWs2VqqJCiDeQ9RhWZgXeXDsmB/kYCT1ju9T2Fg2qaCU6LdkVWDgLQAqykvE66yJ2NNfLfIsoCQGpHhDf4+AfmFs9bR2CFLtMwZ8DXWjN5P7oAPfOgidePLDSfCERa9v4FmA4LQ80fVMKcHE+IAqYRj/VT4yXIeq2HEnQJyCKZdJd2N7rMPQZx2lWQ/CZ00Q/02Ys32wwtG3kudxtbx7DFP7tqtrVxYg45MTGY5oSQGUgOGtnSo00YVZoTK4tfODQE8aPmpmUs7ktA533+T6ZD6TqCRLikUn7N/XovZhXrtjrXsCkwWv1KvshaR1NJVRr+WNuP8j63Nw7j5hhi/4mZE1i2Rwwi/0CMxHLnBmVDUhNn2ApnHXi9hPqMdBZsGgLhE9jNBInjhyvhChpT9hCIdHDr5Gg9VMV0NPcmL7Pl8Ob5fJ80c3gMaZbY5kLfg90AGwYyqsZQIPdSFxLDMFM+7EBTEBTEDpUDOyXv0u8F33Uuo+bqxOcGnu66x1qL/Yx2hWB2NpUYvoQSWobnZYvDlxOTu5aF9ytROJxrOmgLl17Mdn/w2eyzxJU2DJpvKopDJeHmWBWgq0L5fM5nNzR1JUu6OdfxMCKNBST2RfF7fa4DUdoJt+pSPoH4b/oP9FeaqT2s5+RelcCsJTh7pj/LYDHNk6VFPH+dZPxEhkXYAoyzb6wjw2Y+JyOZZ6/zfE6Zsi9uwW125LUC2oJXMYwDMYUjDg7ukzLBP9lpT6IYn1D+9Os1onNatbGH+QPNnw7YKOf+v9AtTZYPGiqwX8DDxdDHRarrDjmdyRqQuTNGTgEEmGEEf7MTgkB0S6/CWU7yDI1/hthT2Rw+ilzT4sRtlir84VdXUEmiPACwrvoBo9wkNQOVpoLYttNUGvTVfDdVGBgoqHIy05ohUZVna8kXwrGsqHikFhMyPZmqTb4V//81JYHtR79hamU/uSn/vXqTMuf16tGUgvku7jlBHz80XQHWVAT4b0EUs0Em1jjVvLiO8TT8LDPPDBEz8L3fZJFfWOCiQkyrWPsxIkZ4QZYp+mAC1frClhdwz4rZZ2RrK9EFQbZdeDmTPE1di40r/OGJR5jiISzJ11IEX6LZbi6JUdK2aVOxto3bvJniMHoUettUNNHZGqorUkf3swxEhGZycw6NeZMY47Wm/0CYjs+hPyOq4//m3DqO4mGNuwbdZSqtdB2Q2LcFT/5QOH40L9mP99q9WaDSCHXR7CvTXWjX1AymgRl2sWyhsQH8+8o0Jv5RyQEQCvBhmAAssE7abpPXrBSgiQYO7U6P1JVkk6fnAhxPaa8jC6QBglbKbdGc6yWgwD3819l1396uVQZkUKqfpHfn91rJZjaZjQU/JmwlGTEwCXwD/JX/0PpYvUM3C79rTCOVlfiosggigDHuLeHBk17uJVArlCEi1SnG0/edUewFdsp85FSVWK0Kh6z9qsVPVH12pBlC1wA8iw8MBg0X6AD0saVw4VymMAOLlofNsepotIOK9dWvAQ17lV89e9svZ0HavituZ3petZ62m8rQmmwLTaCbqoutTWjKFbPG8QT89KNGHmRBpjR3XyOt1UoWMxXN0bJdU9NjH78Tm0v5jyHdHFq5UUs39vo6DOprILx3f0IhbJkuYxUbKy7r8DagDM1pQ+ALCuzIfXPtCBR7phhO0Uu0UzUnBg/4mdnOd++iTfztokK9ZXwe1M/2cIr/slujjfE0fyA5Q2VaDiGvwiKf8aaZrHdV3AiEeWrZtCrVkTODjSe3kvFqmNg0RNz+frjnVC7zcSqCmepc5dL5Un4PBHfoFKm/G+lYMk3eXltPpDdNxLccp3a3yYhC5wFAGFtUUc1TBrNkPTKOEa+INAtaV/CFfSv3+v8Glddv6q0IhLccbW6h4zgJnF31j+Xuuc2cOVCu21+Jo/Xx2BHikqOBzOWr8vdrQ4NlLE4nX87BobSPmAwgHGiAZ4FNSBL6kMMn0q9trDvYtwKuwYU01bAwGeWimIl2Xv86jgNwwmzv18HKDwcbmdMeYCuUq23AYBXlF10W363kuc9SO8OzkHfPwDwMYzgePLMkSQGkK/DKHgLbLcy/rVEAp/Q09jL1oX+vaTE77t//Gd0ESTZmZHYKaGFLzXRUaHunjWbZh0ZaJLkWpEXyJG4kSmk9/r5CVnIjJIa6X1gg2wcOstEPbjxzCYLDyjGk05Xmk6qDL+nCHmjhc9hrg9Z7g5+EoGor54OnzlgyT6map2vt88oPcWEvsXQxwMGxXSsdovM97HZt4+QxOvCfWt45oT1/hf4euXDwRKrwVFFtyxpnGmlKWetIVUYYfHrw3GgU0cMryuIMhnhP9lnRHDxr+dU7HyAMTIuithQfcdwJmqhe51NI8kbjhRqH3jQt1CY3JOc8Y4EIMbH15aby/j2IPSoW9InNeO3GH7sIYs/8wHI2cU5yCIhV49vUHF6y1xfX8iOSyLPPswVFRpewN8YMwDarD+sNLSIVWGEEIQDbPou7fUYhmI9FmbXjxnBBWm0frTmHdEH7OjgSmj9HWKgMIPmAZ9EoR6phU6xOw62W3XdX7vMy0J7SCWV/rmuvbx1xbe4Tx4xKrc+cLJi94h1vM1TG0uIcpdlsev+27YyJdYd1jyOPBqL/WZP4D7eIG4eOqpqflqB6PUfk/lzIghKjrlV31Gx40SW8ThBoFMKXM2dthUDMNfl/38K2UZ4eW+68lSZyKhbGOqm6gf5fsx0gjI0yiyxLQd6TKUjTJv0FponBdEmavFHpSWBUDmhubWws54/OX9Cv6vrpYWxdgAaF7Ev3wf4zmLO8USPyOeMWsvf204c5Tq52az+rHwzb8aUfQTxTI8wuQHLj6Eq6d54xZ3onlTk3gcbTw1HCCAOs1bNuQdOiI2AJ6dWSFU7AlFFJqYSbuW6e+k/GK0htUgeFRIXsR/PzAMeVbqVDHVEDGcya3MCq/a+5XTuosR0eRJ0eIEzG9pySo9Uve/NcoAH20A+HEN9mU/9ZlqhMbnjDXl7yCHdzD1W/vOpe+jKP6nfgC0ejsIiMrTtbHPs8jDUYpMiB5kCj+E3s9TsvZrGVaMswpg5mUBFr6RPSn2XLsgZdc9UlQpmFUoQl2WXZOmPSWIVfFLWxpLpkiZlId9WPxz7B7stpLXcKBiojxDjbSuMn/lljATLSsodHt0TgjvgfnZiwjeN9jtm0c7e/w6EaIHlhTEmugjEuCVaoFBzwEV2J89rjDfBkpeWZT2ybfpc9zyLQIi+Y5I5rE1E2U/mkTXR8KN+4CjWuo3w3Iq+tSdFEsMpMK9izCfMAxjD/7Clx9dNMHqsiadxFKTpH45FqJGWWMu7ikuuwCjMMGWjTULhyATT1SOBk0DNwYzKAwPM/VSpGCAvUVpsorprg6jbcE9aNYHtBPscaskzI7i/EgdIRY26FZpc0+uUrcMnOqncy0OfvRUmtuiEDZ+rS/tIBtcbUGkx8BNmdcPxlSSULHawHOOspdRxl1tnjna2CzY5DhxKNmpDypcuJQDa9iHITpJf1haGjpDhezKEdThahSQoCZ8wyGgTMpSsODkEYjjcovL0JBY/6IZk/SP85N8tetTSAhoJ+rxiCZ+r37BaFSQs01JgorHCG6p+FQwxzSM7FehO4kmUWzQMPdkES/GBtL/sKJUk+Wc41i9O8l5F7bNsYnRZ82eax7ORn7M6z1arHGBSGiFaTWtQBKIfI3fK7ehPhiQ59MP74AxJAY0zNFPQ706Oc3240n4Zu9IAOFEKqGkr4XPxTvbhG+AdY8Jb2QiI4qymsx+J5wWlW5Ezqi2srbwndqFMqLBWbBUNGigTvUa9wCLxzkTQ8Q9iiRbpvUUiFxpM/j88PGsZw8fkX9fo130abon0q7xSghFFU7nTUDHG3zULfjihUrFL5VgSdVJ0SdRIRoH6xdG8aHK9iSkfzOyNt/PQdUwl5EFiYhfldIE/s8sAx1VTCfLMkBgDvmbJ6rF+H/6XlWpTlkErJAlG7sFaopTUXn/rkZpDNNsfuFNaTpTJcQR0K9B7huLLORFmSWQh110kue9xm520F90oRDSTPcTQa1GMEBigv/alv/o/BMy8mxIIzHOFmn76/mRMJJ6X+2H/pNIcjexmkKQfD89FahjwfbIjmQ77UOEjdB9WynCajD1qIlkC0cSoTviTeIL2Z2gFuFNDlJNqM6wW6mA8Sj9cWTfzcbZXimlejPYih1agN/a2v/y0o1u9VsMFKTQHQ0JCE/Gt0mNg56sVkhN0HzULYGjseOdsUWIs5jiEVFudP0xqPiEHbCUU8Cfn/wEGz5+9FeKrgtt+4PpIgXCvtFc8T3eKXovZJi3N/mjgssWcAUbZrE1UG3BxRMJvfHTtH9w1Vd/+4CP8T2oh3h85hIUFIBujJ4yff0ussyPxjQBNFqzr1wsryrzXSnpWi+58SRrla3NYL5P9SkBVMgR+f5Fi59jiazBCCE8nBAF+JxzNVodrrheCR0sVc2oDXhzLxqyqbuYbyCPicH7HIrZnxANs5sTQxM2oblsmqFtoQFNRGodgdvTJBoSHFenZgvb1Gsg85p+fif1brTX4g21FWwj5fAO01pS8VhNR7rkBwY4g51gkaxsDke7Bdqk4m5bIbj0YGSoYK8Vdp5Rw+DWWT+QZ+kKlqGjjG0Z7h5YyonAbFe02zGW0EpqwN4pconbJOIN83DdFYyeOUhRh87JeEMLWTmE3hoqXnFJwPzU/iHbxB3Fft0pG0QH+eiUtNMX0YHE1gyhq1cH85DwuetMTY9BUOkg2Tuyb6szsxmTMNqrxk3YxGjZIY71cdz4Qa1p4oawA3iEw/Tq1dWU/b2PSzcbeZOEquwuhy7jRL6myf4y1B0tEqyeyyg3Js1sRxPpNtjaA+q0lfaVLUujUqby5CXyxkWxCSsOPsKuJG5KkjuNl9z9dfV/G74jhCYxJkkn6c53NknVQsg/kmj9HXKDQE5CZIOpZIyGYZNpENA+6uyTl9Py3H9ZqA8VJuo38bUc6WmdfvPYHXoAm1OWEqAR2s2J8OzxDwVDemdk09XKT6cwKIjGEE62Q6ygLNiGaJEr6Cdz8eYT4pvPelQYi/i7nBChU0yudpIzCfk2RbWN4FqYSjlnS0PXEU/v6bNupioFB6Czr2N3WfTOQpK270Ma6zTNd9iG6Pig9EMx1RIayO/UtiVJJFSUMnYOXFzappvhazelj1Bh2lMtijbc0gtBoD+89mf+icpU4qO/qSl7AoluxG8lxlfCRYUTitgcfCVuRnL30HKi7Kb6ttm59m0cwg6adxiRmQ3wNCcu0rbJ4N9DjF56W7ar6vj8KMEv0kJEt0t+nEYE4EQNkRS0ZZS3/q+0XnKYSaouvHg3Y8qMXxQ4jcTVEY/zIBW59y6LftfhM55DQyzKK/2MtH/WhLQivqMEbaKduCOEYOAxvZkLprHfg+pWiQI5+OeO1ZzKH5jN3tO+yhkmaVw2IsJLlQlDzNx+f9lMXm/b8570K1IHw4kpoax9q9XEPwsMJa1XCTz7ghwBe+Kg75VAhRG27jQFT5xuFjaVaPsKa3c2FA6F3YiyMDfMfGaB/r++Xn7PKEDw091uf5FUW68MuZHv9O7sQ5TLzUyeSPQmphnUHDXJSlL6mg4uDRL76OfmoiBntrNNo3DXkGqKAGq2Y5DGJN4ialU5cxVFdyO9Xl1ko4aTEzXVOroFDyMeaGiXDV3xOeDmR/NUsLehP8MfXdjaOETzlDmWJjUPdQiCC2k7FxAOdVTMLlnP77qmIiTKKm0xqI0VVLBCkq1G9kZimMVx2evR3wFlXyvbJEkhtqeu21zhUUHgagoorGCMUNuWQyHBB/PibH69lMe66qD+G5UOWorEP4an5pX8lJh2+su7IEgnw9/hHrXYN4H5NahHcWCmZYirMClxaFCrmUQujn0ALow7fFNR3ytRMigRtNrmePM9Bt0ScE/ovUHAax38rZn06xT1DfhdyXFoj9wfUAuv+7K1zlXGLxWdBz5jVncNtoEl3doXjz0BxeBBVXbIi3iIEGjnHYbNsTorpV8Z8dyXPlWEy7zmaVq3m2Hbsj2APEG9ZW8EXONQOJDUGtunL69mquNI6oWFewn6Q9y5gUWsA7lF1gncffBV/36CQJk1pcY0Jo8uvsr1wZ9ytBBuZMvjO1x+6FqJpoMAg+I1nt+MQBhsS9tikFgQOBLmmZJFVo93DlEptKxZr/OctvajcWQ17e8Y0SmCKHA2Dfq2xhhmAVqKuc5Eywvkd/8Xe5FJlfXpc0HBGL83jwTp/aUKN9jXhTKsbD6pkzyZoIT4jP3VfiKabVwrsDakbhnivxKLdGs2cqQ+zdjMlDSRq5xSfJjSOEZNySOSZNkb1f+1PU0pIdJD2XztTHUK7iA9mpglwFP9pWYFWzZX473L/4VLmsBwc0vvt7o7nh0wjCeFEbQ05HLYXz31wkc8/yiyNSgjBKh580z6AgURld2PDQSI1RHBdPpkxCxr/R6pWZ87mD7qjLsIM2HGcZ1HobngERARkccPwbg4z7yfl30v69xqnXSvmJUusva1+Fi92prsuXT8cUOZsgY9klP9E1L2ksOccV/KQ3eodEOuyG5cfg/1dcVruh0fVTGXIJOUBfwxKUSb6l0/UoSBNztX7kJTvHjn2ZYA6XeUdXmC2omcBZmbMocgTs4jYGvnLDwJt8yF7LisdYTTa5Cp3Jy46y8J3166Hc4mq9OF2cDS5XlEYLM8fFAtgtdYGu6B3/t+se8LmG33A/m+RMw9nPMfts6DZhF5ybZeFgomBu2zaIF3DTl9Ei84LxqTAgzw6HuZqKjOLfYO+aaVN8ACHJDWtyGnLXI8NL8XlYIoHexeUiBh2hpMdogkRB6IyLCk6q8RnxMEUtjTNSc4uFDN1yD8SDS+VnTQIxbNf91XJhZzrBAGBmYpObzVTmvyWbLCjDWlZD5HAs4T28hkaOuRtSHqypRLQb1EMsbx5CUtUYoHzInMWSEvuYmSn+Dmr3zET/3Gpg5kedi8demRtWTFzr1cXoLAhsjybLq0cFq5b1lz99ylhn6W+iYQpCNKhAwRCm/yoxVWJ1ibXwQONQZbN+9rRtHIsO3Zs24n5/5OknW7UKSgA4Te+o5TH2L9Scuuhx9nmZm1/kXR+o9jYD/USz2oKle1UIvIiFuGzM4aRGGwRjUM+difzNaBpt4rG+bmQqjv7pg2T7ZHgedvYFLAAg+tdlsjLNOM0SGMBPQTv7nZE4l4Y5Q4huKhsc40OVJHKBO6XrEJ4yPHJHVE3Mym7J2/5fbVaptSTzGZBY7zCmgYHoYgauMyOBg0G/Y19CkanKMuNZdVaxlHe42KMKNszQ+qOUNggHA9TqgmrhoI+e5HpxMcnXu9XKsx2n1M2K0n47onFNXRkk6I/izDCoHicd9fAds5cfph6gFVAb0+Vs5/FRZIgtSHqzJtCl4bMelJniZGHVgKSkpcQiAE66277vCkpHqc2MQoanDYEIgfW+EQcuIjcCslyw+fojOdgUjUM2ixyZWZR4AcIZGB2gnbLXlNY/v8KVcsv++j7h4u7N2xr/zxYy9cvaTW2pEgIsoxgAobZSyTXYR3G/4uvyXZ90DBNzK0L+Q+MyJA256Er4yrzoBb9gkkBreH3HkNKL7pDQCuIsQqyYfOmHGd/m9BPnNTbVfxqEx8dxTGEwfpUwSIVQFaedKo8z3UrzCsC+RUhF2jxW7f0g7CWoYSnUZYTee5kukHh+/8TMYTCVydJV63+D0T73Tb4aIa+qaIqGFr8Ry7l0+vBMY+fovRtHrsmDvB09fWuhv+II+q42HSqtlM+veb3JDiq9QZV7+P94B/2mp+U6mCipfec0tHGGbowKuY4pwcwRW7iwUUeYDG09CBHhiPN6L7dR85RGbvevwnXEQVtca2PyC0WPoTbumkg/H3PMmwXRjEsrhj1qIbTMHrZ0E36TXr4qcIL1kD2S8p5xZdcNctDGlXfUvbXP0KSMw5a0kIwML2FFzoJWBcd86RKUizLneuazdGKbdObKFgkUHtjBAZlEuGfs/NRJ4N3NzHxyXTyg/LNqNWQqetwvWkW+b9wavgnnAKx3RezTt8lXe7sM7OL1N+SF7WxI1bSIuZATeT4/eo+vlftWBFPssV0cMYKGgtWVgMncav8VgKYAftHtkrRQzXzfzfAh14W+WSqvWvmgZCmqvcvrB6cqSREdAaSYReJIKqMb3DG4xDkRmhzQTqQYDN5Gfv+DjNu931jnkh4X9oK9SzSsy3lNJd9goboUpjMVhBT96/XyYwWZ9w5eRTvOrsCEhu+CyvxYAoqlkBDsvfkDx2qqbglTdroDbIEetGwcrbOOfy0Iv073jP/LCxNpuYTFGrsekzOu4c4CZ9ysWJf1TemXPEEKLgxcI9athqO/1aaeySUyj/ylBot4w3PY2CKmN3l32RDADMjiMS9U7jx5kQJ4Kpf7vDLOqS4sbKZh5xbvW9ckDrxWYTspUdHXWLfCJyoUF9vA3s2/j7xbvkz0iN7yaGhBYDz0iySGWIo6yfp4odo6nEsdMh9pjuS1kfFmj9Tg1GWmHVLlQgOxrLSCTUKIjLzS4a85d8DqSa4PoTMtTUDkuA5yp/q1wm9Pthclqh84AkRNMih+vYbirEFIjrU/I+nySsffKd+EWFnMsAeZBmCx6VP9fPXDv0PbA3rVzDxU4PQI+Zz2ewnCvowHr5x2UIRHCnC09imN6yNQx/vNQOEAtd73mTlkBrFW/kkIaNnBDYrVirIQValYal06C9n0o7O+VDlpADMwaajOtkVoSRQNAlDnNoFUlTz8IWsNiidWhn/ZMLzBLv/uqvmuKiIF12OGQN4wPk07PjGEJWcbgtrKwUU0UXxtvbe0MbOHJIMYLMxnJ0feo3poiomfDhIPvXdvjIDrlrCmXB1HVqqsNR5pe3THTUir6zH2rxMzlRXRrKtwhrV/curvPi1DWxBv1iEiWgbXzc+DutD6hN5yoon4C4XxxmoduxNA/elFO2rglgVff45k+0TIl/YvMLafSBUG0nJpLshH/dqWAJlXs72T7mWtx3MSeTiE40T1PqZ5/8VarLwtg6uicZIgiYxbbEwsgT/mKAtOYUPAfEuml/EzaAJKZVKWYFubvf8DPoj3rlFaDEYW73kXbqA6mzH/UX1djs+xaRJ51AerLug5BMkchyW+BjiLFM04ui+IYiuiSq2aEQkFlei4N1AgThXtjM3Danc4qJNGWt6wl/wIExvJxz/0pqwdksQoPnK8rYDxqFOaWVbV3qZi8rJA/4yqbr4m5p5fWXMWlEeTBgoIejG1Var1ufM7/EIb0GpNSsBle92QSVUhrbhdtVP7n0f0yTVtYR37iJQ3EoN5izp51DDAkCeE0tpRpZpw0QQrB7jhi3IF7y+7O36IDDaK68SeJmc3chQN0AO1ssfFOkl3sQaJjIO5bJZhIQXsrBBdmtfea/dfsU5Mhtq9L9gzZem3CDFMdrrlaVBosYUopRDzJGHA4SSL1CzS/+2uJR8ZLTzeqLf90XmJQD4XG6RTfiPLTXHZSD1asCY31wErQqZoNwi19nKlQZqdQHJK+H0/Dbxdonv8XTKMouSoPP/ciFEsre92IkSzHjhXTIC4muPo7jobk4wT0l1bWrbl7RGy7lIOPgxNchCH3wDk2FBIz0+oATIuNRLf85D8d3LGBUcCWlJQN58MDTQGRRhEhxXgqWNjlJWxwJqNd2gz99s8e3tn3lBDUgCPg/TYj2CEqqEkdK7YaE8sb0nM6E7CjA7ogxeLhSEBADjdRVB9F5BxTqXZvr8Dl6UI2aMVjCnyQstkCMsHPGqbZrR+HWpqv75MDJddzHe2rf8CKgtAUHBEQpEakRy6Y+xuxr2UxdDKEQ3Gyqpj3CQbdnssVH15PNbmeWLn26SzzKmd9ggr0kuhN0zR16q62cEm6qlsAhPEvNENzyeZZnkCNyarpwCXBsP7l73I+6n+Y/1FHw/fSb3zjZufQgyuNEDkA2Bdhk/KhN0o+sVH/rz21R6Nn35I5lhLBcAcAlKlX9Y5dcgI8g10s2lJWzeMmunQq3IpJRbkkBJtvtLpnRk0PzETXS3PsX1Raq46+Sjr1g3Fd6bNEFiqO3UJFdb7hj9sUNxTMO5LHM4hHhrY/qvR19PPMPXi8V6ly9On5w8JJj1/S7HTKAITVkAgyK0Drt1VP52FyXLTr0ibCmAK+PS9dip8x05NZDoXpZZ+Lk/rLYh1LvrJEybifAHBVQjOEr607W/B5DxgwBWFCKXnQ+YHt2RIOdY5ecbyhpUOQhuXEBXauPeeSkeRR+opAeimLNTr0F8NenPZl5C+uZ7yMV0f+TDnMHkfmWP+aLJsIFNv/wWG577wQYpAYWW2ReH3ieeHV+BWMMS5P7+Rbmdq5BsSla0hxKGqCsHrrOdnK4D468Sld3s0YWvoSeD/QkLh//Rh98oIIlHyj4CtZKiyYybWiOpaV6nQzgPUdlpuRhwxk66Pz2dJsH8KkPrJe79/DGYXtgOEYtIqhcJz3q5z94MSIIIyCT8/+ioL029xdAI9+kX07tpOXcY2x+9SI7Pag1LOWBD1rXa7K07GbqlmizuwRbs3h6/86Z0M7II3zSKaIjwqMZVqGakr8328NMHnb2qsSXuaS8tP6K0cAJN4fK6I+mbvmy98WuOp+PzpoKO7T//ljmQI0yrFSv/MHIFP6AhQYIlrrUX4v8cFO0/rjF1487FvXk6W63ZTuJzDFEr6Nbsd5ecu5Qn5Q0rcEcckRCr/jEp9ymZxpBjW+v8+QrACJ6rRn8K+fA23ufwwurpw/Zrq0xqSEdIbNIldAse8OMVtsH1x2xPvgu+ekEcDXRAkI5C66P13zPsm+t+uZKOR30ZAhHhZe9IzAV5FibVYEZwAqiu65RLKCeCltAxFQoNPoI7Ir+ivc4cS8d2FX+N/XcrDw3ZoRJx4uGuqhYhnywOUzs5T0hZ7wcjvmL/SgMzC/Z9kDSY9nRRMBMYGRWXSNEO12PXJhOxXTTydWjJOPxm8MOVqbdFrQ18+pWjMMmE4s53PMktMCG/HMHItE+Qz0ESnolYgs/a/Ata/FV90Ql9vLDuCnTiIdgqGpYTPtp66Cw0Q5Co3o+/wBTy/3dgO2CVC6XggDsb5AeGFiLqZeMgvie2FXpT2sQky0W8imOmvxpVS8fJtb969YDr/oO0VTQvuYSVAv0QORk7cIbbkGKQitPLFy91q7OfQKwxCEmgbnUSylJfju8XMqwTUTdRW2MKxdDbjhw2d87sW2rHyX4LjxVy6l/KVvH9T7YimIMl9Q2YOxNPZrSYhiMTrDYUWB6M1hlDh15BikTTRZVo8+4fgv0g1xMdVynE9hgg8mJJKNQ4uMp4MINv3GBNt2UPJ9nVsubCyXRPYDtn/ZSyPrLgbAsKzaC6hgYNBVDOsHQzHSA75VUps9Fw9oLpnHEhz+J9WrCaxAUix7Xw9AU676mpF2W6SC5OkVFnu45HD7g3wVEKLj/mvaZAyd8IMaxu4trnVCjgbiPnqhj4wUS4fCh6lOox+YwUWrhleV9I6QnCq6uk0gy1jBhhW3SYzjIvVaqqMUkGfVr2gZmrJkvGJaYj82FTnwmur/Ow9pqKQRwhTOT1OCPmLcKIOSgX5cCk+pL5Oo1hLubzq8njfV00TpegzFWFTt+6HKX6D0aVyRKx7DVJj0E8y/hJtHSfa2tX0Jx4ULAJyk0Fa3mHVX0KyXgF2T1hNq5CfkrQc7VgA802Ca1LdOF21BVaF3oTU5Fq3JOMHpY1QGqvmOsFJNs/MUbtAItq4qqaOgLLDLmgr9WrH1IzVvM0u7gNxQDrcvlT2yF2WAvfJB+7eo39L6zebqNhkhhIdLuwz+2KEUtTHmN4MOIvxKGVvGjj+BlAVX3PcgwQay6444IsSdUkFFFKnBAah4BzHx/cBVYpW3IVE5VJJZii7cpFtndOu3u56f8SJ4mxR3gjYxSRRV7JvpNent1qBZa5Lp+Zl41VATZN6uoGNKglt7f59fKA1IPzLn8yFWGfl8mRgGq4dbsNiABtOkqbad3pFCHHB7044tpWFyheFJ9a3DlztNAuE3/88bSwIhFm3mSp3ytes7zpWVHWwQlwGgkH1zRGeNrYat8GAUaf+COKH01vyc3pCKm0n/rnMTMqFAM8UTor7PDqb5jXXuwjBqGbGGJRmVzB+O6CakPkj2eotVDLseYPlxe7Xp7GbutxSfV7O5wonuaT5aESq/h1N8hgOG6cGGhiG7/gAAfqEYtml7ropoUNwlaWbwgOwWNAD6N/9gWaSGCHiLpmgiWf7WhV4YRlFpaQtnGopTTe4fH+XDPfVsKc0ek3Q17gYzLS1OuuFWGaW2QEuqw7NTky8Ldp/srR/pK27kk4zLaKn1tUmMpA4Vcfu95gZ/JSqhkVMkTbbqXkSjpA2StjfIQCs3Y3xajKf9lpEkKUXR3uRFPFzVZFvUdetGvQNYBpTOLVSIc8pSfP2DsrGkklKfEskmz1NPEMT01evZH71wezTY/yyx8A+PA4QFofEJBaEtxk/tXmexY/rBzlL6SgwuE3TeSBzwhhZ+dgDx9Stt/25Yj3u1fMoZO0gkbfRrKYQEgYEiNCEKKk6rXLH22H1b7nY+aAfssNDjim70CQAKLTNVurXjdCf8onYZgTIU3iFuGnUvDX3PzXdDq0oWN/AlBaARQWG8oFzvbeymxzMebPOdXSJPwT+9HjuQQ6SMgfZqQ6PfI6nqXidmbcuvvlBSVv1UmjutQg05A8tGjveEDhksC1Y5Aggd0l7Si0O1k/C0+YJZGdAd9ST4+xiut+r5uJVRFlRhzwsIfxJJRjltcH+9OrZG9MhQ28DNYC8hNWU4pbpWjVjJ8UQcogNEdBnnFhopHL4DHRm2Mg52d1PaF9HRe1jZbwJFVdBNi8qmuqImwreqMiHOIq74e3U4uuHlAnfUPbRejx+VQnAsp60V0V/GfUEOxmMOVdxfRv10m9Ns0vCxITnOCRX4lHuyK9afAVLF5hvUwwShNTMmDiPSJ+ndW9Pe/tzVIMGP1KGOZXt6kVhHv2CFENL+4gyPZpS9stz5k4SaSNDBOF6OtQgtG8f6AhOmz4hTnLVvv32fVZEak+PwzOx9J453dWoMJG9LBbNI65iNBcx9DBFHw/wD+6ov9WRgzCiPcpxDVO4WbLlV/tZ2w+Ubo1/RQBIJdYx3dk0eatEhwMpqL6HStCu7AD8P2mDnF3U85Qx0YohsQcQETkcAOS7QavFXkCdpcRZEdL0GaebhPwNFkBbODgzxFvrsmwz00qXcAm/C1YvLysTdvqe0rsApndBlx75ZR1lcO2lTJJ/tB4hfjbSNoAAA/Yyl8Z6rQZi+52jD3WmftfXkdmirdW2vnpVvqtgP8VjQQg62Czy0Zv5qklSceGkBElGSDryEtPHMNBlPufAVmEWG2Q9nLz0K/9JX+q12hq1fv33UD0j2L/Wul6PQHhp7crS32v5lS6zqKE8Ybd4ebwvLutqzKiwSNkJP60kmxQA+bHGI/RQ/VbwT4Iw3l2ubRhuh6b8JEpOLcvGIRfG/1aKAWp+DUNnLRVEr6lmwCU2083jA9p2NA45/kvUs7jnpoTz2FJ4W5OJa1cqDyrmWX+o5JDzWU3kplnr+TqnDHL7DMdlpaj0IIzlpf18PquTRMiSe7wHTm3gWgumqEkcYqNUJV4W/tQN3rtC+A7J7ArvHm4DYGDXa/+yN3NtdvTSl+jaF0yTA0e0ZajPrDIKcR/3JK2+cInX32iYqyoFHKm+/CCsz61ptjePtTafN2nN8dCjiihqlqw+MY0xugewwbbcK/NyfQ5QMeNN1eA827mJlfRG0/HrOgTGNILLzg7/Q8YXpWTntVYBFxPuQ/G5MUtrzVgC8Ytnx4wWZpjrpKFksg5VHw3WrSDSvo9z5JdsIJ2mbjuFDxX55JGg7qJoJ+76ykPYQiXRgRu++hvMPE3gqew4sEEQy1n6TPe4CKOQletJXIkd8ooMEfe4axRgHBSbem68ugRTPtsOy9hBlcOimu1E39eXRxWKACHFlGw2Ipsa3JfY3vuhIhphqrT0SB1QrrAqn8DQBEDPN4LjHIZ1ZzY83a1BB0HVsl889d7+hqxcZ2XjF9OLSOsiEiz17F+dcKdZxxQShF5CvYzZGtqIBhYsJdzg+qkAhlgjTRwKgP6qWKdNgy6OeNrbjjoTcrg3ae/6uPraUjaWFWspeCGY3Kjw37Gzo60pirsjfK+T9XZOPQSWyE1CpaGEiDZWp2LpH+n7gFO3ADkCcsTD1H7ZBbW82JlGYeK5M9Z81a5ND++XFYOuY0Xj3HBXv0Os05N2ZnOjjTdRDsfzmdLqc0SaA9Uv1QRbrbueqNybbrtlXX8l+CaQk2bIf+TCNnSM5LnxqLwA0EL3pPj3HX/Bfh5PEPcvvq4NxkuzUiRCegvZG9M9B6g3SG1nbEraRMGzM1VLTwsV7GcgBsqME6CNd6wQvELBU+fIp3zIH2b40RT1YE0iNiLpaRB2rOkYWc7FiDdxYGtPQIWL7w6LUfgy1JdIRuWg4/o9iCH7vLlurB3WpBbPZ1GJk5Cg2FrsrL63RRz3uhUVWBJ0I2OAL5LHIkLroyguFxH4NgWh/5SHOI+FcolkSxIrQwuWHkS0n2vg0BQQaOCDsTzYmmfoXXdJ5wu28kL0k1FpQY+SYX8JXk5S7Rd2LolSSVPYHIk/AXfISNn5CbT/bAC//6f6r/nB7b7WRq44f9qzK0D0TgwjVLDSm7vegk6OSBsc3owC24pF7w7gWqbROxXrv3r+FxFEbkuBrPhaNcKlPMIO++hIkiQcgK9xa3c0anLkf5MRWXXelpDbq6R7Tg080xm0irKFiJFa2qzz1ZLEIQdAGEVGKyhAexDIwKMhW9E1getBJIFUwlh4ODhIbVjFsiIVF7oixAZyrfK1ayuWLnhbBYlY2QGBWtJUDmmTNWPe4wcv/smBmNYcV95K/UGoR8kdgipjdFwt431225Jl28uBOT2dTYBuyn+WpQ3OGBydyEKZ1/K6ey3hYkOsfHKjj0O3xEIIBwMXXTpcFWAJCMro5M2lSGU9M2WzXBznGX047PxiJDXL72OTZZYjoarZsenr3cehIyGMlwmUQZuRsk4etRS70Ib3llaBrAxmQt2sH0xAtW2gxAxqREizSoI8qxSvJxIYDTDkVGIy/BnfEWzD1FVWNWEPTrCqmYzlT6q2vMwGQSrvuG5u79aoNJJjrhAbQ8rO+Pp/byS8Eq+T+z9nEh9ZDoLXqbKNjAUSax/gGePDTLCUSWJ1WYJaDKrI2O9gYETkGPkGVUufQQ0YtRvzvgVUT0T5bb41YB18vlM+IgIXBjIHDhBB42iaffD2K1uTd/BV6HcB5uW6uHngSstrToozmLPQk7WLGxgB6mdZfLbjGG7CCCHozAEIZuZjiP9WUWufgj9lcUPveekaI2wuCzh/SI09fG5WaOu4cFzmp3Bvnp/Auo8HFJwMNL/wh9VUi8N8B0y03gTYgzm6uok7EnUtnnGPdBSMNWx+zSm/5O3dOPPiUdO1H4eCyqZZp0mreB/JJdvvyoqnscqpqfCaDOoXOAgMpnTugpSg6S5mqzRXvp2izJNPeVu4oaaPHuk93pRyMNHFZUhtlUDDIoSPeaddBgGJNMZcE7cyUvQWMxRm+aJOTSxfkXR0XWB40qJKfa9ud28mVJyQCTlN+dHu3KG9Y3ztguWUAbCCoUg5GgDKUOAO81d15BALkR2iy1Xz6nduNTthJ9afu6X7mqF2nYvW1Zk9fwDN2NkS+si7tFzGFlqIPdiLDu0LygnocE0KVkHLHw5cgFapdANMSfdlU6DCWhobz/mWe3BwTiDjo8CFuFvehZpDzs4XCxiCkyBF/QWUbOCFu+f9ldsEZCos+I9rlpv9/p2cSe/Lc5e2pSTOwVh79hUcDdupO+dt/HofHitJu2smzT/J0DmMK/9Wk/Rlf+IXenQ9BkOzkq2fjRQxX9xDKR5aualv+1CYm9rBjryqRujr1PE8dBx4Wb4XP5ZFwXi0rUG2+Kco2UXWslsx1BMr3Bmyhia0bjQfF9K0bwhqo6ViWtXtVVzOFt6UXPHL04Hvxsm+MmrqUGHC/DASd4Wjog17xGDYU7wUFHAzW44DV2+ku2N7xqfqkR8fP3c4Hc5eNfdXcGfzBJ5DWedrv1B5qmUSN+u6zm93IyEjFARFF8E9gqJYx+2UrOSYtUFlA7yLHswFYTclmAapk6Pad5aSiMWlevmvz7clMj4XEsgdESvHICNccFpZ8chvXzXUOfV+3qIDPiQBmXXI3QaiUy3M4IoAulPmCfQkZsQfjDqgPwxisANHh4i+GsUgjvwz2qEsu4UGxUvOVZBu7rdfFLVL1D755LsAyGhgFpVVD8C+aLI+/a+Cl9jFYZ4uXqPcPYdNfdGxYQPE6KEXvlc1TxGpNZbkP81YrhZKxWfd7aeGc2Er9VT+UHP0VpUUzWV2rtdj6dFgt5a92aZQmem4GVpKqMQH5cCexKvm/3OmM8bulqJW7AaJ2YelyBfj37WjA60NfyG/NtcarQXnL7s600htOpJyiI7ABifsZvgZqAW8MtOJn3wOwF1t2MSf7htEdJcIb3OyhvpL9PgrzJAxJtTddI4RZ0RpLmd5T7X140xi9PI3SalayblVVbwxP1wGo/K37uHXch3auuDDURlVT6E6GsKrLuFhTqfPBmmD9A10/hrJeb9635yOpBbLyca6uzzGXXExPlSv3NrXyajHydcmoVm3NQUfQnIwY26einstfStawLEU+gd6tHCqmcx0bmcvFgVPNb92Akd8i03drs9/0iSQcgJ/LjJLvUebXnL/0HsDwsLkEZwPNqVqoC+N7sTtoWbDlwiRSdmrPzTaVOvt3AUxXwPLbOqM+oKypqWxXtZWtzBUkfigemOHGCjKIA8CLc30juOT5E2X92cWStM2cjBJhSUgYL1a5pf+nwJ4H1IPEfH4VlyVekbWVd6MZ4N6bnaEMkFqEtzrFW3FiHsfFzNrVnRXB7Of1GNDxhfy0B2Uy7oSbCjJYyAGdt7VGd5JlLRE1u9CPkDbKIjW8JV8swV40feVA8vw3QLTeUkBWoFQm2A3IdnGEmvywVT2gW/XGMyzh0V6DvgMO3ma6uc7qOM5uoFWWrdhvvDa8rtpreQZkwzqEdr7ghQsfsK8By0WKIdSCxPB44Mf+o+uM6pnJfk8jTcPfn0slN8a/Ojhzp50bRNLFcOXRVCVvFEB6iseO4kJzrlgSEPexZH+uwV4E+9mLWsiDGN1ppyGhOXpSgWpK6hNor5zxoBdRavGVQJJW56govT01jZaYtdO/+P9wuOlpkcU6zcARRWf07Xi5lmSQ5AdZQh9+v+aYaHm438CL2Gn6mgCosx3Uj40bIcdNr+QREJNi8+cogP6rVknwyUGgQogijABrLeeqlKSUpU2mSzfO5hWIUoyPUCkoRGvBFU+6eu7vBGJlik7a9/WRBYV7GuElYFxJrhUooteyZYrBPDZ95ykLVDmDg2ztiHBxXqgYDnqdetniuHF8bFBmf0r5QvEVg1ggJtVmhAk5IIXGs/ITe+Xo7Kb/ucOw4obttPAi69kEc47ehMgm7A4Sp94540Kz/UusBzjwCu9Ia2qx0W7Q3XqjzsMz7DQ2D5KyFiJq8cEuSO4pMdgKoI4vO/pkWoD4ls2lqNcEi4T5vF51jCrrTDnj7IAy+M/dVYqHRVtl6cO1qr2444sN8QlfX8d/2DXcS/rMCNHMVwidvopkqcnC7j2swgpytzQJTmvqHwnGnCIGsV47teWTFGKAehs056Tf5AHP+CIQ9PZ0wjluWM/c5c8qmpNhHh03Hb+P9CRUB7pHj9fYBp6MVvxJz6b87T7gTLDTKlUJZPNIQXGRz1H3SlkeqsEu9Gb+JG1mB4k7JJ7plimxyZGS+XfHrY2XoqLFm2CbcD3NaWr/q7C2AzYBLC6Sb2dF+pasLgnT2CN7wTxV0k9bQMVjXhDzMGFpLKvDeCl9AxKSBcplQjjfE0Gf/0LA+uS04uCkhT1I423UzE5qwP533doKMYgjrunkzNP0o71n8ff1qPqSCLPP7djXF0b+AhLJul1y5WyIW9PiAvqQ5MzAL9uZOpKEg8f4pzknuZTSWBhYRO7f+caOWIetYYJQB2eRw4l0dwSlyLNc5lz1os2aaL5n4cmUem69g3FZA3WmukC/BmIOeksbuvH8rePD0XiPSRWx47N0Zb3i/Z199t90s0A7lqyjrq1Mver1KdRRNWNSSGLnnSaQfoeLP5x40pOvF/tVVSDp6hbB0PvZ5yytvrjHl0SN+gYsVTpk26DocASbUa/5tO2laGpvXdH+xPgwj5MbXe5r6gmmg+f3ry/nCXBBEiQqehlFg+FTXpkFZEOtd+rko38kMzboR3CdXQr04Anmabf6rpw+qhbtVEinE7IvaTJWRn4UPHZ+zhiicHHPIUJHiScTu8MI4+FxjU8hC5ZrAHJISBH29lolAAT9CoCsHGWAwT8RsvClwfjYRz/GRRPPoI4HOzA9yZQMHQeK1y+DgaS1IZrnAYlugZIA3m27TgtNtH8Gz9qfEertarQBe3mMLwLK4R4X2Y+DY3oriHF4zEJ/lNcMKYWABJH4c1K2zunb46ip7GnIlVMImTCO32rZxJj3OlALCVKmvp3Uh7WG8q/65MnSupDSXAM21CcseutWSBmkoTwF5rB9WxUMz0L7tqb+tpWWw2xAiz7BpnUIcvT0DpgRGozTGNC7SjIN/uxnMsCZqi+ejE3r+sXRvHTyauMp8/sExjCHJYVhLL30IbmaWDBEHypGxCReNMe3s4e5UYEi+1vv0EWbxn8UmkuJj2O8nyTka3GdERzl6Ox9YlXVlCcsZ+cgkTWMruv9xtyvcRM2ugXu2t1FbUeNZI5P/6P6WoNOFPONxZS1HNEj46FLKYfAXCbfUE2ZYevED1G5cwCJky5f5d4iVPrw07r8/tUzZr2OQM2jSIjX6qXzyZmVuXFLO4udQZOpPS9ABOrSIO4+U+s20LysKB1Iik2bdTxZwwe2XcbX5LjPisH1rNwVeF3QCO7HVPySKLxLKynJYXvTZMh7c/vqDPiyC+ZEW4gVpXihIc6nO1S5Q5Sthmy2CQ0iFHZ6gq7yD4M4zSXcu95Z/4hyz3aUFQ3iH1Uhp9xzZrCPT617Kbx223PoGsFhAumCyhtXUDxnjG8RMKzGfHS4WhYq1fL5/GfaPAXD3Z9tTdap47/kvBcnSY+FPMbPTaehqUHHTGE/7IGn0I7DUqDgajjYlZeB8pDxV5rzKenZ44jVPBpGdDym96oD4Q3AnPuMeXYd37ZD4+1eJy6FRomSZir9zcxqzcEq3Sc5/SEooD5tHDEo7jXLdz4whg9hDjnx9ieGpBuWiNaR2r6xxlzvKlNyJ2fqjJl5UAWTMUrYr4GkF2S9A4NBZe1McyG5lPQxcVPqiN2X8V1HrWrE2+UL3ZtEOm3kbB7fWjlnkn+lgwKedrA8lURNt6w521VFo4wH+PwLpUmC1tI2TdjdCUBMuXY5xaoB+Qb5805yZzHHe7XYTkCtv7NkLshAw1/YSGO2wgg0s3nXaBiYbG21DPPUCaqaXlK9bmOpHZi419hsat/ORLBSX/ccJXmg0cg/ygjTVw8LUIKOaAxsCz0doTVAR2F7VnpHG46MqpLT4MQ7vDb62aB8mqZLlIWSVJ6stXRWGyENymSU/0ZdQBtVW+nofjAcRp+n0nieXwWGbKoVjTp2OXJ8XJ63Rf0kfAQd3AKXeX1d+wvRg8zfxIphbBAtmdBu/uTdpMRJqrqISZ23G/JYtMGF3tQxLkyjZ/y9inFaVdDAfKWHoxHVerHwNF/LIFq71Qew3PitculGDiau2cKTk5kwBFcSz/ASiDBe5/WGmYu9oeJ/UOVDS2VBycA5fZ+eKJjxUsjC96OUlBh+K4ctirt1ZiCmJhGJK+aYdQhs0aLZoGy4WJHuPQkK1b54ufhGiL60uwV8kUQmIcb2sdBYt+Dkw8aLtPLuUVejXm7iDNe9IVp+zN7kXvu4YzxSlwmJkwxcWQgow42MXcSUU7qqpy2MUaSHahgaeVSAEhhRzCP2jwVuQ8xzVGWdyp161As5bqmCp9YQaJx2m+uDB0KZ9Hkl6wNvG1axkt+f2bUS+J5YqWurUodabR6doDfUgziMI2FdQrIbPYMylmNKC2lSy0hSMaz8VpG8fkQKKdSSTI3M5kzN0q5NYvCa5/RaiTr70IOZa4M8hu5P8rUsqy1CfyqR1zstjEq7+7L7kBt/Q5ueHgdK6J9avfsANYMVHCNgvMzJXrOUhYcsjOnG7fi6MRQ43oy7kppXlIb9MTchQ4siFxDj4v+oNvx6sNivMQu0wXgmMLEEK/idrrCOAAAAOG8c6P7AXvYx1JEfCC6UgCqvYFnk/4QneMntLkCiY0onXr+8Kmd/xWTLjjl1mjw+OId7sKlfWonKUc5ay6MKxDgaPp+fsDcpcEYdBQqLwooaONZQAa3ENOH7oUF0Fa+YJi4OPXnD+UFur7AmLc++dPSSGKCU/L/9UoZLem2Zvu7ZHWpSb5hk6U8YShJhhaBU6mTBkpa+/0q1bU2WdhegQv/1CjSKE7hdtQ4oQUqWO55U//q09R5Y9uEuZbZjSwG01JNBLq/w7XOuVfs5ibGsY0dyYWu6h+d2/PdC03lCDDPI9xqv2lRuDsPYf2X0s6aWmk2hnQ7PO9gam4Kk32HEK9Jvjl7knCze65D5zB1ToJsQBqmEWZdUmHCUBN32j/qRUlKFihzdtaQewJTWYHJbmM4TXq9Y6Ni9D4Qx7+EM5X7wESM2nyS4hNRmKr8pedBv3gab52uxURrvEV4jk0mxR6gycimF093JMA+YfvIghXw/7QqdwAXD3N/0l0AcDhtG5mmcW6mQmlnissJdPNhr5h7T1BuG0DR25TZ6cG+vKunfHcV7tfV+ByF1sibFomq2raGNoEUWU4a2WmumGWc6OmytedZn6kwZYFJaPI6PGJcF+//okUC6m/AqMN5lbX4gIG0NuP1bPfZBupXrrl/FmYVOg/tOxXmF94Lbg5sssu2h3w4KnuPUnk2w0f8ghtydctmlg6+iggdf0vlnXqV8Czl+c2zAX5N8zrzVF301X2r/05r8+ELKXoWsfkXZC/vXw/H7QYf0/rSS0CcqKxKNd4d9za2POtH7ANvucpoCVit1EIw9n3BuYcRzwSrpB8oXkSscsbpvlSXHRSxOPPLRPfmxZ6yBPlj7MpHDzxWT2ud66G/OIEvNQQ4zFWFxlaLlpOZgEZhj0tYg5wI6ca03hgm6hrdSvlRZyG5ZvWznpn3J1LCb24Mi8te9Cqjfsx/0pSWj7xNkRUue+VvDaDVt/GDWC/M9dfl76WHECnWOn63/7loHU7PsTBwsHMPcb/cYEa4zXmXG8D4cCqpjL7qlLwoNW14xImcqmWPUU1C7sFPXPHE1PZEON90yAl/iytf455I8gdqwgZZu9ajeGVFwdac8z8xqVFOQ5alD+PDflx+IzatN0dw4ql6sJqZDLhe5lwPAYyW4FO/UKHPnqKw4br5coFC5887H6bBWONqg8OoLeBvgGCXDg49oTi804TcNGRW2aJoceXUKmupoYjf6+ADIUbPpwYW76NjpGjTnPPTRT0jQyfOZww9/DpvvdskAaB+hwhQBqEAngKQHDU55uINOk/Kpon+2H9nw61mpU2GZaWXFx18fgcCwSFPGQpdkAK2Qon3I87jcm61/tDm4+ThEZnu0O5nNB6FkOXqQDmz0CbqaG9qoDuu+pPLffNfZLbiaaM7n74Fj9ktwsi/rcUXU0SxvvBSjYO5XSrvLHgNaTkDMu0nAhpiSNo+jwN7vtURoLaUaTtn3CTkXRpho2sdPWGUoxA6e52z4lmvrDDP1TSj9LVpTvbgmyARNwHWPlsdgzWysY86aIjX/H5YTKtC+yzqgi3evFia7aDCfptrPbsY9pbrQ8a0+zo3X5p46BO/css+LM0EyPuOILHj8SRQw7oFczV/pyeTTGL7H2bQzTrovLpEkbUfFGLSlh+lullcVXcOSo6Ny9hD7EzgrRrHZ6h/PklZw1B/J4vxeW3cA/pap/ReJNEnYVCYTuEPFq+qRDFO1g2ePV0U05OkXhGnlJFSNzU/pI1iJVhPs7IuZoa2aBdjAId64LBKxFzIVIppbMT4QEXU+y3JxTQaBwEuOUep+nSofdhMK1Ww5pogCceq6m16wqZU5AcC2onidg9WDaNggPkB5sf0fPE9LngYqiMhA5bKhjePs5coOWCB8BAk6wGf2QjqiGhDnuDoPWosw9i7eJPeWnPdNQtX+W4w+ZferLn8zpuQijP5v7z/Mt1tl9XpLckFPqgrex9PqQXT1/8lZ1gcvuxNFzO2C/EQ2KDXfWRkZJIV4fDcGZoKEqv3qaHb1Cn8/qV1ucX/w7+EbbVHIoE5xzH2Qp2NClAESLwFZTtXsHaeu5LVl+cWrOlLy1rnyCRepwtLTnkA7EmficGiQJ3UTlgbSX0KR8/fzpmICWqwJ8BIKll4LJ7/Q20HxzaKmuyuggWFOldJM9PGBHaer911HUae4zlcwle8HdOlB04dxVsbf4JE+KCSgf02b1MJW+KmW2sVsKwdMengg9WobITpZSChDVV7yn1HLAK1uHs+7lxxOQV7FRcrOri22rUgyHlnSqSxD0E7BakVvnWPW9agmkrzt8vZs0aXe+Ux2cobxjJ32H4Dxdlum48hUQkmx/teS+8GS5f5eCnw8qYnmrUgHiavABk7uhf5En/L8seb5HOupfs/Gf8bkCtx7Qxz4I6Nw3d2Wnvjk3w9cxVRGg6VkwX6niyUuu3vdSG3QCFV7itxBV0TBkL7l3Mk14QdjV6Hw/udyXAjgRSMY2G3AhOgcEOEr4/idTcvZwptQ05Eh1nl2JrYXFXhPMJhoXFSHL2mcqNltFiDYyHSOXti9CyvPRRqx4ysOZg0jufUhMru2dwiSU79TfjnQZFoWWCrUepbj85K98mGA2xgy7GWAvpmCLMvMcdjUIGUjkbd22Us8EXXRMV9v0BB0eods27m215t4SAvLxGpff0uJhbZNJ8MvNFDD9cdpFSOfTdlunjxC+o1E5WwLTC+g/TfZqb403TOsR8qs33ZtjxFg2tQo8WYnYnuZ6m9TGXH32h/0dQUZbSTPEFUHVJm6NIbSN8s3bR9xO0LX5tOQCD0z+U3tK16wCVBrNsrNmoiowjoandaPGlsQPCQSKrQyqw7UPUGD2xBpEQDm8O8S0wgnyx23PR/+SfWnTUXCx5JdAe+5q3GlRlhFI5ljQlHn1ptW9I+79J04jqH3Or+06AtRbDscihJHr9BeZogOX77srglcMhcRyHwIefP9u5T9kYEs/V4k3vl7RPgr5nc4XGEvG5hQ7wCBDqHMaGIhh22H51rQSiF3u6QZhOGShHAjT6Uud/fklabLlOayAiSU5ZcZMN7DLobn4xZWpUnSowbWdGona0jEPGPfciRpFT/IttbyjoMelpS00eFTZrWOe87XTyXBjro0zaTELo7Kc5IX40p18kiLxN41omOr9zpCyuS/4o5Nz3iBlWjdrT8CVujimyQztRs9mAyvTjKcXtLZUU3LkJCnmsfu4FZksHNir/18dHnyuABbv9jiUQ3anbQpTmy0QYN0MAFKPu51LF5GwDrBCL8ATtG16UNEy1/qcUSHr+w6FWDXGxxTg7etddTbg10DQcJgGS0LWHSocjyRDvEsW2RlhCMxqA/ZW+b+hWS6RGP+v9xtMvNsQBfnL9NqBh2YJdmekjPWBswUMOPrvKeqogMDOZYpqqSEezsA/VHHsW4YLkUUjchjJ7HtPSf8B7cwNfxSiNdMBISFz0yU+b2PgPrRaysAUy6bJl3uVNFL8Ynd1+sqStJAqP+qkkZR9oPhcOzB/pWybR6F1WpdDzy9q8EPgSXN9QPW3ojFH+C0lFBs4Kw7K9w2f+1CyOWdSTfxV75V1GiKFhqkvaGP2ag+SprPUyj1MOWnwzJ9z8pCk/kdXONB5SixzCj6FhaQcPtbmz/MxPl5P4SAQoI/ma2AXW4+KTG2GesdC10zbvZkM9rQIr2/6gpk3thPyJngaAaFO91JjNeChEfrhW+hKGCebv9CmDjp7vQAJcfck81JVW+KFF+Ff0vc94KhifBvskiSE8yx67qXK9/DHYaohjljRQwm3TYoCpFMja6zKPRH8NK3LwjEz6BT4NDTHgzeLneFbI7DA2KVcVLaE1rGc8u3hC+F+Bl8Tt4FUp0Yko+heYYbJmTf9LHcljqCeSZn8Fl9NwABtHadFa9u42DltRe9mN/LLVeOHY33lF/yYgGD+7uVh38MaxdZgS+ZpwS1tuylqNMv0iLaIix7pkj/z3NgSepRP9R9sH3DKt/ZXJ+80hTY0NZgI2SXEKMs8+ET6Jqimzw380XNIU4yPzgpYvYh+mXIrweXcGAA7SX2gCvi04UMAFXSp3CF3Rs3RRx6N74K9qMxBabW0rsi2WtCk6OTlZYOD6aIBUYHcsDcMmSrPGuSHwMql1Lw8u9nfPvT4/v17XYs2KPJk0RhCvu3Oh3IADKHzZMqSI08ApLlX7yj+1R+K3ThfhbYQtmQofQ53osvQdAIvQ2RA9aXYQeTK7mu+MrFxfIWgz5Zh6Qv5AcpuqsYnv4nlSKjWh63Wc84CscHSVOH8ig/ntU6GlyoKQoV882uOQeRAFGkmT9iswnVcQgR0eQW6DpGCHMjZOaoegI0UXWkxRKol3lwBhGpLd4S6lYZc6pAMZyQR7qFsTOUMh7X+7ASycRUKXNZK/L8pUfvZyu0gCsKCCbBaNzKJU+wms+wkqqN2R5kgIPBC0kigz2RKLF2HL7EMZ8F9o4+9gscJlc/PszCjT7RnnYt52qF7LkAwV/gUN2uvQWNiXxByFg2nxGdZ+qxWg5smuBbQAcIRg8+5BlEpFmuzn5MVlDCc307Yt1y0lFSSZB6l9QRUg1eOyAwuMJpl22H1AIBO4WmaLKhmAFJdnIMuvZSUH6DfyRfnqnRvdgAhUkRJ6gQFbco3B+amZs0LSGPY0LeZ3zoqwjrenISoU/RqPeGtwj+NWFEpsry4URyLS7RQ1yqeOPC5743urkFrKNyCinJLRwZG+GTtJWaW3lPRlxIZUjtJ0AZFMKridiATXyWxBb4zz6jeWR6pUWYov8tcUJGY2kOqdK+kZ2/aOM9hH8t0/VKMtvyedKYyapbl7xu7E897vT5/yk88JSI3WgQqpVhHj3brlPaSN55on4VaHZsYG9t6jmaSrNFp6Av0vNzMCoZgoxQStftyDdTfHzZ08djeDj3Folhqs0x0ecabgUCrq1Wjz0SNjLlmLHAL6px5eODLdPxASMPCpUh9jkyXwQhrJe+/0DypssB++OXT/ilx19BM+fLCsZmSKSP15HWZ9Zb+lvmGnTA786zF4L+MaVzdaoK7LNTBNDtERt6LZ59pH8B/mPZDOsd0Xm7ULs3ghSo/Enrg7cQXrxG3Fmm6kjCEQF7Gt/5AtUwisn6Jm/HnHtK3SMaxcEUW5PpDIFgz3ZZh+Slraw+k0yfhdbq9KM67EDCfHDP5Cw8ID1YIq3wEvcWOzo3OPvpoZ1UkZxaoAlooMeMSLlNqrwP+BNJhbx6NZWZGK05Z2B0dL0xaMN4LFu5MQ4gHzsOvSHm/ypvovZYHOFhiJ9VZxdnxVToUF0x6bBnN/15SNEPS7j8h+qJ3KGrUSPIH9OQ1cpL0LZv19UpZsDL9qyhP9IgYEqhX8Cv3WcKb71SIKs6KOoPz/6r6ZLiHKWBb3BtFvhYut/M9n8qxXR/SNrz9Na7FLG2ITlHRrXwezZb17OAPfuweQZlfJ8B+QMOgEuz26Q4VDFTd+txwl5ffl8gXRuRleBe55mGbt8IJCMBc1D405mzRyP1OMJPeETxNlk8dVeIUDxsLdSWwR8XaxNahSKJFzsJbNBmw/Lo6AkUO6lDq7+RniDa0jU+J3EZKhrZHWIBJJxuI6mWru+3SnSt88Jap+UiqXVsRAEr4PI1mgikC+l2zBYMs2YAGwxCck6NF6hRnV16VVdKRbYlTf6xYd0hpDTjWgRgXuEI796UhMejmYvcTKrWnUvB/bHYYMG6QYZEo5X/1R3+081RQDIwEvJyuiSneWvuTl2O1OPzlvr5p+7P4I9goimo3un1joWKnjOTDuRNSSOSCl9ptZzjqXwO1JMAXTdQgjqZrjMyASwEy6ZHedCKQE5eBF8jA30iz73TyhxE6eDxUZukJFfQpAMpt6FhufIwsQmoveoIR4mPP/7tauYmWgikyLyL517zvGCKPQnIz2nmAIuAuEVAKVpBqpyJZNTyFI1R8RvV6zkHqHCI/Ji/iq4WiYkn5TlK2qnZcavhY/SKG/O6NVS1dfDKTQBVbFgWNFK49o+vTEXffl1+elMJxFURT5odu2ewXp0+exDovD0ujzDGolBbAkW3MS3KSIUl+lsRFq5AGZgCKHKrf5c7RuYYJHmEofEiND9SBg2UMBRrFzLT/b10F4uNG7j3opxyKTxOs94dii76YnSUpjs5TfVAq+UXt2p8bSP+uPQuZ5+OhWRaIYOuU5pG3Qp0R6Y6SYoLvTDQTJ4FJdN7zwUNZm+wM/wgpGLfEGDS1WoloOU1howsuAX1wAAA=';
+
 const SLIDES = [
 {
   id: 1, curto: 'Capa', presenter: 'Equipe', tempo: 10,
   roteiro: [
-    '<strong>Abertura (quem fala: Erickson):</strong> “Boa noite. Somos Erickson, Felipe, Haru e Larissa e vamos apresentar o <strong>BiblioTech</strong>, a Opção B da AV2: um sistema de gestão de biblioteca.”',
-    '<strong>Checklist antes de começar:</strong> servidor rodando (<code>.\\mvnw.cmd spring-boot:run</code>) · Insomnia na pasta <code>0 - AV2 Demonstracao</code> com P1–P7 já executados · tela da TV aberta e em tela cheia · cronômetro pronto (tecla <code>T</code>).',
-    '<strong>Ordem:</strong> Erickson (contexto, 2 min) → Felipe (Singleton e Factory, 3,5 min) → Haru (Composite e Strategy, 3,5 min) → Larissa (demonstração e fechamento, 3 min).'
+    '<strong>🎯 Objetivo (10 s):</strong> apresentar a equipe, o nome do projeto e abrir o ritmo com segurança.',
+    '<strong>🗣️ Fala (Erickson):</strong> “Boa noite, professor. Somos Erickson, Felipe, Haru e Larissa. Escolhemos a <strong>Opção B</strong> da AV2 e construímos o <strong>BiblioTech</strong>: uma API de gestão de biblioteca onde os 4 padrões GoF trabalham juntos no mesmo fluxo.”',
+    '<strong>🗺️ Mapa da apresentação (12:00):</strong> Erickson (Contexto, ~2 min) → Felipe (Singleton + Factory, ~3m20) → Haru (Composite + Strategy, ~3m25) → Larissa (Demo ao vivo + vídeo + fechamento, ~3m15).',
+    '<strong>✅ Checklist antes de começar:</strong> servidor no ar (<code>.\\mvnw.cmd spring-boot:run</code>) · Insomnia com P1–P7 já rodados · TV em tela cheia (<code>F</code>) · aperte <code>T</code> para iniciar o cronômetro.'
   ],
   sabatina: [
     '<strong>Qual opção escolheram?</strong> Opção B — aplicação própria (BiblioTech), uma das 10 sugeridas na Aula 16.',
@@ -312,24 +340,25 @@ const SLIDES = [
     '<strong>Pacote:</strong> <code>br.com.biblioteca</code> · <strong>porta</strong> <code>8081</code> · Swagger <code>localhost:8081/swagger-ui.html</code>.'
   ],
   render: () => `<div class="capa">
-    <div style="font-size:18px;color:#ddd6fe;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px">Seminário GoF + Mini-Projeto · AV2 · Opção B</div>
+    <div class="capa-logos"><img src="${LOGO_FATEC}" alt="Fatec Jales · Centro Paula Souza"></div>
+    <div style="font-size:19px;color:#ddd6fe;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">Seminário GoF + Mini-Projeto · AV2 · Opção B</div>
     <h1>📚 BiblioTech</h1>
-    <p style="font-size:30px;color:#fff;margin-top:10px">Gestão de biblioteca: catálogo de livros, empréstimos e multas</p>
-    <div style="margin-top:22px"><span class="badge">Singleton</span><span class="badge">Factory</span><span class="badge">Composite</span><span class="badge">Strategy</span></div>
-    <div style="margin-top:40px;display:flex;gap:12px;justify-content:center">
-      ${['Erickson · Contexto', 'Felipe · Singleton + Factory', 'Haru · Composite + Strategy', 'Larissa · Demonstração'].map(t => `<span style="background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:10px 16px;font-size:17px">${t}</span>`).join('')}
+    <p style="font-size:30px;color:#fff;margin-top:8px">Gestão de biblioteca: catálogo de livros, empréstimos e multas</p>
+    <div style="margin-top:18px"><span class="badge">Singleton</span><span class="badge">Factory</span><span class="badge">Composite</span><span class="badge">Strategy</span></div>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center">
+      ${['Erickson · Contexto', 'Felipe · Singleton + Factory', 'Haru · Composite + Strategy', 'Larissa · Demonstração'].map(t => `<span style="background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:9px 15px;font-size:18px">${t}</span>`).join('')}
     </div>
-    <p style="margin-top:36px;font-size:17px">Desenvolvimento para Servidores II · FATEC · 5º Semestre / 2026 · Prof. James Campos</p>
+    <p style="margin-top:24px;font-size:18px">Desenvolvimento para Servidores II · FATEC Jales · 5º Semestre / 2026 · Prof. James Campos</p>
   </div>`
 },
 {
   id: 2, curto: 'O problema', presenter: 'Erickson', tempo: 40,
   sec: '1. Contexto', titulo: 'O problema que o BiblioTech resolve',
   roteiro: [
-    '<strong>Fala:</strong> “Uma biblioteca precisa organizar o acervo por gêneros, controlar o estoque, registrar empréstimos e cobrar multa por atraso. O desafio é que <strong>cada tipo de usuário tem regras diferentes</strong>.”',
-    '<strong>Aponte a tabela:</strong> estudante 14 dias / 3 livros / R$ 2,00 por dia; professor 28 dias / 5 livros / R$ 1,00 por dia.',
-    '<strong>Gancho:</strong> “Essas regras precisam ficar num lugar só e ser fáceis de mudar — é aí que entram os quatro padrões.”',
-    '<strong>Dica da Aula 16:</strong> comece pelo problema, não pelo código.'
+    '<strong>🎯 Objetivo:</strong> mostrar a dor real antes de falar de código (dica da Aula 16: comece pelo problema!).',
+    '<strong>🗣️ Explicação didática:</strong> “Toda biblioteca precisa controlar 4 coisas: organizar o acervo em gêneros e subgêneros, saber quantos exemplares tem na prateleira, registrar empréstimos/devoluções e cobrar multa quando atrasa. O problema é que <strong>usuários diferentes têm regras diferentes</strong>.”',
+    '<strong>👉 Aponte a tabela à direita:</strong> “O estudante tem 14 dias, até 3 livros e paga R$ 2,00 por dia de atraso. O professor tem o dobro do prazo (28 dias), até 5 livros e paga metade da multa (R$ 1,00/dia).”',
+    '<strong>🔗 Ligação com os padrões:</strong> “Se jogássemos esses números e <code>if</code>s espalhados pelo código, qualquer regra nova quebraria vários arquivos. Por isso centralizamos tudo com os 4 padrões GoF no mesmo fluxo de empréstimo.”'
   ],
   sabatina: [
     '<strong>Por que regras diferentes por tipo?</strong> O professor usa o livro para preparar aulas e pesquisa (mais prazo, mais livros, multa menor); é a regra de negócio que justifica Factory e Strategy.',
@@ -357,9 +386,10 @@ const SLIDES = [
   id: 3, curto: 'Arquitetura MVC', presenter: 'Erickson', tempo: 40,
   sec: '1. Contexto', titulo: 'Arquitetura MVC em camadas', rodape: 'Controller recebe · Service decide · Repository persiste',
   roteiro: [
-    '<strong>Fala:</strong> “Seguimos o MVC das aulas: o <strong>controller</strong> só recebe e valida com <code>@Valid</code>; o <strong>service</strong> tem as regras; o <strong>repository</strong> fala com o banco.”',
-    '<strong>Destaque:</strong> “Os padrões ficam em pacotes próprios — <code>config</code>, <code>factory</code>, <code>strategy</code> — então dá para apontar exatamente onde cada um está.”',
-    '<strong>Qualidade:</strong> 11 testes automatizados, 60 requisições no Insomnia, Swagger e erros centralizados.'
+    '<strong>🎯 Objetivo:</strong> provar que a API é organizada em camadas limpas e que cada padrão GoF tem endereço claro.',
+    '<strong>🗣️ Percorra o fluxo de cima para baixo:</strong> “A requisição entra pelo <strong>controller</strong>, que só valida o JSON com <code>@Valid</code> e devolve HTTP. Quem decide as regras é o <strong>service</strong> — e é ele quem aciona <code>factory/</code>, <code>strategy/</code> e <code>config/</code>. Por fim, o <strong>repository</strong> (Spring Data JPA) grava no H2.”',
+    '<strong>👉 Destaque lateral (DTO + Erros):</strong> “Nunca expomos entidades direto: tudo entra e sai via <code>dto/</code> (records). E qualquer erro cai no <code>exception/</code> com resposta padronizada <code>{\"erro\",\"mensagem\"}</code>.”',
+    '<strong>📊 Feche com os números:</strong> “Temos 15 rotas documentadas no Swagger, 60 testes manuais no Insomnia e 11 testes automatizados passando.”'
   ],
   sabatina: [
     '<strong>Por que DTO e não a entidade?</strong> Controla o que entra e sai, evita recursão no JSON (Genero ↔ subgeneros) e <code>LazyInitializationException</code> (Aula 08).',
@@ -401,9 +431,10 @@ const SLIDES = [
   id: 4, curto: 'Modelo de dados e fluxo', presenter: 'Erickson', tempo: 30,
   sec: '1. Contexto', titulo: 'Modelo de dados e fluxo principal', rodape: '4 entidades · 2 enums · Spring Data JPA',
   roteiro: [
-    '<strong>Fala:</strong> “São quatro entidades. Repare no <strong>Genero apontando para ele mesmo</strong> — é a base do Composite. E o <strong>tipo do usuário</strong> é o que liga a Factory e a Strategy.”',
-    '<strong>Fluxo:</strong> o empréstimo valida usuário e livro (404), estoque e limite (409) e baixa 1 exemplar; a devolução calcula a multa e repõe o exemplar.',
-    '<strong>Transição:</strong> “Agora o Felipe mostra os dois primeiros padrões.”'
+    '<strong>🎯 Objetivo:</strong> conectar o banco de dados aos padrões GoF antes de entrar no código.',
+    '<strong>👉 Aponte o diagrama (de cima para baixo):</strong> “São 4 tabelas. Em <code>Genero</code>, a seta volta para ele mesmo (<code>generoPai</code> ↔ <code>subgeneros</code>): é esse auto-relacionamento que sustenta o <strong>Composite</strong>. Um gênero tem vários <code>Livros</code>, que controlam estoque total e disponível.”',
+    '<strong>🗣️ Explique o fluxo azul embaixo:</strong> “No <code>POST /emprestimos</code>, validamos usuário/livro (404), estoque e limite (409) e baixamos 1 exemplar. No <code>PATCH /devolucao</code>, calculamos dias de atraso, cobramos a multa conforme o <code>tipo</code> do usuário (Factory + Strategy) e repomos o exemplar.”',
+    '<strong>🔗 Transição:</strong> “Com o contexto pronto, o Felipe mostra os dois primeiros padrões: Singleton e Factory.”'
   ],
   sabatina: [
     '<strong>Por que BigDecimal?</strong> <code>double</code> tem erro de arredondamento; dinheiro usa <code>BigDecimal</code> com 2 casas.',
@@ -415,7 +446,7 @@ const SLIDES = [
     '<strong>Enums:</strong> <code>TipoUsuario</code> (ESTUDANTE, PROFESSOR) e <code>StatusEmprestimo</code> (ATIVO, DEVOLVIDO).'
   ],
   render() { return slide(this, `
-    <pre class="fluxo" style="font-size:17px">  <b>Genero</b> ◄──┐ generoPai  (auto-relacionamento = Composite)
+    <pre class="fluxo" style="font-size:18px">  <b>Genero</b> ◄──┐ generoPai  (auto-relacionamento = Composite)
     │ 1     └──── subgeneros (N)
     ▼ N
   <b>Livro</b>  titulo · isbn único · quantidadeTotal · quantidadeDisponivel
@@ -431,9 +462,9 @@ const SLIDES = [
   id: 5, curto: 'Singleton — problema e código', presenter: 'Felipe', tempo: 50,
   sec: '2. Padrões GoF — Singleton', titulo: 'Singleton — configuração do sistema', rodape: 'Onde: br.com.biblioteca.config.ConfiguracoesBiblioteca',
   roteiro: [
-    '<strong>Problema:</strong> “Prazo, limite e multa eram <strong>constantes soltas</strong> dentro do <code>EmprestimoService</code>. Mudar uma regra era caçar números pelo código.”',
-    '<strong>Solução:</strong> “<strong>Um único objeto de configuração</strong>, criado uma vez e compartilhado por toda a aplicação.”',
-    '<strong>Aponte no código:</strong> <code>@Component</code> (escopo singleton), campos <code>final</code> sem setters (imutável) e o <code>@PostConstruct</code> que registra no log uma única vez.'
+    '<strong>🎯 O que é e pra que serve:</strong> o <strong>Singleton</strong> garante que exista <strong>uma única instância</strong> da classe <code>ConfiguracoesBiblioteca</code> na memória, centralizando os valores-base (14 dias, 3 livros, R$ 2,00/dia) para ninguém duplicar constantes pelo projeto.',
+    '<strong>🗣️ Como explicar o código passo a passo:</strong><br>• <code>@Component</code>: diz ao Spring para gerenciar a classe no escopo padrão <em>singleton</em> (nasce 1 vez).<br>• Campos <code>private final</code>: tornam o objeto <strong>imutável</strong> — como todas as requisições compartilham a mesma instância, não há risco de corrida de dados.<br>• <code>@PostConstruct</code>: executa uma única vez quando o servidor sobe e imprime o <code>identityHashCode</code> no log como prova.<br>• Só <code>getters</code> (sem setters): garante leitura segura.',
+    '<strong>🔗 Ligação com o resto do sistema:</strong> esse mesmo bean único é injetado em <code>EmprestimoService</code>, <code>AssinaturaFactory</code>, nas duas classes de <code>MultaStrategy</code> e no <code>DebugController</code>.'
   ],
   sabatina: [
     '<strong>Por que não <code>static final</code>?</strong> Constantes estáticas espalham os valores e não podem ser injetadas nem trocadas em teste; o bean é único, injetável, e Factory e Strategy leem dele.',
@@ -448,28 +479,31 @@ const SLIDES = [
   render() { return slide(this, `
     <div class="cols c-4-8">
       <div class="stack">
-        ${co('vm', 'Problema', 'Prazo (14), limite (3) e multa (R$ 2,00) eram <b>constantes soltas</b> no ' + ic('EmprestimoService') + '. Mudar uma regra = caçar números.')}
-        ${co('ve', 'Solução', '<b>Um único objeto de configuração</b>, criado uma vez pelo Spring e injetado em quem precisar. <b>Imutável</b>: só ' + ic('final') + ' e getters.')}
-        ${co('pu', 'Onde está', ic('config/ConfiguracoesBiblioteca'))}
+        ${co('vm', 'Problema', 'Prazo (14 d), limite (3) e multa (R$ 2) ficavam como <b>constantes soltas</b> <span class="leg-t">(números fixos copiados no código)</span> no ' + ic('EmprestimoService') + '. Mudar uma regra exigia editar vários arquivos, gerando risco de valores divergentes.')}
+        ${co('ve', 'Solução', 'Criar <b>um único objeto</b> de configuração na memória via ' + ic('@Component') + ' <span class="leg-t">(o Spring instancia 1 vez e compartilha)</span>. É <b>imutável</b> <span class="leg-t">(só leitura, com ' + ic('final') + ' e getters)</span> — seguro para vários acessos simultâneos.')}
+        ${co('pu', 'Onde está', ic('config/ConfiguracoesBiblioteca') + '<br><span class="leg-t">Ligação: lido pelo EmprestimoService, Factory e Strategy.</span>')}
       </div>
-<pre class="code"><span class="c">// config/ConfiguracoesBiblioteca.java</span>
-<span class="a">@Component</span>  <span class="c">// escopo padrão do Spring = SINGLETON</span>
+<pre class="code"><span class="code-leg"><span class="lg-code">● Código real (Java)</span><span class="lg-com">// Comentário explicativo</span></span><span class="c">// <b>O QUE É:</b> Singleton — classe única de configuração do sistema</span>
+<span class="c">// <b>PRA QUE SERVE:</b> centralizar regras sem números soltos nos services</span>
+<span class="a">@Component</span>  <span class="c">// <b>O QUE FAZ:</b> Spring cria 1 única instância por container</span>
 <span class="k">public class</span> ConfiguracoesBiblioteca {
 
+    <span class="c">// <b>O QUE FAZ:</b> guarda valores-base imutáveis (final = thread-safe)</span>
     <span class="k">private final int</span> prazoPadraoDias = <span class="n">14</span>;
     <span class="k">private final int</span> limiteEmprestimosAtivos = <span class="n">3</span>;
-    <span class="k">private final</span> BigDecimal multaDiariaPadrao =
-            <span class="k">new</span> BigDecimal(<span class="s">"2.00"</span>);
+    <span class="k">private final</span> BigDecimal multaDiariaPadrao = <span class="k">new</span> BigDecimal(<span class="s">"2.00"</span>);
 
-    <span class="a">@PostConstruct</span>  <span class="c">// roda UMA vez: log aparece uma vez</span>
+    <span class="c">// <b>PRA QUE SERVE:</b> provar no startup que o objeto nasce só 1 vez</span>
+    <span class="a">@PostConstruct</span>  <span class="c">// <b>O QUE FAZ:</b> roda 1 vez e imprime o hash no log</span>
     <span class="k">void</span> logInstancia() {
         log.info(<span class="s">"ConfiguracoesBiblioteca criada: {}"</span>,
                  System.identityHashCode(<span class="k">this</span>));
     }
 
-    <span class="c">// só getters: imutável, seguro entre requisições</span>
+    <span class="c">// <b>LIGAÇÃO/FUNÇÃO:</b> só getters (sem setters) — injetado e lido por</span>
+    <span class="c">// EmprestimoService, AssinaturaFactory e MultaStrategy</span>
     <span class="k">public int</span> getPrazoPadraoDias() { <span class="k">return</span> prazoPadraoDias; }
-    <span class="c">// ...</span>
+    <span class="c">// + getLimiteEmprestimosAtivos() e getMultaDiariaPadrao()</span>
 }</pre>
     </div>`); }
 },
@@ -477,9 +511,10 @@ const SLIDES = [
   id: 6, curto: 'Singleton — Spring × GoF e prova', presenter: 'Felipe', tempo: 40,
   sec: '2. Padrões GoF — Singleton', titulo: 'Singleton no Spring × Singleton GoF clássico', rodape: 'O hash muda a cada vez que o servidor sobe; o que importa é ser igual nos dois pontos',
   roteiro: [
-    '<strong>Fala:</strong> “No Spring <strong>não escrevemos <code>getInstance()</code></strong>: o container garante uma instância só e injeta a mesma em todo lugar. Assim mantemos injeção de dependência e testabilidade.”',
-    '<strong>Prova:</strong> “No <code>/debug/instancias</code> o hash do objeto no controller e no service é o mesmo: <code>mesmaInstancia: true</code>.” (A Larissa mostra ao vivo no D2.)',
-    '<strong>Sem o padrão:</strong> constantes copiadas em vários services → valores divergentes e mudança espalhada.'
+    '<strong>🎯 Objetivo:</strong> mostrar domínio técnico diferenciando o Singleton de livro (<code>getInstance()</code>) do Singleton idiomático do Spring (Aula 10).',
+    '<strong>🗣️ Explicação didática (esquerda):</strong> “No GoF clássico, a gente faz construtor privado e método estático <code>getInstance()</code>, o que acopla o código e dificulta testes. No Spring, basta <code>@Component</code>: o container cria 1 instância e injeta a mesma em quem pedir — preservando injeção de dependência e testabilidade.”',
+    '<strong>👉 Explicando o JSON à direita:</strong> “O <code>GET /debug/instancias</code> lê o <code>System.identityHashCode</code> do bean dentro do <code>DebugController</code> e dentro do <code>EmprestimoService</code>. Os números são idênticos e <code>mesmaInstancia</code> vem <code>true</code> — provando que é exatamente o mesmo objeto na memória.”',
+    '<strong>⚠️ Sem o padrão:</strong> cada service teria suas próprias constantes; bastaria alterar em um e esquecer no outro para a regra divergir.'
   ],
   sabatina: [
     '<strong>Por que não <code>getInstance()</code>?</strong> O Singleton manual quebra a injeção de dependência e dificulta testes; no Spring o escopo singleton resolve (Aula 10).',
@@ -497,13 +532,18 @@ const SLIDES = [
           <tr><td>Construtor ${ic('private')} + ${ic('getInstance()')} estático</td><td>${ic('@Component')}: o container cria <b>1 vez</b> e <b>injeta a mesma instância</b></td></tr>
           <tr><td>Acesso global estático: difícil de testar</td><td>Mantém injeção de dependência e testabilidade</td></tr></table>
         ${co('la', 'Sem o padrão', 'Constantes copiadas em vários services: valores divergentes e cada mudança espalhada pelo código.')}
-        ${co('ve', 'Regra de ouro', 'Bean compartilhado por todas as requisições deve ser <b>imutável</b>.')}
+        ${co('ve', 'Regra de ouro', 'Bean compartilhado por todas as requisições deve ser <b>imutável</b> <span class="leg-t">(só leitura, sem setters — evita que um usuário altere a regra de outro)</span>.')}
       </div>
       <div class="stack">
         ${co('az', 'Prova ao vivo — GET /debug/instancias', 'O mesmo bean é injetado no ' + ic('DebugController') + ' e no ' + ic('EmprestimoService') + ':')}
-<pre class="code">{
+<pre class="code"><span class="code-leg"><span class="lg-code">● Resposta real (JSON)</span><span class="lg-com">// Comentário explicativo</span></span><span class="c">// <b>O QUE É:</b> JSON real da rota GET /debug/instancias</span>
+<span class="c">// <b>PRA QUE SERVE:</b> provar ao vivo 1 instância na memória</span>
+{
+  <span class="c">// <b>O QUE FAZ:</b> hash do bean no DebugController</span>
   <span class="s">"hashNoController"</span>: <span class="n">1262399289</span>,
+  <span class="c">// <b>LIGAÇÃO:</b> hash do bean no EmprestimoService</span>
   <span class="s">"hashNoEmprestimoService"</span>: <span class="n">1262399289</span>,
+  <span class="c">// <b>FUNÇÃO:</b> compara hashes (==) → confirma Singleton</span>
   <span class="s">"mesmaInstancia"</span>: <span class="a">true</span>
 }</pre>
         <div class="cols c2"><div class="card">Teste ${ic('assertSame')} no ${ic('SingletonConfiguracoesTest')}</div><div class="card">Log do ${ic('@PostConstruct')} aparece <b>1 vez</b></div></div>
@@ -514,10 +554,9 @@ const SLIDES = [
   id: 7, curto: 'Factory — problema e código', presenter: 'Felipe', tempo: 60,
   sec: '2. Padrões GoF — Factory', titulo: 'Factory — tipos de assinatura', rodape: 'Onde: br.com.biblioteca.factory.AssinaturaFactory e model.assinatura',
   roteiro: [
-    '<strong>Problema:</strong> “Estudante e professor têm prazo e limite diferentes. Sem fábrica, cada service decidiria com <code>if (tipo == PROFESSOR)</code> e faria <code>new</code> por conta própria.”',
-    '<strong>Solução:</strong> “Classe abstrata <code>Assinatura</code> com duas filhas, e <strong>só a <code>AssinaturaFactory</code></strong> decide qual criar, com um <code>switch</code> do Java 21.”',
-    '<strong>Ligação:</strong> “A fábrica lê os valores-base do Singleton.”',
-    '<strong>No service:</strong> ele pede a assinatura e usa prazo e limite sem saber qual classe veio — polimorfismo.'
+    '<strong>🎯 O que é e pra que serve:</strong> a <strong>Factory</strong> (<code>AssinaturaFactory</code>) centraliza a decisão de qual classe concreta de assinatura instanciar, tirando <code>if (tipo == PROFESSOR)</code> e <code>new</code> de dentro dos services.',
+    '<strong>🗣️ Explicando o código de cima para baixo:</strong><br>• <code>configuracoes</code>: ligação direta com o <strong>Singleton</strong> — a fábrica lê dele o prazo (14) e limite (3).<br>• <code>criar(TipoUsuario)</code>: usa <code>switch</code> exaustivo do Java 21; se alguém criar um novo enum no futuro e esquecer a fábrica, o projeto nem compila.<br>• Retorna <code>AssinaturaEstudante</code> ou <code>AssinaturaProfessor</code> como tipo abstrato <code>Assinatura</code>.',
+    '<strong>🔗 Ligação no EmprestimoService (3 linhas finais):</strong> “Repare que o service só pede <code>assinaturaFactory.criar(...)</code> e chama <code>getLimiteEmprestimosAtivos()</code> e <code>getPrazoDias()</code> sem saber se veio estudante ou professor — polimorfismo puro.”'
   ],
   sabatina: [
     '<strong>Como adicionar FUNCIONARIO?</strong> Novo valor no enum → o <code>switch</code> deixa de compilar até tratar o caso (exaustivo) → criar <code>AssinaturaFuncionario</code>. Service e controllers não mudam.',
@@ -531,39 +570,41 @@ const SLIDES = [
   render() { return slide(this, `
     <div class="cols c-4-8">
       <div class="stack">
-        ${co('vm', 'Problema', 'Estudante e professor têm <b>prazo e limite diferentes</b>. Sem fábrica: ' + ic('if (tipo == PROFESSOR)') + ' e ' + ic('new') + ' espalhados.')}
-        ${co('ve', 'Solução', 'Classe abstrata ' + ic('Assinatura') + ' + duas concretas. <b>Só a fábrica</b> decide qual criar, com os valores do Singleton.')}
-        ${co('pu', 'Onde está', ic('factory/AssinaturaFactory') + '<br>' + ic('model/assinatura/'))}
+        ${co('vm', 'Problema', 'Estudante e professor têm <b>prazo e limite diferentes</b>. Sem fábrica, cada parte do código usa ' + ic('if') + ' e ' + ic('new') + ' <span class="leg-t">(criação manual espalhada)</span> — um perfil novo obrigaria a alterar vários arquivos.')}
+        ${co('ve', 'Solução', 'Uma classe-base abstrata ' + ic('Assinatura') + ' <span class="leg-t">(molde comum)</span> com 2 filhas. <b>Só a Fábrica</b> lê o Singleton e cria o tipo certo; o service usa o resultado por <b>polimorfismo</b> <span class="leg-t">(mesma chamada, regra diferente)</span>.')}
+        ${co('pu', 'Onde está', ic('factory/AssinaturaFactory') + ' · ' + ic('model/assinatura/') + '<br><span class="leg-t">Ligação: acionada em EmprestimoService.criar().</span>')}
       </div>
-<pre class="code"><span class="c">// factory/AssinaturaFactory.java</span>
+<pre class="code"><span class="code-leg"><span class="lg-code">● Código real (Java)</span><span class="lg-com">// Comentário explicativo</span></span><span class="c">// <b>O QUE É:</b> Factory — centraliza a criação das assinaturas</span>
+<span class="c">// <b>PRA QUE SERVE:</b> eliminar if e new espalhados pelos services</span>
 <span class="a">@Component</span>
 <span class="k">public class</span> AssinaturaFactory {
-    <span class="k">private final</span> ConfiguracoesBiblioteca configuracoes; <span class="c">// Singleton</span>
+    <span class="c">// <b>LIGAÇÃO:</b> injeta o Singleton para ler prazo (14) e limite (3)</span>
+    <span class="k">private final</span> ConfiguracoesBiblioteca configuracoes;
 
+    <span class="c">// <b>O QUE FAZ:</b> escolhe a subclasse concreta pelo TipoUsuario</span>
     <span class="k">public</span> Assinatura criar(TipoUsuario tipo) {
-        <span class="k">int</span> prazo = configuracoes.getPrazoPadraoDias();          <span class="c">// 14</span>
-        <span class="k">int</span> limite = configuracoes.getLimiteEmprestimosAtivos(); <span class="c">// 3</span>
-        <span class="k">return switch</span> (tipo) {               <span class="c">// Java 21: exaustivo</span>
+        <span class="k">int</span> prazo = configuracoes.getPrazoPadraoDias();
+        <span class="k">int</span> limite = configuracoes.getLimiteEmprestimosAtivos();
+        <span class="k">return switch</span> (tipo) {  <span class="c">// Java 21: exige tratar todos enums</span>
             <span class="k">case</span> ESTUDANTE -&gt; <span class="k">new</span> AssinaturaEstudante(prazo, limite);
             <span class="k">case</span> PROFESSOR -&gt; <span class="k">new</span> AssinaturaProfessor(prazo, limite);
         };
     }
 }
-
-<span class="c">// EmprestimoService.criar() — só conhece o tipo abstrato</span>
+<span class="c">// <b>LIGAÇÃO/FUNÇÃO</b> no EmprestimoService.criar(): usa só Assinatura</span>
 Assinatura a = assinaturaFactory.criar(usuario.getTipo());
-<span class="k">if</span> (ativos &gt;= a.getLimiteEmprestimosAtivos()) <span class="k">throw</span> ...;
+<span class="k">if</span> (ativos &gt;= a.getLimiteEmprestimosAtivos()) <span class="k">throw</span> ...; <span class="c">// teto</span>
 LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
     </div>`); }
 },
 {
-  id: 8, curto: 'Factory — hierarquia e efeito', presenter: 'Felipe', tempo: 60,
+  id: 8, curto: 'Factory — hierarquia e efeito', presenter: 'Felipe', tempo: 50,
   sec: '2. Padrões GoF — Factory', titulo: 'Hierarquia de assinaturas e efeito no empréstimo', rodape: 'GET /assinaturas mostra a classe concreta criada (classeCriada)',
   roteiro: [
-    '<strong>Fala:</strong> “<code>AssinaturaEstudante</code> usa os valores-padrão; <code>AssinaturaProfessor</code> dobra o prazo e soma 2 livros.”',
-    '<strong>Efeito:</strong> “Mesmo livro: o professor ganha 28 dias e a estudante 14 — a Larissa mostra ao vivo.”',
-    '<strong>Sem o padrão:</strong> <code>new</code> e <code>if</code> por tipo espalhados; tipo novo obrigaria a mexer em vários arquivos. “Com a fábrica, muda só ela.”',
-    '<strong>Transição:</strong> “Passo para o Haru, com Composite e Strategy.”'
+    '<strong>🎯 Objetivo:</strong> mostrar a herança de <code>Assinatura</code> e o efeito prático no dia a dia do empréstimo.',
+    '<strong>👉 Aponte a árvore à esquerda:</strong> “<code>Assinatura</code> é a classe abstrata que define o contrato (<code>getPrazoDias</code> e <code>getLimiteEmprestimosAtivos</code>). <code>AssinaturaEstudante</code> mantém a base do Singleton (14 dias / 3 livros); <code>AssinaturaProfessor</code> aplica multiplicador ×2 no prazo e soma +2 livros (28 dias / 5 livros).”',
+    '<strong>🗣️ Conecte à tabela à direita:</strong> “No empréstimo real, Ana retira em 01/11 e devolve em 15/11; Carlos retira em 01/10 e ganha até 29/10. Sem a Factory, incluir um perfil <code>FUNCIONARIO</code> exigiria alterar vários services; com a Factory, mudamos só um lugar.”',
+    '<strong>🔗 Transição:</strong> “Agora passo para o Haru mostrar Composite e Strategy.”'
   ],
   sabatina: [
     '<strong>Factory × Strategy?</strong> A Factory decide <strong>qual objeto criar</strong> (a assinatura); a Strategy decide <strong>qual algoritmo executar</strong> (a multa).',
@@ -576,7 +617,7 @@ LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
   ],
   render() { return slide(this, `
     <div class="cols c-7-5">
-<pre class="fluxo" style="font-size:17px;line-height:1.7">              <b>Assinatura</b>  (abstrata)
+<pre class="fluxo" style="font-size:18px;line-height:1.7">              <b>Assinatura</b>  (abstrata)
      getPrazoDias() · getLimiteEmprestimosAtivos()
                 ┌──────────┴───────────┐
    <b>AssinaturaEstudante</b>        <b>AssinaturaProfessor</b>
@@ -595,9 +636,9 @@ LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
   id: 9, curto: 'Composite — problema e código', presenter: 'Haru', tempo: 50,
   sec: '2. Padrões GoF — Composite', titulo: 'Composite — gêneros e subgêneros', rodape: 'Onde: br.com.biblioteca.model.Genero',
   roteiro: [
-    '<strong>Problema:</strong> “Gêneros formam uma <strong>árvore de profundidade variável</strong>: Literatura › Ficção › Fantasia. Colunas fixas de gênero e subgênero limitariam a dois níveis.”',
-    '<strong>Solução:</strong> “Uma única classe <code>Genero</code> que contém outros <code>Genero</code>. Folha e composto são tratados do mesmo jeito.”',
-    '<strong>Aponte:</strong> <code>generoPai</code> (filho → pai), <code>subgeneros</code> (pai → filhos, do mesmo tipo), proteção contra ciclo e <code>ehFolha()</code>.'
+    '<strong>🎯 O que é e pra que serve:</strong> o <strong>Composite</strong> permite montar uma árvore de gêneros com <strong>profundidade ilimitada</strong> (Literatura › Ficção › Fantasia...) usando <strong>uma única classe</strong> <code>Genero</code> que representa tanto um ramo (pai) quanto uma folha (sem filhos).',
+    '<strong>🗣️ Explicando cada parte do código:</strong><br>• <code>@ManyToOne generoPai</code>: auto-relacionamento na tabela <code>generos</code> via FK <code>genero_pai_id</code> (quando é <code>null</code>, é uma raiz).<br>• <code>@OneToMany subgeneros</code>: lista de filhos do <strong>mesmo tipo</strong> <code>Genero</code> — é isso que caracteriza o Composite.<br>• <code>adicionarSubgenero(filho)</code>: amarra pai↔filho nos dois sentidos e impede um gênero ser pai de si mesmo (evita ciclo/loop infinito).<br>• <code>ehFolha()</code>: devolve <code>true</code> quando a lista de subgêneros está vazia.',
+    '<strong>🔗 Ligação no sistema:</strong> cada <code>Livro</code> aponta para um <code>Genero</code>, e o <code>GeneroService</code> lê essa estrutura para devolver a árvore completa em JSON.'
   ],
   sabatina: [
     '<strong>Por que não dá loop infinito?</strong> <code>adicionarSubgenero</code> recusa o próprio gênero como filho, e a recursão para nas folhas.',
@@ -611,25 +652,30 @@ LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
   render() { return slide(this, `
     <div class="cols c-4-8">
       <div class="stack">
-        ${co('vm', 'Problema', 'Gêneros formam uma <b>árvore de profundidade variável</b>. Colunas fixas ' + ic('genero') + '/' + ic('subgenero') + ' limitam a 2 níveis.')}
-        ${co('ve', 'Solução', 'Uma única classe ' + ic('Genero') + ' que <b>contém outros</b> ' + ic('Genero') + '. Folha e composto tratados <b>do mesmo jeito</b>.')}
-        ${co('pu', 'Onde está', ic('model/Genero') + '<br>' + ic('GeneroService.arvore()'))}
+        ${co('vm', 'Problema', 'Gêneros formam uma <b>árvore de níveis variáveis</b> <span class="leg-t">(Literatura › Ficção › Fantasia...)</span>. Usar colunas fixas ' + ic('genero') + '/' + ic('subgenero') + ' no banco travaria o catálogo em apenas 2 níveis.')}
+        ${co('ve', 'Solução', 'Uma única classe ' + ic('Genero') + ' guarda o pai (' + ic('generoPai') + ') e filhos do <b>mesmo tipo</b> (' + ic('subgeneros') + '). Ramo e <b>folha</b> <span class="leg-t">(gênero sem subgêneros)</span> são tratados do mesmo jeito em qualquer profundidade.')}
+        ${co('pu', 'Onde está', ic('model/Genero') + ' · ' + ic('GeneroService.arvore()') + '<br><span class="leg-t">Ligação: cada Livro pertence a um Genero dessa árvore.</span>')}
       </div>
-<pre class="code"><span class="c">// model/Genero.java</span>
+<pre class="code"><span class="code-leg"><span class="lg-code">● Código real (Java)</span><span class="lg-com">// Comentário explicativo</span></span><span class="c">// <b>O QUE É:</b> Composite — entidade que age como folha ou nó composto</span>
+<span class="c">// <b>PRA QUE SERVE:</b> árvore de gêneros com profundidade ilimitada</span>
+<span class="c">// <b>LIGAÇÃO (banco):</b> auto-relacionamento na tabela generos</span>
 <span class="a">@ManyToOne</span>(fetch = FetchType.LAZY)
-<span class="a">@JoinColumn</span>(name = <span class="s">"genero_pai_id"</span>)
-<span class="k">private</span> Genero generoPai;                    <span class="c">// filho → pai</span>
+<span class="a">@JoinColumn</span>(name = <span class="s">"genero_pai_id"</span>) <span class="c">// FK aponta p/ própria tabela</span>
+<span class="k">private</span> Genero generoPai;           <span class="c">// filho -&gt; pai (null = raiz)</span>
 
+<span class="c">// <b>O QUE FAZ:</b> guarda lista de subgêneros do MESMO tipo Genero</span>
 <span class="a">@OneToMany</span>(mappedBy = <span class="s">"generoPai"</span>)
-<span class="k">private</span> List&lt;Genero&gt; subgeneros = <span class="k">new</span> ArrayList&lt;&gt;(); <span class="c">// mesmo tipo!</span>
+<span class="k">private</span> List&lt;Genero&gt; subgeneros = <span class="k">new</span> ArrayList&lt;&gt;();
 
+<span class="c">// <b>PRA QUE SERVE:</b> ligar pai e filho bloqueando auto-referência</span>
 <span class="k">public void</span> adicionarSubgenero(Genero filho) {
-    <span class="k">if</span> (filho == <span class="k">null</span> || filho == <span class="k">this</span>)      <span class="c">// evita ciclo</span>
+    <span class="k">if</span> (filho == <span class="k">null</span> || filho == <span class="k">this</span>)
         <span class="k">throw new</span> IllegalArgumentException(<span class="s">"Subgenero invalido"</span>);
-    filho.setGeneroPai(<span class="k">this</span>);
+    filho.setGeneroPai(<span class="k">this</span>); <span class="c">// mantém os 2 lados sincronizados</span>
     subgeneros.add(filho);
 }
 
+<span class="c">// <b>FUNÇÃO:</b> diz se é folha (sem filhos); usado na montagem da árvore</span>
 <span class="k">public boolean</span> ehFolha() { <span class="k">return</span> subgeneros.isEmpty(); }</pre>
     </div>`); }
 },
@@ -637,9 +683,9 @@ LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
   id: 10, curto: 'Composite — árvore recursiva', presenter: 'Haru', tempo: 40,
   sec: '2. Padrões GoF — Composite', titulo: 'Árvore montada com 1 SELECT e recursão', rodape: 'Composite + 1 SELECT + recursão = qualquer profundidade sem N+1',
   roteiro: [
-    '<strong>Fala:</strong> “Buscamos <strong>todos os gêneros em um SELECT só</strong> e montamos a árvore em memória com recursão: cada nó monta a subárvore dos filhos.”',
-    '<strong>Por quê:</strong> “Navegar <code>subgeneros</code> nó a nó geraria uma consulta por nó — o problema N+1 da Aula 11.”',
-    '<strong>Resultado:</strong> a árvore do D1 da demonstração, com o campo <code>folha</code>.'
+    '<strong>🎯 Objetivo:</strong> mostrar como transformamos a tabela plana do banco numa árvore JSON <strong>sem cair no problema N+1</strong> (Aula 11).',
+    '<strong>🗣️ Explicando o código passo a passo:</strong><br>• <code>generoRepository.findAll()</code>: faz <strong>1 único SELECT</strong> trazendo todos os gêneros para a memória (em vez de disparar uma consulta SQL por nó).<br>• <code>filter(g -> g.getGeneroPai() == null)</code>: encontra as raízes (Literatura e Tecnologia).<br>• <code>montarArvore(g, todos)</code>: método recursivo que acha os filhos de cada nó em memória e chama a si mesmo até chegar nas folhas.<br>• <code>new GeneroArvoreDTO(..., filhos.isEmpty(), filhos)</code>: converte entidade em DTO evitando recursão infinita do JPA e já preenche o campo <code>folha</code>.',
+    '<strong>👉 Aponte à direita:</strong> “Esse é exatamente o retorno do D1: Literatura e Ficção têm <code>folha: false</code>; Fantasia e Tecnologia têm <code>folha: true</code>.”'
   ],
   sabatina: [
     '<strong>Por que 1 SELECT?</strong> <code>findAll()</code> uma vez e montagem em memória; com LAZY nó a nó seriam N+1 consultas.',
@@ -652,30 +698,34 @@ LocalDate prevista = dataEmprestimo.plusDays(a.getPrazoDias());</pre>
   ],
   render() { return slide(this, `
     <div class="cols c-7-5">
-<pre class="code"><span class="c">// service/GeneroService.java</span>
+<pre class="code"><span class="code-leg"><span class="lg-code">● Código real (Java)</span><span class="lg-com">// Comentário explicativo</span></span><span class="c">// <b>O QUE É:</b> serviço que monta a árvore Composite em DTO</span>
+<span class="c">// <b>PRA QUE SERVE:</b> responder GET /generos/arvore sem N+1</span>
 <span class="k">public</span> List&lt;GeneroArvoreDTO&gt; arvore() {
-    List&lt;Genero&gt; todos = generoRepository.findAll(); <span class="c">// 1 SELECT</span>
+    <span class="c">// <b>O QUE FAZ:</b> busca tudo em 1 SELECT (evita N consultas)</span>
+    List&lt;Genero&gt; todos = generoRepository.findAll();
     <span class="k">return</span> todos.stream()
-            .filter(g -&gt; g.getGeneroPai() == <span class="k">null</span>)    <span class="c">// raízes</span>
-            .map(g -&gt; montarArvore(g, todos))
-            .toList();
+        .filter(g -&gt; g.getGeneroPai() == <span class="k">null</span>) <span class="c">// só raízes</span>
+        .map(g -&gt; montarArvore(g, todos))      <span class="c">// recursão</span>
+        .toList();
 }
-
-<span class="k">private</span> GeneroArvoreDTO montarArvore(Genero g, List&lt;Genero&gt; todos) {
+<span class="c">// <b>FUNÇÃO:</b> monta cada nó + filhos em memória até as folhas</span>
+<span class="k">private</span> GeneroArvoreDTO montarArvore(Genero g,
+                                     List&lt;Genero&gt; todos) {
     List&lt;GeneroArvoreDTO&gt; filhos = todos.stream()
-            .filter(x -&gt; ehFilhoDe(x, g))
-            .map(x -&gt; montarArvore(x, todos))  <span class="c">// RECURSÃO</span>
-            .toList();
+        .filter(x -&gt; ehFilhoDe(x, g))
+        .map(x -&gt; montarArvore(x, todos)) <span class="c">// desce um nível</span>
+        .toList();
+    <span class="c">// <b>LIGAÇÃO:</b> converte entidade em DTO e marca folha?</span>
     <span class="k">return new</span> GeneroArvoreDTO(g.getId(), g.getNome(),
-            g.getDescricao(), filhos.isEmpty(), filhos);  <span class="c">// folha?</span>
+        g.getDescricao(), filhos.isEmpty(), filhos);
 }</pre>
       <div class="stack">
         <div class="card"><h4>GET /generos/arvore</h4>
-<pre class="fluxo" style="font-size:17px;border:0;background:transparent;padding:4px 0">Literatura      folha: false
+<pre class="fluxo" style="font-size:19px;border:0;background:transparent;box-shadow:none;padding:4px 0">Literatura      folha: false
 └─ Ficção       folha: false
    └─ Fantasia  <b style="color:var(--v)">folha: true</b>
 Tecnologia      <b style="color:var(--v)">folha: true</b></pre></div>
-        ${co('la', 'Sem o padrão', 'Limite fixo de níveis, ou um ' + ic('if') + ' “é folha?” em todo código. Navegar nó a nó = <b>N+1 consultas</b>.')}
+        ${co('la', 'Sem o padrão', 'Limite fixo de níveis, ou um ' + ic('if') + ' “é folha?” em todo código. Navegar nó a nó gera <b>N+1 consultas</b> <span class="leg-t">(1 acesso extra ao banco por gênero)</span>.')}
       </div>
     </div>`); }
 },
@@ -683,9 +733,9 @@ Tecnologia      <b style="color:var(--v)">folha: true</b></pre></div>
   id: 11, curto: 'Strategy — problema e código', presenter: 'Haru', tempo: 50,
   sec: '2. Padrões GoF — Strategy', titulo: 'Strategy — multa por tipo de usuário', rodape: 'Onde: br.com.biblioteca.strategy',
   roteiro: [
-    '<strong>Problema:</strong> “Toda devolução atrasada usava a <strong>mesma conta</strong>, dias × R$ 2,00. Regra por tipo viraria um <code>if/else</code> crescendo no service.”',
-    '<strong>Solução:</strong> “Uma <strong>família de algoritmos</strong> atrás da interface <code>MultaStrategy</code>. Cada estratégia é um bean com o nome do tipo, e o Spring injeta todas num <code>Map</code> dentro da <code>CalculadoraMulta</code>.”',
-    '<strong>Aponte:</strong> <code>@Component("ESTUDANTE")</code> / <code>@Component("PROFESSOR")</code> e o <code>estrategias.get(tipo)</code> — sem <code>if</code>.'
+    '<strong>🎯 O que é e pra que serve:</strong> o <strong>Strategy</strong> encapsula cada regra de cálculo de multa numa classe separada atrás da mesma interface (<code>MultaStrategy</code>), eliminando cadeias de <code>if/else</code> no service.',
+    '<strong>🗣️ Explicando o código de cima para baixo:</strong><br>• <code>MultaStrategy</code>: interface (contrato) com o método único <code>calcular(long dias)</code>.<br>• <code>@Component("ESTUDANTE")</code> e <code>@Component("PROFESSOR")</code>: cada bean recebe o nome do tipo de usuário e lê a diária base (R$ 2,00) do <strong>Singleton</strong>.<br>• <code>CalculadoraMulta</code> (Contexto): declara <code>Map&lt;String, MultaStrategy&gt;</code>; o próprio Spring monta esse mapa usando o nome do bean como chave.<br>• <code>calcular(tipo, dias)</code>: busca a estratégia pela chave e executa — zero <code>if</code>!',
+    '<strong>🔗 Ligação no sistema:</strong> chamado pelo <code>EmprestimoService.devolver()</code> na hora da devolução atrasada e também exposto para simulação em <code>GET /multas/simular</code>.'
   ],
   sabatina: [
     '<strong>Como o Spring monta o Map?</strong> Injeta todos os beans que implementam <code>MultaStrategy</code>; a chave é o nome do bean.',
@@ -699,38 +749,40 @@ Tecnologia      <b style="color:var(--v)">folha: true</b></pre></div>
   render() { return slide(this, `
     <div class="cols c-4-8">
       <div class="stack">
-        ${co('vm', 'Problema', 'Toda devolução usava a <b>mesma conta</b> (' + ic('dias × 2,00') + '). Regra por tipo viraria ' + ic('if/else') + ' crescendo.')}
-        ${co('ve', 'Solução', '<b>Família de algoritmos</b> atrás da mesma interface. Cada estratégia é um bean com o <b>nome do tipo</b>; o Spring injeta todas num ' + ic('Map') + '.')}
-        ${co('pu', 'Onde está', ic('strategy/CalculadoraMulta'))}
+        ${co('vm', 'Problema', 'Toda devolução atrasada usava a <b>mesma fórmula</b> (' + ic('dias × R$ 2,00') + '). Colocar regras por perfil no service criaria uma cadeia de ' + ic('if/else') + ' <span class="leg-t">(bloco que cresce e complica manutenção a cada regra nova)</span>.')}
+        ${co('ve', 'Solução', 'Isolar cada cálculo em sua classe atrás da interface ' + ic('MultaStrategy') + ' <span class="leg-t">(contrato único)</span>. O Spring injeta todas num ' + ic('Map') + ' <span class="leg-t">(dicionário tipo → fórmula)</span> e escolhe <b>sem nenhum ' + ic('if') + '</b>.')}
+        ${co('pu', 'Onde está', ic('strategy/CalculadoraMulta') + ' · estratégias ' + ic('ESTUDANTE') + '/' + ic('PROFESSOR') + '<br><span class="leg-t">Ligação: acionada em EmprestimoService.devolver().</span>')}
       </div>
-<pre class="code"><span class="c">// strategy/MultaStrategy.java</span>
+<pre class="code"><span class="code-leg"><span class="lg-code">● Código real (Java)</span><span class="lg-com">// Comentário explicativo</span></span><span class="c">// <b>O QUE É:</b> interface Strategy (contrato comum de cálculo de multa)</span>
 <span class="k">public interface</span> MultaStrategy { BigDecimal calcular(<span class="k">long</span> dias); }
 
-<span class="a">@Component</span>(<span class="s">"ESTUDANTE"</span>) <span class="k">class</span> MultaEstudanteStrategy <span class="c">// dias × 2,00</span>
-<span class="a">@Component</span>(<span class="s">"PROFESSOR"</span>) <span class="k">class</span> MultaProfessorStrategy <span class="c">// dias × 1,00</span>
+<span class="c">// <b>PRA QUE SERVE:</b> cada classe isola 1 regra (lê R$ 2 do Singleton)</span>
+<span class="a">@Component</span>(<span class="s">"ESTUDANTE"</span>) <span class="k">class</span> MultaEstudanteStrategy <span class="c">// dias × R$ 2</span>
+<span class="a">@Component</span>(<span class="s">"PROFESSOR"</span>) <span class="k">class</span> MultaProfessorStrategy <span class="c">// dias × R$ 1</span>
 
-<span class="c">// strategy/CalculadoraMulta.java — o CONTEXTO</span>
+<span class="c">// <b>O QUE É:</b> Contexto do Strategy — escolhe e delega sem if/else</span>
 <span class="a">@Component</span>
 <span class="k">public class</span> CalculadoraMulta {
-    <span class="c">// {"ESTUDANTE" → ..., "PROFESSOR" → ...} injetado pelo Spring</span>
+    <span class="c">// <b>O QUE FAZ:</b> Spring injeta Map {"ESTUDANTE"-&gt;bean,"PROFESSOR"-&gt;bean}</span>
     <span class="k">private final</span> Map&lt;String, MultaStrategy&gt; estrategias;
 
+    <span class="c">// <b>FUNÇÃO:</b> busca a estratégia pela chave e executa (Open-Closed)</span>
     <span class="k">public</span> BigDecimal calcular(String tipo, <span class="k">long</span> dias) {
-        <span class="k">return</span> estrategiaPara(tipo).calcular(dias); <span class="c">// sem if</span>
+        <span class="k">return</span> estrategiaPara(tipo).calcular(dias);
     }
 }
-
-<span class="c">// EmprestimoService.devolver()</span>
+<span class="c">// <b>LIGAÇÃO</b> no EmprestimoService.devolver() (e GET /multas/simular):</span>
 valorMulta = calculadoraMulta.calcular(usuario.getTipo().name(), dias);</pre>
     </div>`); }
 },
 {
-  id: 12, curto: 'Strategy — R$ 10 × R$ 5', presenter: 'Haru', tempo: 40,
+  id: 12, curto: 'Strategy — R$ 10 × R$ 5', presenter: 'Haru', tempo: 35,
   sec: '2. Padrões GoF — Strategy', titulo: 'Mesma entrada, comportamentos diferentes', rodape: 'GET /multas/simular?tipo=PROFESSOR&diasAtraso=5 → R$ 5,00',
   roteiro: [
-    '<strong>Fala:</strong> “Mesmos 5 dias de atraso: a Ana, estudante, paga <strong>R$ 10,00</strong>; o Carlos, professor, paga <strong>R$ 5,00</strong> — e nenhum <code>if</code> no service.”',
-    '<strong>Open-Closed:</strong> “Um tipo novo é só uma classe nova com <code>@Component(\"NOVO\")</code>; nada do que existe muda.”',
-    '<strong>Frase-chave:</strong> “A Factory decide qual objeto criar; a Strategy decide qual comportamento executar.”'
+    '<strong>🎯 Objetivo:</strong> provar visualmente a essência do Strategy: <strong>mesma entrada (5 dias), comportamentos diferentes</strong>.',
+    '<strong>🗣️ Explicação didática:</strong> “Para os mesmos 5 dias de atraso, a Ana (estudante) cai na <code>MultaEstudanteStrategy</code> e paga <strong>R$ 10,00</strong>; o Carlos (professor) cai na <code>MultaProfessorStrategy</code> e paga <strong>R$ 5,00</strong> — sem nenhum <code>if</code> dentro do <code>EmprestimoService</code>.”',
+    '<strong>💡 Princípio Open-Closed (aponte o card verde):</strong> “Aberto para extensão, fechado para modificação: se surgir um perfil <code>VISITANTE</code>, basta criar uma classe nova anotada com <code>@Component(\"VISITANTE\")</code> e o Spring registra automaticamente no <code>Map</code>.”',
+    '<strong>🎤 Frase de impacto:</strong> “Resumindo a diferença: a <strong>Factory</strong> decide <em>qual objeto criar</em>; a <strong>Strategy</strong> decide <em>qual comportamento executar</em>.”'
   ],
   sabatina: [
     '<strong>Onde está a diária?</strong> No Singleton (<code>2.00</code>); a estratégia do professor aplica <code>FATOR_DESCONTO = 0.5</code>.',
@@ -742,27 +794,28 @@ valorMulta = calculadoraMulta.calcular(usuario.getTipo().name(), dias);</pre>
     '<strong>Teste:</strong> <code>MultaStrategyTest</code> (contexto, rotas M1–M4 e devoluções reais).'
   ],
   render() { return slide(this, `
-    <div style="text-align:center"><span class="badge" style="background:#0f172a;color:#fff;border:0;font-size:19px;padding:8px 22px">5 dias de atraso</span></div>
+    <div style="text-align:center"><span class="badge" style="background:#0f172a;color:#fff;border:0;font-size:21px;padding:8px 22px">5 dias de atraso</span></div>
     <div class="cols c2" style="text-align:center">
-      <div class="card" style="border:2px solid var(--a);background:#eff6ff">
+      <div class="card" style="border:2.5px solid var(--a-n);background:#eff6ff;box-shadow:0 0 21px rgba(37,99,235,.65),0 0 7px rgba(59,130,246,.80),inset 0 0 7px rgba(59,130,246,.22)">
         <div style="font-weight:700;color:var(--a)">Ana · ESTUDANTE</div><div>${ic('MultaEstudanteStrategy')}</div>
-        <div style="margin-top:6px;color:var(--mu)">5 × R$ 2,00</div><div class="big" style="font-size:52px">R$ 10,00</div></div>
-      <div class="card" style="border:2px solid var(--p);background:#f5f3ff">
+        <div style="margin-top:6px;color:var(--mu)">5 × R$ 2,00</div><div class="big" style="font-size:54px">R$ 10,00</div></div>
+      <div class="card" style="border:2.5px solid var(--p-n);background:#f5f3ff;box-shadow:0 0 21px rgba(124,58,237,.65),0 0 7px rgba(167,139,250,.80),inset 0 0 7px rgba(167,139,250,.22)">
         <div style="font-weight:700;color:var(--p)">Carlos · PROFESSOR</div><div>${ic('MultaProfessorStrategy')}</div>
-        <div style="margin-top:6px;color:var(--mu)">5 × R$ 1,00</div><div class="big" style="font-size:52px;color:var(--p)">R$ 5,00</div></div>
+        <div style="margin-top:6px;color:var(--mu)">5 × R$ 1,00</div><div class="big" style="font-size:54px;color:var(--p)">R$ 5,00</div></div>
     </div>
     <div class="cols c2">
       ${co('la', 'Sem o padrão', 'Um ' + ic('if/else') + ' por tipo dentro do service, que cresce a cada regra nova.')}
-      ${co('ve', 'Open-Closed', 'Tipo novo = <b>uma classe nova</b> com ' + ic('@Component("NOVO")') + '. Contexto, service e controllers não mudam.')}
+      ${co('ve', 'Open-Closed', 'Tipo novo = <b>uma classe nova</b> com ' + ic('@Component("NOVO")') + ' <span class="leg-t">(aberto p/ expandir, fechado p/ mexer no que já funciona)</span>.')}
     </div>`); }
 },
 {
   id: 13, curto: 'Os 4 padrões no mesmo fluxo', presenter: 'Haru', tempo: 30,
   sec: '2. Padrões GoF — Integração', titulo: 'Os quatro padrões no mesmo fluxo', rodape: 'Um empréstimo, quatro padrões',
   roteiro: [
-    '<strong>Fala:</strong> “Os padrões não estão soltos: <strong>um único empréstimo passa pelos quatro</strong>.” Percorra o diagrama de cima para baixo.',
-    '<strong>Tabela:</strong> cada requisito da Opção B, onde está e como provamos.',
-    '<strong>Transição:</strong> “A Larissa vai mostrar isso rodando.”'
+    '<strong>🎯 Objetivo (dica de nota máxima da Aula 16):</strong> conectar todos os 4 padrões provando que não são exemplos isolados — <strong>um único empréstimo aciona os 4</strong>.',
+    '<strong>🗣️ Percorra o fluxo de cima para baixo:</strong><br>1. O livro “Clean Code” está organizado na árvore de gêneros → <strong>Composite</strong>.<br>2. No <code>POST /emprestimos</code> do Carlos, a <strong>Factory</strong> cria <code>AssinaturaProfessor</code> lendo prazo/limite do <strong>Singleton</strong> → libera 28 dias e baixa o estoque.<br>3. Na devolução com 5 dias de atraso, a <strong>Strategy</strong> lê a diária (R$ 2,00) do mesmo <strong>Singleton</strong>, aplica 50% e cobra R$ 5,00.',
+    '<strong>👉 Aponte a tabela à direita:</strong> cada requisito da Opção B com sua prova objetiva.',
+    '<strong>🔗 Transição:</strong> “Agora a Larissa vai mostrar tudo isso funcionando de verdade.”'
   ],
   sabatina: [
     '<strong>Como se conectam?</strong> O Composite organiza o acervo; no empréstimo, a Factory cria a assinatura lendo o Singleton; na devolução, a Strategy calcula a multa lendo a diária do Singleton.',
@@ -773,7 +826,7 @@ valorMulta = calculadoraMulta.calcular(usuario.getTipo().name(), dias);</pre>
   ],
   render() { return slide(this, `
     <div class="cols c-7-5">
-<pre class="fluxo" style="font-size:16px">Livro “Clean Code” no gênero Tecnologia ──────────► <span class="tag t-co">COMPOSITE</span>
+<pre class="fluxo" style="font-size:17px">Livro “Clean Code” no gênero Tecnologia ──────────► <span class="tag t-co">COMPOSITE</span>
 
 POST /emprestimos  (Carlos, PROFESSOR)
   ├─ assinaturaFactory.criar(PROFESSOR) ──────────► <span class="tag t-fa">FACTORY</span>
@@ -792,19 +845,13 @@ PATCH /emprestimos/2/devolucao  (5 dias de atraso)
     </div>`); }
 },
 {
-  id: 14, curto: 'Demonstração ao vivo', presenter: 'Larissa', tempo: 140,
-  sec: '3. Demonstração', titulo: 'Sistema rodando ao vivo', rodape: 'Insomnia → pasta “0 - AV2 Demonstracao” · servidor em localhost:8081',
+  id: 14, curto: 'Roteiro da demonstração', presenter: 'Larissa', tempo: 25,
+  sec: '3. Demonstração', titulo: 'Roteiro da demonstração (D1 a D10)', rodape: 'Sequência executada com o servidor rodando em localhost:8081 (Swagger UI / Insomnia)',
   roteiro: [
-    '<strong>Antes da aula:</strong> <code>.\\mvnw.cmd spring-boot:run</code> e, no Insomnia, pasta <code>0 - AV2 Demonstracao</code>, rodar <strong>P1 a P7</strong>. Se o servidor reiniciar, rodar P1–P7 de novo (banco em memória).',
-    '<strong>Na TV:</strong> mostre o Insomnia (ou Swagger) — dá para alternar a janela da TV para o Insomnia e voltar depois.',
-    '<strong>D1</strong> <code>GET /generos/arvore</code> — “Composite: Literatura › Ficção › Fantasia, com <code>folha</code>.”',
-    '<strong>D2</strong> <code>GET /debug/instancias</code> — “Singleton: hashes iguais, <code>mesmaInstancia: true</code>.”',
-    '<strong>D3</strong> <code>GET /assinaturas</code> — “Factory: estudante 14/3, professor 28/5.”',
-    '<strong>D4 / D5</strong> — Ana em 01/11 → <strong>15/11</strong>; Carlos em 01/10 → <strong>29/10</strong>. Se perguntarem: o <code>diasAtraso</code> do empréstimo ativo é contado até hoje; a multa só é gravada na devolução.',
-    '<strong>D6</strong> <code>GET /livros/1</code> — estoque <strong>5 → 3</strong>.',
-    '<strong>D7 / D8</strong> — Ana 5 dias → <strong>R$ 10,00</strong>; Carlos 5 dias → <strong>R$ 5,00</strong>. “Mesma entrada, multas diferentes: Strategy.”',
-    '<strong>D9</strong> devolver de novo → <strong>409</strong> com mensagem · <strong>D10</strong> estoque volta para <strong>5</strong>.',
-    '<strong>Tempo apertado?</strong> Só D1, D2, D3, D7 e D8 (~1 min). Alternativa: Swagger → Try it out.'
+    '<strong>🎯 Objetivo (25 s):</strong> apresentar rapidamente o mapa dos 10 passos (D1 a D10) que o vídeo a seguir vai mostrar rodando no sistema real.',
+    '<strong>🗣️ Fala rápida:</strong> “Para demonstrar o sistema sem risco de travamento na troca de janelas, gravamos o fluxo completo rodando de verdade no Swagger UI (porta 8081). Vamos ver em sequência: <strong>D1</strong> Composite, <strong>D2</strong> Singleton, <strong>D3–D5</strong> Factory, <strong>D6</strong> baixa de estoque, <strong>D7–D8</strong> Strategy, <strong>D9</strong> tratamento de erro 409 e <strong>D10</strong> reposição de estoque.”',
+    '<strong>👉 Avance logo para o slide 15</strong> para soltar o vídeo em tela ampla (2:10).',
+    '<strong>🛟 Para a sabatina:</strong> se o professor pedir para testar alguma rota ao vivo depois, o servidor + pasta <code>0 - AV2 Demonstracao</code> no Insomnia ficam prontos.'
   ],
   sabatina: [
     '<strong>E se o servidor cair?</strong> Subir de novo e rodar P1–P7 (H2 em memória); reserva: vídeo de backup (opcional na Aula 16).',
@@ -817,7 +864,7 @@ PATCH /emprestimos/2/devolucao  (5 dias de atraso)
   ],
   render() { return slide(this, `
     <div class="cols c-7-5">
-      <table class="t" style="font-size:14px">
+      <table class="t" style="font-size:15px">
         <tr><th>#</th><th>Requisição</th><th>Resultado</th><th>Padrão</th></tr>
         ${[
           ['D1', 'GET /generos/arvore', 'Literatura › Ficção › Fantasia', 'Composite', 't-co'],
@@ -833,19 +880,53 @@ PATCH /emprestimos/2/devolucao  (5 dias de atraso)
         ].map(([n, r, o, p, c]) => `<tr><td><b style="color:var(--p)">${n}</b></td><td>${ic(r)}</td><td>${o}</td><td><span class="tag ${c}">${p}</span></td></tr>`).join('')}
       </table>
       <div class="stack">
-        ${co('az', 'Insomnia', 'Pasta <b>“0 - AV2 Demonstracao”</b><br>P1–P7 preparo (antes da aula)<br>D1–D10 ao vivo')}
+        ${co('az', 'Demonstração no vídeo (a seguir)', 'Fluxo real gravado no <b>Swagger UI</b> (porta 8081) percorrendo <b>D1 a D10</b> em ritmo calmo para leitura.')}
         ${co('vm', 'Erro com mensagem (D9)', ic('409 {"erro":"regra_de_negocio", "mensagem":"Emprestimo ja foi devolvido"}'))}
-        ${co('pu', 'Alternativa', 'Swagger: ' + ic('localhost:8081/swagger-ui.html') + ' → Try it out')}
+        ${co('pu', 'Insomnia (reserva / sabatina)', 'Pasta <b>“0 - AV2 Demonstracao”</b> (P1–P7 preparo · D1–D10)')}
       </div>
     </div>`); }
 },
 {
-  id: 15, curto: 'Fechamento', presenter: 'Larissa', tempo: 30,
+  id: 15, curto: 'Vídeo da demonstração', presenter: 'Larissa', tempo: 130, video: true,
+  sec: '3. Demonstração', titulo: 'Sistema rodando: fluxo completo D1–D10 no Swagger UI', rodape: 'Gravado com o sistema rodando de verdade (Swagger UI · porta 8081) · 2:10',
+  roteiro: [
+    '<strong>🎬 Controle:</strong> o vídeo (2:10, ritmo mais calmo e tela ampliada) inicia sozinho no notebook e na TV. Pausar, voltar ou mudar velocidade <strong>neste painel</strong> sincroniza a TV automaticamente.',
+    '<strong>🗣️ Narração guiada — Bloco 1 (D1–D3):</strong><br>• <strong>D1:</strong> “<code>GET /generos/arvore</code> devolve a árvore com <code>folha</code> — prova do <strong>Composite</strong>.”<br>• <strong>D2:</strong> “<code>GET /debug/instancias</code> mostra hashes iguais e <code>mesmaInstancia: true</code> — <strong>Singleton</strong>.”<br>• <strong>D3:</strong> “<code>GET /assinaturas</code> exibe as classes criadas pela <strong>Factory</strong>: 14/3 e 28/5.”',
+    '<strong>🗣️ Narração guiada — Bloco 2 (D4–D6):</strong><br>• <strong>D4/D5:</strong> “Ana (estudante) retira em 01/11 e ganha prazo até 15/11; Carlos (professor) retira em 01/10 e ganha até 29/10 — 14 vs 28 dias pela <strong>Factory</strong>.”<br>• <strong>D6:</strong> “Consultando o livro 1, o estoque caiu automaticamente de <strong>5 para 3</strong>.”',
+    '<strong>🗣️ Narração guiada — Bloco 3 (D7–D10):</strong><br>• <strong>D7/D8:</strong> “Os dois devolvem com 5 dias de atraso: Ana paga <strong>R$ 10,00</strong> e Carlos paga <strong>R$ 5,00</strong> — <strong>Strategy</strong> em ação.”<br>• <strong>D9:</strong> “Tentar devolver de novo retorna <strong>409</strong> com JSON padronizado.”<br>• <strong>D10:</strong> “Estoque volta para <strong>5</strong>. Um empréstimo, quatro padrões!”'
+  ],
+  sabatina: [
+    '<strong>O vídeo é do sistema real?</strong> Sim: gravado executando as rotas no Swagger UI com o servidor rodando; os valores são as respostas reais da API.',
+    '<strong>Por que o diasAtraso aparece no empréstimo ativo?</strong> É contado até hoje; a multa só é gravada na devolução.',
+    '<strong>O que é o Swagger UI?</strong> Documentação gerada pelo springdoc-openapi a partir dos controllers (Aula 12); permite executar as rotas pelo navegador.'
+  ],
+  tecnico: [
+    '<strong>Arquivo:</strong> <code>video/BiblioTech-Demonstracao.mp4</code> (1280×720, 2:10, ritmo reduzido, sem áudio). Capa: <code>video/BiblioTech-Demonstracao-capa.jpg</code>.',
+    '<strong>Sequência:</strong> mesma da pasta <code>0 - AV2 Demonstracao</code> do Insomnia (P1–P7 preparo + D1–D10).',
+    '<strong>Se o vídeo não abrir:</strong> mantenha a pasta <code>video/</code> ao lado do <code>bibliotech.html</code>.'
+  ],
+  render() {
+    const badgeTempo = MODO_RENDER === 'tv' ? '' : `<span class="tempo">~${fmt(this.tempo)}</span>`;
+    const midia = MODO_RENDER === 'miniatura'
+      ? '<img src="video/BiblioTech-Demonstracao-capa.jpg" alt="Vídeo da demonstração">'
+      : '<video id="video-demo" src="video/BiblioTech-Demonstracao.mp4" poster="video/BiblioTech-Demonstracao-capa.jpg" muted playsinline preload="auto"' + (MODO_RENDER === 'notebook' ? ' controls' : '') + '></video>';
+    return `<div class="sl-video">
+      <div class="sl-video-top">
+        <div class="sl-video-tit"><span class="sec">${this.sec}</span><h2>${this.titulo}</h2></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="quem">${this.presenter}</span>${badgeTempo}<span class="num">${String(this.id).padStart(2, '0')}/${SLIDES.length}</span></div>
+      </div>
+      <div class="video-box">${midia}</div>
+    </div>`;
+  }
+},
+{
+  id: 16, curto: 'Fechamento', presenter: 'Larissa', tempo: 30,
   sec: '4. Fechamento', titulo: 'Lições aprendidas e próximos passos', rodape: 'BiblioTech — 4 padrões GoF aplicados num sistema funcional',
   roteiro: [
-    '<strong>Lições:</strong> “No Spring, Singleton é escopo do bean; Factory cria e Strategy se comporta; o <code>Map</code> injetado elimina <code>if</code>; Composite com 1 SELECT evita N+1; erros centralizados deixam a API explicativa.”',
-    '<strong>Próximos passos:</strong> Flyway (Aula 13), Spring Security e JWT (Aulas 14–15), frontend React (Aulas 17–20).',
-    '<strong>Entregáveis:</strong> repositório Git, README, Swagger, documentação passo a passo e 11 testes.'
+    '<strong>🎯 Objetivo (30 s):</strong> fechar mostrando maturidade arquitetural (o que aprenderam e como o projeto evolui nas próximas aulas).',
+    '<strong>🗣️ Lições aprendidas (esquerda):</strong> “Os 5 maiores aprendizados foram: no Spring, Singleton é escopo do bean; Factory decide o que criar enquanto Strategy decide como calcular; o <code>Map</code> injetado elimina <code>if/switch</code>; Composite com 1 SELECT evita N+1; e o <code>@RestControllerAdvice</code> deixa toda falha clara.”',
+    '<strong>🚀 Próximos passos (direita):</strong> “Na sequência da disciplina, o BiblioTech já está estruturado para receber Flyway (Aula 13), autenticação com Spring Security + JWT (Aulas 14–15), frontend React (Aulas 17–20) e versionamento <code>/api/v1</code>.”',
+    '<strong>📦 Entregáveis:</strong> destaque o card verde — código no Git, README, Swagger, documentação completa, coleção Insomnia e 11 testes passando.'
   ],
   sabatina: [
     '<strong>Por que não tem login?</strong> A AV2 exige 4 padrões, fluxo ponta a ponta, banco e MVC; Security/JWT é o próximo passo (Aulas 14–15).',
@@ -857,13 +938,13 @@ PATCH /emprestimos/2/devolucao  (5 dias de atraso)
   ],
   render() { return slide(this, `
     <div class="cols c2">
-      <div class="card"><h4>Lições aprendidas</h4><ul style="font-size:16px">
+      <div class="card"><h4>Lições aprendidas</h4><ul style="font-size:18px">
         <li>No Spring, <b>Singleton é escopo do bean</b>, não ${ic('getInstance()')}</li>
         <li><b>Factory cria, Strategy se comporta</b>: os dois no mesmo empréstimo</li>
         <li>${ic('Map&lt;String, Strategy&gt;')} injetado elimina ${ic('if/switch')} (Open-Closed)</li>
         <li>Composite + <b>1 SELECT</b> + recursão evita N+1</li>
         <li>Erros centralizados (${ic('@RestControllerAdvice')}) explicam o problema</li></ul></div>
-      <div class="card"><h4>Próximos passos</h4><ul style="font-size:16px">
+      <div class="card"><h4>Próximos passos</h4><ul style="font-size:18px">
         <li>Flyway: banco versionado (Aula 13)</li>
         <li>Spring Security + JWT: login e rotas protegidas (Aulas 14–15)</li>
         <li>Frontend React consumindo a API (Aulas 17–20)</li>
@@ -872,28 +953,29 @@ PATCH /emprestimos/2/devolucao  (5 dias de atraso)
     ${co('ve', 'Entregáveis', 'Repositório Git · ' + ic('README.md') + ' · Swagger · documentação passo a passo com a aula de referência de cada etapa · coleção Insomnia · 11 testes automatizados')}`); }
 },
 {
-  id: 16, curto: 'Obrigado — perguntas', presenter: 'Larissa', tempo: 10,
+  id: 17, curto: 'Obrigado — perguntas', presenter: 'Larissa', tempo: 10,
   roteiro: [
-    '<strong>Fala:</strong> “Obrigado! Estamos à disposição para as perguntas.”',
-    '<strong>Sabatina (4 min):</strong> o professor pode perguntar a <strong>qualquer membro</strong> sobre <strong>qualquer padrão</strong>. Aperte <code>G</code>, vá ao slide do padrão perguntado e abra a aba <strong>❓ Sabatina</strong> (tecla <code>2</code>) — a TV mostra o slide junto.',
-    '<strong>Como responder:</strong> problema → solução → onde está no código; se não souber, diga como verificaria no projeto.'
+    '<strong>🗣️ Encerramento (10 s):</strong> “Muito obrigado pela atenção, professor! Ficamos à disposição para a sabatina e qualquer pergunta sobre o código.”',
+    '<strong>🧠 Modo Sabatina (4 min):</strong> o professor pode direcionar qualquer pergunta para qualquer integrante. Aperte <code>G</code> para abrir a grade, clique no slide do padrão perguntado (a TV muda junto!) e aperte <code>2</code> para abrir a aba <strong>❓ Sabatina</strong> com as respostas prontas.',
+    '<strong>💡 Fórmula para responder bem:</strong> diga <strong>(1) qual problema resolve</strong> → <strong>(2) como implementamos</strong> → <strong>(3) em qual pacote/classe está</strong>. Se não lembrar um detalhe exato, diga honestamente onde consultaria no código.'
   ],
   sabatina: [
     '<strong>Singleton:</strong> por que não <code>static final</code>? · thread-safe? · como provam? → slides 5 e 6.',
     '<strong>Factory:</strong> como adicionar FUNCIONARIO? · Factory × Strategy? · por que não é tabela? → slides 7 e 8.',
     '<strong>Composite:</strong> loop infinito? · por que 1 SELECT? → slides 9 e 10.',
     '<strong>Strategy:</strong> como o Spring monta o Map? · tipo sem estratégia? → slides 11 e 12.',
-    '<strong>Projeto:</strong> DTO × entidade, erros, estoque, BigDecimal, H2, testes, /debug, login → slides 3, 4 e 15.'
+    '<strong>Projeto:</strong> DTO × entidade, erros, estoque, BigDecimal, H2, testes, /debug, login → slides 3, 4 e 16.'
   ],
   tecnico: [
     '<strong>Comandos:</strong> <code>.\\mvnw.cmd spring-boot:run</code> · <code>.\\mvnw.cmd clean test</code> · Swagger <code>localhost:8081/swagger-ui.html</code> · H2 <code>localhost:8081/h2-console</code>.'
   ],
   render: () => `<div class="capa">
+    <div class="capa-logos"><img src="${LOGO_FATEC}" alt="Fatec Jales · Centro Paula Souza"></div>
     <h1>Obrigado!</h1>
-    <p style="font-size:34px;color:#fff;margin-top:14px">Perguntas?</p>
-    <div style="margin-top:30px">${['Erickson', 'Felipe', 'Haru', 'Larissa'].map(n => `<span class="badge" style="font-size:19px">${n}</span>`).join('')}</div>
-    <div style="margin-top:40px;display:flex;gap:14px;justify-content:center">
-      ${[['Swagger', 'localhost:8081/swagger-ui.html'], ['Documentação', 'README.md · docs/'], ['Padrões', 'Singleton · Factory · Composite · Strategy']].map(([a, b]) => `<div style="background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:12px 18px"><div style="font-size:13px;color:#ddd6fe;text-transform:uppercase;font-weight:700">${a}</div><div style="font-size:17px">${b}</div></div>`).join('')}
+    <p style="font-size:34px;color:#fff;margin-top:10px">Perguntas?</p>
+    <div style="margin-top:22px">${['Erickson', 'Felipe', 'Haru', 'Larissa'].map(n => `<span class="badge" style="font-size:20px">${n}</span>`).join('')}</div>
+    <div style="margin-top:30px;display:flex;gap:14px;justify-content:center">
+      ${[['Swagger', 'localhost:8081/swagger-ui.html'], ['Documentação', 'README.md · docs/'], ['Padrões', 'Singleton · Factory · Composite · Strategy']].map(([a, b]) => `<div style="background:#ffffff1a;border:1px solid #ffffff40;border-radius:12px;padding:11px 17px"><div style="font-size:15px;color:#ddd6fe;text-transform:uppercase;font-weight:700">${a}</div><div style="font-size:18px">${b}</div></div>`).join('')}
     </div>
   </div>`
 }
@@ -937,6 +1019,7 @@ function enviar(tipo) {
 function receber(m) {
   if (!m || !m.bibliotech) return;
   if (m.tipo === 'SLIDE' && m.slide !== atual) irPara(m.slide, false);
+  else if (m.tipo === 'VIDEO' && EH_TV) aplicarVideo(m);
   else if (m.tipo === 'TV_PRONTA' && !EH_TV) { statusTV(true); enviar('SLIDE'); }
   else if (m.tipo === 'TV_FECHOU' && !EH_TV) statusTV(false);
 }
@@ -949,7 +1032,7 @@ window.addEventListener('storage', e => {
 function statusTV(on) {
   tvConectada = on;
   const s = document.getElementById('status-tv');
-  s.textContent = on ? '📺 TV: conectada' : '📺 TV: desconectada';
+  s.textContent = on ? '📺 TV: on' : '📺 TV: off';
   s.classList.toggle('on', on);
 }
 
@@ -962,6 +1045,35 @@ function abrirTV() {
   aviso('Tela da TV aberta: arraste-a para a TV (ou transmita) e aperte F nela.');
   setTimeout(() => enviar('SLIDE'), 400);
   setTimeout(() => enviar('SLIDE'), 1200);
+}
+
+// ---------- Vídeo: começa sozinho e a TV segue os controles do notebook ----------
+let tVideoSync = null;
+function iniciarVideo() {
+  const v = document.getElementById('video-demo');
+  if (!v) return;
+  v.currentTime = 0;
+  const tocar = () => v.play().catch(() => {});
+  if (v.readyState >= 2) tocar(); else v.addEventListener('canplay', tocar, { once: true });
+  if (!EH_TV) {
+    // Notebook manda play/pausa/posição/velocidade para a TV
+    const mandar = () => {
+      const msg = { tipo: 'VIDEO', bibliotech: true, tocando: !v.paused, t: v.currentTime, rate: v.playbackRate };
+      if (canal) canal.postMessage(msg);
+      if (janelaTV && !janelaTV.closed) { try { janelaTV.postMessage(msg, '*'); } catch (e) {} }
+    };
+    ['play', 'pause', 'seeked', 'ratechange'].forEach(ev => v.addEventListener(ev, mandar));
+    clearInterval(tVideoSync);
+    tVideoSync = setInterval(() => { if (document.getElementById('video-demo') === v) mandar(); else clearInterval(tVideoSync); }, 3000);
+  }
+}
+function aplicarVideo(m) {
+  const v = document.getElementById('video-demo');
+  if (!v) return;
+  if (m.rate && v.playbackRate !== m.rate) v.playbackRate = m.rate;
+  if (Math.abs(v.currentTime - m.t) > 0.8) v.currentTime = m.t;   // corrige se a TV se afastou do notebook
+  if (m.tocando && v.paused) v.play().catch(() => {});
+  if (!m.tocando && !v.paused) v.pause();
 }
 
 // =====================================================================
@@ -992,15 +1104,21 @@ function irPara(i, avisarOutraTela = true) {
   const s = SLIDES[atual];
 
   if (EH_TV) {
+    MODO_RENDER = 'tv';
     document.getElementById('cv-tv').innerHTML = `<div class="anima">${s.render()}</div>`;
+    iniciarVideo();
     ajustarTudo();
     return;
   }
 
+  MODO_RENDER = 'notebook';
   document.getElementById('cv-atual').innerHTML = `<div class="anima">${s.render()}</div>`;
+  iniciarVideo();
 
   const prox = SLIDES[atual + 1];
+  MODO_RENDER = 'miniatura';
   document.getElementById('cv-prox').innerHTML = prox ? prox.render() : '';
+  MODO_RENDER = 'notebook';
   document.getElementById('prox-fim').style.display = prox ? 'none' : 'flex';
   document.getElementById('prox-tit').textContent = prox ? `${prox.id}. ${prox.curto} (${prox.presenter})` : 'fim';
 
@@ -1093,11 +1211,13 @@ function montarBarra() {
 }
 function abrirGrade() {
   document.getElementById('grade').style.display = 'block';
+  MODO_RENDER = 'miniatura';
   document.getElementById('grade-lista').innerHTML = SLIDES.map((s, k) => `
     <div class="item ${k === atual ? 'atual' : ''}" onclick="fecharGrade();irPara(${k})">
       <div class="thumb"><div style="transform:scale(.2125)">${s.render()}</div></div>
       <div class="leg"><span>${s.id}. ${s.curto}</span><span class="tag" style="background:${PESSOAS[s.presenter].cor}">${s.presenter} · ${fmt(s.tempo)}</span></div>
     </div>`).join('');
+  MODO_RENDER = 'notebook';
   // Ajusta a escala das miniaturas à largura real
   document.querySelectorAll('#grade .thumb').forEach(t => t.firstElementChild.style.transform = `scale(${t.clientWidth / 1280})`);
 }

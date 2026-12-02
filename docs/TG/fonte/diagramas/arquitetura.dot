@@ -1,0 +1,45 @@
+digraph arquitetura {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=14, nodesep=0.25, ranksep=0.35, bgcolor="white", compound=true];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=14, fillcolor="#f2f2f2", color="#404040", penwidth=1.1];
+  edge  [fontname="Liberation Sans", fontsize=12, color="#404040", arrowsize=0.8];
+
+  cliente [label="Cliente HTTP (Swagger UI, Insomnia, navegador)", style="filled", fillcolor="#ffffff", width=6];
+
+  subgraph cluster_app {
+    label="Aplicação Spring Boot 4.1.2 — pacote br.com.biblioteca — porta 8081";
+    labeljust=l; style="rounded"; color="#606060";
+
+    subgraph cluster_web {
+      label="Camada de apresentação (API REST)"; labeljust=l; style="dashed"; color="#909090";
+      controller [label="controller/\nStatus · Genero · Usuario · Livro\nEmprestimo · Assinatura · Multa · Debug", fillcolor="#e6eef7"];
+      dto        [label="dto/\nrecords de entrada e saída\n(@Valid, @Schema)", fillcolor="#ffffff"];
+      exception  [label="exception/\nApiErrorHandler\n(@RestControllerAdvice)", fillcolor="#fbe9e7"];
+    }
+
+    subgraph cluster_neg {
+      label="Camada de negócio"; labeljust=l; style="dashed"; color="#909090";
+      service [label="service/\nGeneroService · UsuarioService\nLivroService · EmprestimoService", fillcolor="#e8f3e8"];
+      factory  [label="factory/\nAssinaturaFactory\n«Factory»", fillcolor="#fff2cc"];
+      strategy [label="strategy/\nCalculadoraMulta + estratégias\n«Strategy»", fillcolor="#fff2cc"];
+      config   [label="config/\nConfiguracoesBiblioteca\n«Singleton»", fillcolor="#fff2cc"];
+    }
+
+    subgraph cluster_dados {
+      label="Camada de persistência"; labeljust=l; style="dashed"; color="#909090";
+      repository [label="repository/\nInterfaces Spring Data JPA", fillcolor="#efe8f7"];
+      model      [label="model/\nUsuario · Livro · Emprestimo\nGenero «Composite»", fillcolor="#efe8f7"];
+    }
+  }
+
+  h2 [label="H2 em memória\njdbc:h2:mem:bibliotech", shape=cylinder, style="filled", fillcolor="#ffffff"];
+
+  cliente -> controller [label=" HTTP + JSON"];
+  controller -> dto [style=dotted, arrowhead=none];
+  controller -> exception [style=dotted, label=" exceções"];
+  controller -> service;
+  service -> factory; service -> strategy; service -> config;
+  factory -> config [style=dashed]; strategy -> config [style=dashed];
+  service -> repository;
+  repository -> model [style=dotted, arrowhead=none];
+  repository -> h2 [label=" JPA / Hibernate"];
+}

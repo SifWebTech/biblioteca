@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nome": "Literatura",
+    "descricao": "Raiz",
+    "folha": false,
+    "subgeneros": [
+      {
+        "id": 2,
+        "nome": "Ficção",
+        "descricao": "Subgênero de Literatura",
+        "folha": false,
+        "subgeneros": [
+          {
+            "id": 3,
+            "nome": "Fantasia",
+            "descricao": "Subgênero de Ficção",
+            "folha": true,
+            "subgeneros": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "nome": "Tecnologia",
+    "descricao": "Raiz",
+    "folha": true,
+    "subgeneros": []
+  }
+]

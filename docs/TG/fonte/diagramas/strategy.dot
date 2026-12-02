@@ -1,0 +1,16 @@
+digraph strategy {
+  graph [fontname="Liberation Sans", bgcolor="white", nodesep=0.5, ranksep=0.6];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+  edge  [fontname="Liberation Sans", fontsize=11, color="#404040", arrowsize=0.8];
+  rankdir=TB;
+  ctx [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#fff2cc"><i>«@Component» contexto</i><br/><b>CalculadoraMulta</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- estrategias: Map&lt;String, MultaStrategy&gt;</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ estrategiaPara(tipo: String): MultaStrategy<br/>+ calcular(tipo: String, diasAtraso: long): BigDecimal</td></tr></table>>];
+  itf [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><i>«interface»</i><br/><b>MultaStrategy</b></td></tr><tr><td align="left" balign="left" border="1" sides="t"> </td></tr><tr><td align="left" balign="left" border="1" sides="t">+ calcular(diasAtraso: long): BigDecimal</td></tr></table>>];
+  e1 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><i>«@Component("ESTUDANTE")»</i><br/><b>MultaEstudanteStrategy</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- configuracoes: ConfiguracoesBiblioteca</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ calcular(diasAtraso): BigDecimal<br/>  = dias × R$ 2,00</td></tr></table>>];
+  e2 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><i>«@Component("PROFESSOR")»</i><br/><b>MultaProfessorStrategy</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- FATOR_DESCONTO: BigDecimal = 0.5<br/>- configuracoes: ConfiguracoesBiblioteca</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ calcular(diasAtraso): BigDecimal<br/>  = dias × R$ 1,00</td></tr></table>>];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#404040"];
+  c1 [label="EmprestimoService.devolver()"]; c2 [label="MultaController\nGET /multas/simular"];
+  c1 -> ctx [style=dashed, arrowhead=vee, label=" calcular(tipo, dias)"]; c2 -> ctx [style=dashed, arrowhead=vee];
+  ctx -> itf [arrowtail=odiamond, dir=both, arrowhead=vee, label=" 1..*"];
+  e1 -> itf [style=dashed, arrowhead=empty]; e2 -> itf [style=dashed, arrowhead=empty];
+  {rank=same; c1; c2;} {rank=same; e1; e2;}
+}

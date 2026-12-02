@@ -1,0 +1,16 @@
+[
+  {
+    "tipo": "ESTUDANTE",
+    "descricao": "Assinatura Estudante: prazo e limite padrao",
+    "classeCriada": "AssinaturaEstudante",
+    "prazoDias": 14,
+    "limiteEmprestimosAtivos": 3
+  },
+  {
+    "tipo": "PROFESSOR",
+    "descricao": "Assinatura Professor: prazo em dobro e +2 livros",
+    "classeCriada": "AssinaturaProfessor",
+    "prazoDias": 28,
+    "limiteEmprestimosAtivos": 5
+  }
+]

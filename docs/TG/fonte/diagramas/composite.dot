@@ -1,0 +1,13 @@
+digraph composite {
+  graph [fontname="Liberation Sans", bgcolor="white", nodesep=0.5, ranksep=0.6];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+  edge  [fontname="Liberation Sans", fontsize=11, color="#404040", arrowsize=0.8];
+  rankdir=LR;
+  gen [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#fff2cc"><i>«@Entity» tabela generos</i><br/><b>Genero</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- id: Long<br/>- nome: String<br/>- descricao: String<br/>- generoPai: Genero «@ManyToOne»<br/>- subgeneros: List&lt;Genero&gt; «@OneToMany»</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ adicionarSubgenero(filho: Genero): void<br/>+ ehFolha(): boolean</td></tr></table>>];
+  dto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><i>«record»</i><br/><b>GeneroArvoreDTO</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">id: Long<br/>nome: String<br/>descricao: String<br/>folha: boolean<br/>subgeneros: List&lt;GeneroArvoreDTO&gt;</td></tr><tr><td align="left" balign="left" border="1" sides="t"></td></tr></table>>];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#404040"];
+  svc [label="GeneroService\n+ arvore(): List<GeneroArvoreDTO>\n- montarArvore(g, todos) «recursivo»"];
+  gen:e -> gen:e [dir=both, arrowtail=odiamond, arrowhead=none, label="0..1 pai — 0..* subgêneros"];
+  dto:e -> dto:e [dir=both, arrowtail=diamond, arrowhead=none, label="0..* subgeneros"];
+  svc -> gen [style=dashed, arrowhead=vee, label=" 1 SELECT (findAll)"]; svc -> dto [style=dashed, arrowhead=vee, label=" monta"];
+}

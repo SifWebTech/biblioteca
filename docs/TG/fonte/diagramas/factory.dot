@@ -1,0 +1,17 @@
+digraph factory {
+  graph [fontname="Liberation Sans", bgcolor="white", nodesep=0.5, ranksep=0.6];
+  node  [shape=plaintext, fontname="Liberation Sans", fontsize=12];
+  edge  [fontname="Liberation Sans", fontsize=11, color="#404040", arrowsize=0.8];
+  rankdir=TB;
+  fab [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#fff2cc"><i>«@Component»</i><br/><b>AssinaturaFactory</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- configuracoes: ConfiguracoesBiblioteca</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ criar(tipo: TipoUsuario): Assinatura<br/>+ criar(tipo: String): Assinatura</td></tr></table>>];
+  ass [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><i>«abstract»</i><br/><b><i>Assinatura</i></b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- tipo: TipoUsuario<br/>- descricao: String</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ getPrazoDias(): int <i>{abstract}</i><br/>+ getLimiteEmprestimosAtivos(): int <i>{abstract}</i></td></tr></table>>];
+  est [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><b>AssinaturaEstudante</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- prazoDias: int (14)<br/>- limiteEmprestimosAtivos: int (3)</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ getPrazoDias(): int<br/>+ getLimiteEmprestimosAtivos(): int</td></tr></table>>];
+  pro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#404040"><tr><td bgcolor="#f2f2f2"><b>AssinaturaProfessor</b></td></tr><tr><td align="left" balign="left" border="1" sides="t">- prazoDias: int (14 × 2 = 28)<br/>- limiteEmprestimosAtivos: int (3 + 2 = 5)</td></tr><tr><td align="left" balign="left" border="1" sides="t">+ getPrazoDias(): int<br/>+ getLimiteEmprestimosAtivos(): int</td></tr></table>>];
+  node [shape=box, style="rounded,filled", fillcolor="#f2f2f2", color="#404040"];
+  cli1 [label="EmprestimoService"]; cli2 [label="AssinaturaController"];
+  cli1 -> fab [style=dashed, arrowhead=vee, label=" criar(usuario.getTipo())"]; cli2 -> fab [style=dashed, arrowhead=vee, label=" criar(\"PROFESSOR\")"];
+  fab -> ass [style=dashed, arrowhead=vee, label=" retorna"];
+  fab -> est [style=dashed, arrowhead=vee, label=" «create»"]; fab -> pro [style=dashed, arrowhead=vee, label=" «create»"];
+  est -> ass [arrowhead=empty]; pro -> ass [arrowhead=empty];
+  {rank=same; cli1; cli2;} {rank=same; est; pro;}
+}

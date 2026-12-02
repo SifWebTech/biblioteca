@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "usuarioId": 1,
+  "usuarioNome": "Ana Silva",
+  "usuarioTipo": "ESTUDANTE",
+  "livroId": 1,
+  "livroTitulo": "Clean Code",
+  "dataEmprestimo": "2026-11-01",
+  "dataPrevista": "2026-11-15",
+  "dataDevolucao": "2026-11-20",
+  "status": "DEVOLVIDO",
+  "diasAtraso": 5,
+  "valorMulta": 10.00
+}
