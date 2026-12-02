@@ -126,6 +126,10 @@
 \renewcommand{\arraystretch}{1.25}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\cod}[1]{\texttt{#1}}
+% Citação de várias aulas do mesmo autor no formato ABNT: (CAMPOS, 2026a, 2026b)
+\makeatletter
+\newcommand{\citeaulas}[1]{(CAMPOS,\@tempswafalse\@for\@aulakey:=#1\do{\if@tempswa,\fi\@tempswatrue\ \citeyear{\@aulakey}})}
+\makeatother
 \makeindex
 
 % ---------------------------------------------------------------------

@@ -34,7 +34,7 @@ Os testes de fluxo reproduzem a mesma sequência das requisições manuais, de m
 
 \section{Testes manuais}
 
-A coleção \cod{insomnia/BiblioTech-Insomnia.json} reúne 75 requisições em dez pastas. Nove pastas acompanham as etapas de desenvolvimento e somam 58 requisições: status (1), gêneros (6), usuários (9), livros (9), empréstimos (11), Singleton (2), Factory (8), Strategy (6) e erros centralizados (6). A décima pasta, ``0 - AV2 Demonstracao'', tem 17 requisições: sete de preparação (P1 a P7) e dez de demonstração (D1 a D10). Como o banco é em memória e os identificadores dependem da ordem de criação, cada conjunto deve ser executado em sequência, com o servidor recém-iniciado.
+A coleção \cod{insomnia/BiblioTech-Insomnia.json} reúne 75 requisições em dez pastas. Nove pastas acompanham as etapas de desenvolvimento e somam 58 requisições: status (1), gêneros (6), usuários (9), livros (9), empréstimos (11), Singleton (2), Factory (8), Strategy (6) e erros centralizados (6). A décima pasta, ``0 - AV2 Demonstracao'', tem 17 requisições: sete de preparação (P1 a P7) e dez de demonstração (D1 a D10). Como o banco é em memória e os identificadores dependem da ordem de criação, cada conjunto deve ser executado em sequência, com o servidor recém-iniciado. A organização da coleção segue os roteiros de testes manuais das Aulas 08, 10 e 11, nos quais cada requisição tem nome, corpo e status esperado definidos, e o resultado pode ser conferido no H2 Console \citeaulas{testes08,testes10,testes11}.
 
 \section{Demonstração de ponta a ponta}
 
@@ -127,7 +127,7 @@ Na mesma execução, a especificação publicada em \cod{/api-docs} foi lida e c
 
 \section{Atendimento aos requisitos da AV2}
 
-O \autoref{qua:checklist} confronta os requisitos mínimos do Mini-Projeto com as evidências produzidas.
+O \autoref{qua:checklist} confronta os requisitos mínimos do Mini-Projeto, definidos na Aula 16 \cite{aula16}, com as evidências produzidas.
 
 \begin{quadro}[htb]
 \caption{Requisitos mínimos da AV2 e evidências}\label{qua:checklist}
@@ -152,10 +152,10 @@ Os resultados mostram que cada padrão tem um efeito verificável no comportamen
 A análise da versão atual também identificou limitações, que não impedem o funcionamento exigido pela AV2, mas devem ser consideradas em uma evolução do sistema:
 
 \begin{alineas}
-  \item \textbf{dados voláteis}: o H2 em memória perde os dados ao encerrar a aplicação, e o esquema é gerado com \cod{ddl-auto=update}, sem versionamento das alterações;
+  \item \textbf{dados voláteis}: o H2 em memória perde os dados ao encerrar a aplicação, e o esquema é gerado com \cod{ddl-auto=update}, sem versionamento das alterações; a Aula 13 apresenta a migração para o Flyway justamente para resolver esse ponto \cite{aula13};
   \item \textbf{status de atraso}: o valor \cod{ATRASADO} existe no \textit{enum}, mas não é atribuído automaticamente. Para empréstimos ativos, o campo \cod{diasAtraso} da resposta é calculado em relação à data corrente, enquanto a multa só é gravada na devolução. Na execução de 2 de dezembro, por exemplo, o empréstimo registrado com data de 1º de novembro já foi retornado com \cod{diasAtraso: 17} e \cod{valorMulta: 0.00};
   \item \textbf{unicidade sob concorrência}: e-mail e ISBN são verificados no serviço com \cod{existsBy...} e também têm restrição única no banco. Em requisições simultâneas, a restrição do banco impede a duplicidade, mas a exceção de integridade resultante não é tratada pelo \cod{ApiErrorHandler} e seria devolvida como erro 500;
-  \item \textbf{segurança}: não há autenticação nem autorização, e as rotas de diagnóstico \cod{/debug} foram mantidas de forma consciente para a demonstração do Singleton; em produção devem ser removidas ou protegidas;
+  \item \textbf{segurança}: não há autenticação nem autorização, e as rotas de diagnóstico \cod{/debug} foram mantidas de forma consciente para a demonstração do Singleton, embora a Aula 12, Passo 4, recomende remover a rota após a prova da instância única \cite{aula12}; em produção devem ser removidas ou protegidas, e a proteção das rotas é o tema das Aulas 14 e 15 \citeaulas{aula14,aula15};
   \item \textbf{listagens}: as consultas de listagem devolvem todos os registros, sem paginação;
   \item \textbf{convenção de nomes na Strategy}: a ligação entre o tipo de usuário e a estratégia depende de o nome do \textit{bean} ser igual ao valor do \textit{enum}. Um tipo sem estratégia só é detectado em tempo de execução (404), o que poderia ser antecipado por uma verificação na inicialização.
 \end{alineas}

@@ -35,9 +35,36 @@ IntelliJ IDEA e Visual Studio Code & -- & Ambientes de desenvolvimento \\ \hline
 \fonte{Elaborado pelos autores (2026), com base no relatório de dependências do Maven.}
 \end{quadro}
 
+\section{Aulas da disciplina aplicadas no projeto}\label{sec:aulas}
+
+O BiblioTech foi construído aplicando, em um novo domínio, o conteúdo das aulas do Prof. James Campos, que usam o Feira Viva como caso-base. O \autoref{qua:aulas} relaciona cada aula consultada, os passos aplicados e os pontos do código em que cada conteúdo foi usado. O material das Aulas 06 e 07 não está entre os arquivos da disciplina consultados; seus temas foram identificados pela própria Aula 08, que retoma o que foi construído nelas \cite{aula08}.
+
+\begin{quadro}[p]
+\caption{Aulas da disciplina e sua aplicação no código do BiblioTech}\label{qua:aulas}
+\centering\scriptsize
+\begin{tabular}{|L{2.5cm}|L{5.9cm}|L{6.4cm}|}
+\hline
+\textbf{Aula} & \textbf{Conteúdo e passos aplicados} & \textbf{Aplicação no BiblioTech} \\ \hline
+Aulas 06 e 07 & Criação do projeto Spring Boot; primeiras entidades persistidas com JPA (Produto e Categoria) & \cod{pom.xml}, \cod{application.properties}, \cod{BibliotecaApplication}, \cod{StatusController}; entidades do pacote \cod{model} \\ \hline
+Aula 08 \cite{aula08} & Passo 1: dependência de validação; Passo 2: entidades com relacionamento 1:N bidirecional; Passo 3: DTOs (\textit{records}) com validação; Passo 4: repositórios; Passo 5: \textit{service} com regras (e-mail único, 404 e 409); Passo 6: \textit{controller}; Passo 7: \cod{@RestControllerAdvice} & Pacote \cod{dto}; \cod{UsuarioService} (e-mail único, 409); \cod{generoPai}/\cod{subgeneros} em \cod{Genero}; repositórios; \textit{controllers}; \cod{exception/ApiErrorHandler} \\ \hline
+Testes da Aula 08 \cite{testes08} & Coleção de testes manuais no Insomnia, com status esperado por requisição & \cod{insomnia/BiblioTech-Insomnia.json}, pastas Etapa 1 a Etapa 1.8 \\ \hline
+Aula 09 \cite{aula09} & Passo 1: \textit{enum} de status com \cod{@Enumerated(EnumType.STRING)}; Passos 2 e 3: DTOs e repositórios; Passo 4: regra R1 de estoque; Passo 5: baixa de estoque; R4: devolução do estoque no cancelamento; Passo 6: \textit{controllers} & \cod{TipoUsuario}, \cod{StatusEmprestimo}, \cod{Emprestimo}; \cod{EmprestimoService.criar} (RN01, baixa de estoque) e \cod{devolver} (reposição); \cod{EmprestimoController} \\ \hline
+Aula 10 \cite{aula10} & Passo 1: Singleton \cod{ConfiguracoesFeiraViva} imutável; Passo 2: prova da instância única em \cod{GET /debug/instancias}; Passo 3: hierarquia \cod{Cupom}; Passo 4: \cod{CupomFactory} com \cod{switch} e 404; Passo 5: cupom aplicado no carrinho & \cod{config/ConfiguracoesBiblioteca}, \cod{DebugController}; \cod{model/assinatura/*}; \cod{factory/AssinaturaFactory}; uso da assinatura no \cod{EmprestimoService} \\ \hline
+Testes da Aula 10 \cite{testes10} & Testes T1 a T9, incluindo a prova do Singleton e a conferência no H2 Console & Pastas Etapa 1.9 (S1, S2) e Etapa 1.10 (F1 a F8) do Insomnia \\ \hline
+Aula 11 \cite{aula11} & Passo 1: Composite na árvore de categorias (variante uniforme, \cod{ehFolha()}, um único \cod{findAll}); Passo 3: Strategy de frete com \cod{Map<String, ...>} e \cod{@Component("FIXO")}; Passo 4: estratégia ligada ao carrinho e ao pedido & \cod{model/Genero}, \cod{GeneroService.arvore}, \cod{GeneroArvoreDTO}, \cod{GET /generos/arvore}; \cod{strategy/*}; \cod{EmprestimoService.devolver}; \cod{MultaController} \\ \hline
+Testes da Aula 11 \cite{testes11} & Testes T1 a T10, incluindo a árvore com \cod{folha} e a escolha da estratégia & Pastas Etapa 1.5 e Etapa 1.11 (M1 a M6) do Insomnia \\ \hline
+Aula 12 \cite{aula12} & Passo 1: springdoc-openapi; Passo 2: \cod{@Tag}, \cod{@Operation} e \cod{@ApiResponse}; Passo 3: \cod{@Schema} nos DTOs; Passo 4: remoção do \cod{/debug}; Passo 5: README; convenção \cod{/api/v1} & \cod{config/OpenApiConfig}, anotações nos \textit{controllers} e DTOs, \cod{README.md}; \cod{/debug} mantido por decisão da equipe (\autoref{cap:resultados}); \cod{/api/v1} como trabalho futuro \\ \hline
+Aula 13 \cite{aula13} & H2 Console e \cod{DB\_CLOSE\_DELAY=-1}; substituição do \cod{ddl-auto=update} por migrações Flyway & Console do H2 e URL do banco em \cod{application.properties}; Flyway como trabalho futuro \\ \hline
+Aulas 14 e 15 \citeaulas{aula14,aula15} & Spring Security, BCrypt e autenticação com JWT & Trabalho futuro (\autoref{cap:consideracoes}) \\ \hline
+Aula 16 \cite{aula16} & Regras da AV2: Opção B (BiblioTech), requisitos mínimos, seminário de 12 + 4 minutos em quatro blocos, entrega de slides e link do repositório & Escopo e requisitos (\autoref{qua:rf} a \autoref{qua:rn}), \cod{bibliotech.html}, divisão da apresentação, este repositório \\ \hline
+Aulas 17 a 20 \citeaulas{aula17,aula18,aula19,aula20} & \textit{Frontend} em React consumindo a API: Vite, React Router, Context API, login com JWT e carrinho integrado & Trabalho futuro: cliente web do BiblioTech \\ \hline
+\end{tabular}
+\fonte{Elaborado pelos autores (2026), a partir do material das aulas e do código do projeto.}
+\end{quadro}
+
 \section{Requisitos}
 
-Os requisitos foram derivados do enunciado da Opção B da AV2, que pede a aplicação dos padrões Singleton (configuração do sistema: prazos e limites), Factory (tipos de assinatura: estudante e professor), Composite (gêneros e subgêneros literários) e Strategy (cálculo de multa por tipo de usuário) \cite{campos2026}. Os quadros a seguir apresentam os requisitos funcionais, os não funcionais e as regras de negócio implementadas.
+Os requisitos foram derivados do enunciado da Opção B da AV2, publicado na Aula 16, que pede a aplicação dos padrões Singleton (configuração do sistema: prazos e limites), Factory (tipos de assinatura: estudante e professor), Composite (gêneros e subgêneros literários) e Strategy (cálculo de multa por tipo de usuário) \cite{aula16}. Os quadros a seguir apresentam os requisitos funcionais, os não funcionais e as regras de negócio implementadas.
 
 \begin{quadro}[htb]
 \caption{Requisitos funcionais}\label{qua:rf}
@@ -107,7 +134,7 @@ A aplicação é um monólito organizado em camadas, sob o pacote base \cod{br.c
 \fonte{Elaborado pelos autores (2026).}
 \end{figure}
 
-O fluxo de uma requisição é sempre o mesmo: o \textit{controller} recebe o JSON, que é convertido em um DTO e validado com \cod{@Valid}; o \textit{service} correspondente aplica as regras de negócio dentro de um método \cod{@Transactional}; o \textit{repository} lê ou grava as entidades; e o \textit{service} devolve um DTO de resposta, que o \textit{controller} transforma em JSON. Quando uma regra é violada, o \textit{service} lança uma exceção do domínio, interceptada pelo \cod{ApiErrorHandler}, que monta a resposta de erro padronizada. O \textit{controller} nunca acessa o \textit{repository} diretamente. O \autoref{qua:pacotes} resume a responsabilidade de cada pacote.
+O fluxo de uma requisição é sempre o mesmo: o \textit{controller} recebe o JSON, que é convertido em um DTO e validado com \cod{@Valid}; o \textit{service} correspondente aplica as regras de negócio dentro de um método \cod{@Transactional}; o \textit{repository} lê ou grava as entidades; e o \textit{service} devolve um DTO de resposta, que o \textit{controller} transforma em JSON. Quando uma regra é violada, o \textit{service} lança uma exceção do domínio, interceptada pelo \cod{ApiErrorHandler}, que monta a resposta de erro padronizada. O \textit{controller} nunca acessa o \textit{repository} diretamente. Essa divisão segue os Passos 3 a 7 da Aula 08 e os Passos 2 a 6 da Aula 09 \citeaulas{aula08,aula09}, e a revisão final dos pacotes segue a Aula 12 \cite{aula12}. O \autoref{qua:pacotes} resume a responsabilidade de cada pacote.
 
 \begin{quadro}[htb]
 \caption{Pacotes da aplicação}\label{qua:pacotes}
@@ -131,7 +158,7 @@ O fluxo de uma requisição é sempre o mesmo: o \textit{controller} recebe o JS
 
 \section{Modelagem de dados}
 
-O domínio tem quatro entidades persistidas. As tabelas são criadas pelo Hibernate a partir das classes anotadas, com a propriedade \cod{spring.jpa.hibernate.ddl-auto=update}. A \autoref{fig:der} apresenta o diagrama entidade-relacionamento.
+O domínio tem quatro entidades persistidas. As tabelas são criadas pelo Hibernate a partir das classes anotadas, com a propriedade \cod{spring.jpa.hibernate.ddl-auto=update}, mesmo mecanismo usado no Feira Viva até a Aula 12; a Aula 13 apresenta sua substituição por migrações versionadas \cite{aula13}. A \autoref{fig:der} apresenta o diagrama entidade-relacionamento.
 
 \begin{figure}[htb]
 \caption{Diagrama entidade-relacionamento}\label{fig:der}
@@ -148,11 +175,11 @@ O domínio tem quatro entidades persistidas. As tabelas são criadas pelo Hibern
   \item \textbf{emprestimos}: liga um usuário a um livro, com data do empréstimo, data prevista, data de devolução, status (\cod{ATIVO}, \cod{DEVOLVIDO} ou \cod{ATRASADO}) e valor da multa em \cod{DECIMAL(10,2)}.
 \end{alineas}
 
-Os relacionamentos \cod{@ManyToOne} foram declarados com carregamento sob demanda (\cod{FetchType.LAZY}), e a conversão para DTO ocorre dentro das transações dos \textit{services}, o que evita acessar dados não carregados fora da sessão do Hibernate. As assinaturas não são persistidas: o banco guarda apenas o tipo do usuário, e a fábrica recria a assinatura quando necessário.
+Os relacionamentos \cod{@ManyToOne} foram declarados com carregamento sob demanda (\cod{FetchType.LAZY}), e a conversão para DTO ocorre dentro das transações dos \textit{services}, o que evita acessar dados não carregados fora da sessão do Hibernate. Os \textit{enums} \cod{TipoUsuario} e \cod{StatusEmprestimo} são gravados como texto, como o status do pedido na Aula 09, Passo 1 \cite{aula09}, e o par \cod{generoPai}/\cod{subgeneros} usa o relacionamento 1:N bidirecional com \cod{mappedBy} da Aula 08, Passo 2 \cite{aula08}. As assinaturas não são persistidas: o banco guarda apenas o tipo do usuário, e a fábrica recria a assinatura quando necessário, assim como a Aula 10 trata o cupom como objeto de valor e persiste apenas o seu código \cite{aula10}.
 
 \section{Contrato da API}
 
-A API expõe 15 caminhos e 19 operações, agrupados em oito grupos (\textit{tags}) no Swagger UI. O \autoref{qua:endpoints} apresenta o contrato completo, com os códigos de status documentados para cada operação.
+A API expõe 15 caminhos e 19 operações, agrupados em oito grupos (\textit{tags}) no Swagger UI. O \autoref{qua:endpoints} apresenta o contrato completo, com os códigos de status documentados para cada operação por meio de \cod{@ApiResponse}, conforme a Aula 12, Passo 2 \cite{aula12}.
 
 \begin{quadro}[p]
 \caption{Rotas da API BiblioTech}\label{qua:endpoints}
@@ -193,17 +220,17 @@ GET & \cod{/debug/configuracoes} & Mostra prazo, limite e multa diária centrali
 
 \section{Fluxo de empréstimo e devolução}
 
-O fluxo principal do sistema está no \cod{EmprestimoService}. O \autoref{cod:emprestimo-criar} mostra a criação do empréstimo. As verificações seguem uma ordem deliberada: primeiro a existência do usuário e do livro (404), depois o estoque (RN01) e, por fim, o limite da assinatura (RN02). Só então o estoque é baixado e a data prevista é calculada com o prazo da assinatura (RN03). Como o método é transacional, se qualquer passo falhar nenhuma alteração é gravada.
+O fluxo principal do sistema está no \cod{EmprestimoService}. O \autoref{cod:emprestimo-criar} mostra a criação do empréstimo. As verificações seguem uma ordem deliberada: primeiro a existência do usuário e do livro (404), depois o estoque (RN01) e, por fim, o limite da assinatura (RN02). Só então o estoque é baixado e a data prevista é calculada com o prazo da assinatura (RN03). Como o método é transacional, se qualquer passo falhar nenhuma alteração é gravada. A verificação de estoque antes da operação e a baixa dentro da mesma transação reproduzem a regra R1 da Aula 09, aplicada ao carrinho e ao pedido nos Passos 4 e 5 \cite{aula09}.
 
 \codigo{codigo/EmprestimoService.java}{95}{142}{Criação do empréstimo no \cod{EmprestimoService}}{cod:emprestimo-criar}{\cod{service/EmprestimoService.java} (repositório do projeto).}
 
-Na devolução (\autoref{cod:emprestimo-devolver}), o serviço impede a devolução em duplicidade (RN07) e com data anterior ao empréstimo (RN08), calcula os dias de atraso em relação à data prevista e delega o valor da multa à \cod{CalculadoraMulta}, passando apenas o nome do tipo de usuário. Em seguida, marca o empréstimo como \cod{DEVOLVIDO} e repõe o exemplar no estoque.
+Na devolução (\autoref{cod:emprestimo-devolver}), o serviço impede a devolução em duplicidade (RN07) e com data anterior ao empréstimo (RN08), calcula os dias de atraso em relação à data prevista e delega o valor da multa à \cod{CalculadoraMulta}, passando apenas o nome do tipo de usuário. Em seguida, marca o empréstimo como \cod{DEVOLVIDO} e repõe o exemplar no estoque, de forma análoga à regra R4 da Aula 09, em que o cancelamento do pedido devolve o estoque \cite{aula09}. O cálculo da multa por estratégia segue a Aula 11, Passo 4, que liga a estratégia ao fluxo do pedido \cite{aula11}.
 
 \codigo{codigo/EmprestimoService.java}{174}{212}{Devolução com cálculo da multa pela Strategy}{cod:emprestimo-devolver}{\cod{service/EmprestimoService.java} (repositório do projeto).}
 
 \section{Aplicação dos padrões GoF}\label{sec:padroes}
 
-Para cada padrão, a AV2 pede que sejam respondidas cinco questões: qual problema ele resolve, como foi implementado, qual seria a alternativa sem o padrão, onde está no código e qual o efeito observável \cite{campos2026}. O \autoref{qua:padroes} resume as respostas, detalhadas nas subseções seguintes.
+Para cada padrão, a AV2 pede que sejam respondidas cinco questões: qual problema ele resolve, como foi implementado, qual seria a alternativa sem o padrão, onde está no código e qual o efeito observável \cite{aula16}. O \autoref{qua:padroes} resume as respostas, detalhadas nas subseções seguintes.
 
 \begin{quadro}[htb]
 \caption{Resumo dos padrões GoF aplicados}\label{qua:padroes}
@@ -220,6 +247,8 @@ Strategy (comportamental) & O cálculo da multa muda conforme o tipo de usuário
 \end{quadro}
 
 \subsection{Singleton: configuração única do sistema}
+
+\textbf{Aula de referência.} Aula 10, Passos 1 e 2 \cite{aula10}: Singleton \cod{ConfiguracoesFeiraViva} imutável, com \cod{@PostConstruct} registrando o código de identidade, e prova da instância única em \cod{GET /debug/instancias}. Os testes manuais seguiram o teste T1 do roteiro da Aula 10 \cite{testes10}.
 
 \textbf{Problema.} Nas primeiras etapas, o prazo de 14 dias, o limite de 3 empréstimos e a multa de R\$ 2,00 por dia eram constantes locais do \cod{EmprestimoService}. Com a chegada da Factory e da Strategy, esses mesmos valores passariam a ser necessários em outras classes, e mantê-los duplicados abriria espaço para divergências.
 
@@ -239,6 +268,8 @@ Strategy (comportamental) & O cálculo da multa muda conforme o tipo de usuário
 \end{figure}
 
 \subsection{Factory: tipos de assinatura}
+
+\textbf{Aula de referência.} Aula 10, Passos 3 a 5 \cite{aula10}: hierarquia abstrata \cod{Cupom}, \cod{CupomFactory} com expressão \cod{switch} e resposta 404 para código inválido, e uso do cupom no carrinho. No BiblioTech, o cupom corresponde à assinatura, e o carrinho, ao empréstimo.
 
 \textbf{Problema.} Estudantes e professores têm regras diferentes de empréstimo. Sem uma fábrica, cada cliente precisaria saber qual subclasse instanciar e com quais valores, repetindo condicionais em serviços e \textit{controllers}.
 
@@ -261,6 +292,8 @@ A regra do professor está encapsulada na própria subclasse (\autoref{cod:assin
 
 \subsection{Composite: gêneros e subgêneros}
 
+\textbf{Aula de referência.} Aula 11, Passo 1 \cite{aula11}: árvore de categorias na variante uniforme, com \cod{ehFolha()}, montagem em memória a partir de um único \cod{findAll} e rota \cod{GET /categorias/arvore}. No BiblioTech, a categoria corresponde ao gênero literário. Os testes manuais seguiram o teste T1 do roteiro da Aula 11 \cite{testes11}.
+
 \textbf{Problema.} Gêneros literários formam uma hierarquia de profundidade variável, como Literatura, que contém Ficção, que contém Fantasia. Uma tabela por nível limitaria a profundidade, e montar a árvore com uma consulta ao banco por nó geraria o problema conhecido como N+1 consultas.
 
 \textbf{Solução e implementação.} Foi adotada a variante uniforme do Composite: a mesma entidade \cod{Genero} representa folhas e nós compostos (\autoref{cod:composite-genero} e \autoref{cod:composite-genero-op}). O lado filho para pai é o campo \cod{generoPai} (\cod{@ManyToOne}); o lado pai para filhos é a lista \cod{subgeneros} (\cod{@OneToMany}). O método \cod{ehFolha()} distingue os dois papéis, e \cod{adicionarSubgenero()} liga os dois lados da relação, recusando nulo e autorreferência.
@@ -281,6 +314,8 @@ A árvore é montada pelo \cod{GeneroService} (\autoref{cod:composite-arvore}) c
 \end{figure}
 
 \subsection{Strategy: multa por tipo de usuário}
+
+\textbf{Aula de referência.} Aula 11, Passos 3 e 4 \cite{aula11}: família de estratégias de frete, cada uma um \textit{bean} nomeado (\cod{@Component("FIXO")}), contexto que recebe um \cod{Map<String, ...>} injetado pelo Spring e estratégia ligada ao carrinho e ao pedido. No BiblioTech, o frete corresponde à multa, e o nome do \textit{bean} é o tipo de usuário.
 
 \textbf{Problema.} A multa diária do estudante é a padrão (R\$ 2,00), enquanto a do professor é metade dela (R\$ 1,00). Um condicional no serviço resolveria o caso atual, mas precisaria ser alterado a cada novo tipo de usuário e misturaria a regra de cálculo com o fluxo da devolução.
 
@@ -307,7 +342,7 @@ O contexto é a \cod{CalculadoraMulta} (\autoref{cod:strategy-contexto}). Ao inj
 
 \section{Tratamento centralizado de erros}
 
-As exceções do domínio (\cod{ResourceNotFoundException}, \cod{RegraDeNegocioException} e \cod{RequisicaoInvalidaException}) são lançadas pelos \textit{services} e tratadas em um único ponto, a classe \cod{ApiErrorHandler}, anotada com \cod{@RestControllerAdvice} (\autoref{cod:erros}). Além das exceções próprias, ela trata falhas de validação do \cod{@Valid}, JSON malformado ou \textit{enum} inexistente e parâmetros de URL ausentes ou inválidos. O \autoref{qua:erros} apresenta o contrato de erros resultante.
+As exceções do domínio (\cod{ResourceNotFoundException}, \cod{RegraDeNegocioException} e \cod{RequisicaoInvalidaException}) são lançadas pelos \textit{services} e tratadas em um único ponto, a classe \cod{ApiErrorHandler}, anotada com \cod{@RestControllerAdvice} (\autoref{cod:erros}). Além das exceções próprias, ela trata falhas de validação do \cod{@Valid}, JSON malformado ou \textit{enum} inexistente e parâmetros de URL ausentes ou inválidos. O \autoref{qua:erros} apresenta o contrato de erros resultante. O mecanismo segue a Aula 08, Passo 7, que centraliza as respostas 400, 404 e 409 em um \cod{@RestControllerAdvice} \cite{aula08}.
 
 \codigo{codigo/ApiErrorHandler.java}{34}{64}{Trecho do \cod{ApiErrorHandler}}{cod:erros}{\cod{exception/ApiErrorHandler.java} (repositório do projeto).}
 
@@ -329,7 +364,7 @@ Regra de negócio (duplicidade, estoque, limite, devolução repetida) & 409 & \
 
 \section{Documentação com OpenAPI e Swagger UI}
 
-A especificação OpenAPI é gerada em tempo de execução pelo springdoc a partir dos \textit{controllers}. A classe \cod{OpenApiConfig} define título, versão (0.9.0), descrição, licença e os oito grupos; os \textit{controllers} usam \cod{@Tag}, \cod{@Operation}, \cod{@ApiResponse} e \cod{@Parameter}; e os DTOs usam \cod{@Schema} com exemplos. A especificação fica em \cod{/api-docs} e a interface em \cod{/swagger-ui.html} (\autoref{fig:swagger}).
+A especificação OpenAPI é gerada em tempo de execução pelo springdoc a partir dos \textit{controllers}. A classe \cod{OpenApiConfig} define título, versão (0.9.0), descrição, licença e os oito grupos; os \textit{controllers} usam \cod{@Tag}, \cod{@Operation}, \cod{@ApiResponse} e \cod{@Parameter}; e os DTOs usam \cod{@Schema} com exemplos. A especificação fica em \cod{/api-docs} e a interface em \cod{/swagger-ui.html} (\autoref{fig:swagger}). Esses passos correspondem aos Passos 1 a 3 da Aula 12, e o README do repositório segue o Passo 5 da mesma aula \cite{aula12}. O Passo 4 da Aula 12 recomenda remover a rota \cod{/debug/instancias} criada na Aula 10; no BiblioTech ela foi mantida de forma consciente para a demonstração do Singleton no seminário, como discutido no \autoref{cap:resultados}.
 
 \begin{figure}[htb]
 \caption{Swagger UI do BiblioTech (parte superior)}\label{fig:swagger}
@@ -340,7 +375,7 @@ A especificação OpenAPI é gerada em tempo de execução pelo springdoc a part
 
 \section{Etapas de desenvolvimento}
 
-O desenvolvimento seguiu as etapas do \autoref{qua:etapas}. Cada etapa terminou com o projeto compilando, os testes automatizados existentes aprovados e as requisições correspondentes executadas no Insomnia.
+O desenvolvimento seguiu as etapas do \autoref{qua:etapas}, cada uma vinculada à aula em que o conteúdo foi ensinado. Cada etapa terminou com o projeto compilando, os testes automatizados existentes aprovados e as requisições correspondentes executadas no Insomnia.
 
 \begin{quadro}[htb]
 \caption{Etapas de desenvolvimento}\label{qua:etapas}
@@ -348,23 +383,23 @@ O desenvolvimento seguiu as etapas do \autoref{qua:etapas}. Cada etapa terminou 
 \begin{tabular}{|L{1.5cm}|L{8.4cm}|L{4.5cm}|}
 \hline
 \textbf{Etapa} & \textbf{Entrega} & \textbf{Aula de referência} \\ \hline
-1 & Projeto Spring Boot, \cod{application.properties} (porta 8081, H2, JPA) e \cod{GET /api/status} & Aula 06 \\ \hline
-2 & Entidades \cod{Usuario}, \cod{Genero}, \cod{Livro}, \cod{Emprestimo} e \textit{enums} & Aula 07 \\ \hline
-1.5 & Repositórios, DTOs, \cod{GeneroService} e \cod{GeneroController} (árvore Composite) & Aulas 08, 09 e 11 \\ \hline
-1.6 a 1.8 & Usuários, livros, empréstimos e devoluções com regras de estoque e limite & Aulas 08 e 09 \\ \hline
-1.9 & Singleton \cod{ConfiguracoesBiblioteca} e \cod{DebugController} & Aula 10 \\ \hline
-1.10 & Factory de assinaturas & Aula 10 \\ \hline
-1.11 & Strategy de multa & Aula 11 \\ \hline
-1.12 & Tratamento centralizado de erros & Aula 08 \\ \hline
-1.13 & OpenAPI/Swagger UI e README & Aula 12 \\ \hline
-1.14 e 1.15 & Slides do seminário, coleção de demonstração, vídeo e roteiro de estudo & Aula 16 \\ \hline
+1 & Projeto Spring Boot, \cod{application.properties} (porta 8081, H2, JPA) e \cod{GET /api/status} & Aula 06 (retomada na Aula 08 \cite{aula08}) \\ \hline
+2 & Entidades \cod{Usuario}, \cod{Genero}, \cod{Livro}, \cod{Emprestimo} e \textit{enums} & Aula 07; \textit{enums} da Aula 09 \cite{aula09} \\ \hline
+1.5 & Repositórios, DTOs, \cod{GeneroService} e \cod{GeneroController} (árvore Composite) & Aulas 08, 09 e 11 \citeaulas{aula08,aula09,aula11} \\ \hline
+1.6 a 1.8 & Usuários, livros, empréstimos e devoluções com regras de estoque e limite & Aulas 08 e 09 \citeaulas{aula08,aula09} \\ \hline
+1.9 & Singleton \cod{ConfiguracoesBiblioteca} e \cod{DebugController} & Aula 10, Passos 1 e 2 \cite{aula10} \\ \hline
+1.10 & Factory de assinaturas & Aula 10, Passos 3 a 5 \cite{aula10} \\ \hline
+1.11 & Strategy de multa & Aula 11, Passos 3 e 4 \cite{aula11} \\ \hline
+1.12 & Tratamento centralizado de erros & Aula 08, Passo 7 \cite{aula08} \\ \hline
+1.13 & OpenAPI/Swagger UI e README & Aula 12, Passos 1 a 5 \cite{aula12} \\ \hline
+1.14 e 1.15 & Slides do seminário, coleção de demonstração, vídeo e roteiro de estudo & Aula 16 \cite{aula16} \\ \hline
 \end{tabular}
 \fonte{Elaborado pelos autores (2026), a partir do registro do projeto em \cod{docs/BiblioTech-Documentacao.md}.}
 \end{quadro}
 
 \section{Divisão da apresentação}
 
-O seminário da AV2 tem 12 minutos de apresentação e 4 minutos de sabatina, divididos em quatro blocos \cite{campos2026}. O \autoref{qua:equipe} mostra a divisão adotada pela equipe. Todos os integrantes estudaram o conteúdo completo, pois a sabatina pode abordar qualquer padrão.
+O seminário da AV2 tem 12 minutos de apresentação e 4 minutos de sabatina, divididos em quatro blocos, conforme a Aula 16 \cite{aula16}. O \autoref{qua:equipe} mostra a divisão adotada pela equipe. Todos os integrantes estudaram o conteúdo completo, pois a sabatina pode abordar qualquer padrão.
 
 \begin{quadro}[htb]
 \caption{Divisão da apresentação entre os integrantes}\label{qua:equipe}

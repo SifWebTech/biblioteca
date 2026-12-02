@@ -15,12 +15,12 @@ Do ponto de vista do aprendizado, o principal resultado foi compreender que cada
 As limitações discutidas no \autoref{cap:resultados} indicam os próximos passos para levar o BiblioTech a um ambiente de uso real:
 
 \begin{alineas}
-  \item substituir \cod{ddl-auto=update} por migrações versionadas com Flyway e trocar o H2 em memória por um banco relacional persistente, como o PostgreSQL;
-  \item implementar autenticação e autorização com Spring Security e tokens JWT, separando permissões de bibliotecário e de leitor;
-  \item remover ou proteger as rotas de diagnóstico \cod{/debug};
-  \item versionar as rotas com o prefixo \cod{/api/v1} e adicionar paginação às listagens;
+  \item substituir \cod{ddl-auto=update} por migrações versionadas com Flyway, como na Aula 13 \cite{aula13}, e trocar o H2 em memória por um banco relacional persistente, como o PostgreSQL;
+  \item implementar autenticação e autorização com Spring Security e senhas com BCrypt, como na Aula 14 \cite{aula14}, e tokens JWT, como na Aula 15 \cite{aula15}, separando permissões de bibliotecário e de leitor;
+  \item remover ou proteger as rotas de diagnóstico \cod{/debug}, conforme o Passo 4 da Aula 12 \cite{aula12};
+  \item versionar as rotas com o prefixo \cod{/api/v1}, convenção apresentada na Aula 12 \cite{aula12}, e adicionar paginação às listagens;
   \item criar uma rotina agendada que marque como \cod{ATRASADO} os empréstimos vencidos e tratar a exceção de integridade do banco como conflito (409);
   \item validar na inicialização que todo tipo de usuário possui estratégia de multa correspondente;
   \item configurar integração contínua no GitHub Actions para executar os testes a cada envio ao repositório;
-  \item desenvolver um cliente web ou móvel que consuma a API.
+  \item desenvolver um cliente web que consuma a API, seguindo o caminho das Aulas 17 a 20, que constroem o \textit{frontend} do Feira Viva em React com Vite, React Router, Context API, login com JWT e integração com a API \citeaulas{aula17,aula18,aula19,aula20}.
 \end{alineas}

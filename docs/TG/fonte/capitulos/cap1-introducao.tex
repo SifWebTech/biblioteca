@@ -8,7 +8,7 @@ Bibliotecas acadêmicas e escolares dependem de controles simples, mas rigorosos
 
 No desenvolvimento de software para servidores, esse tipo de problema costuma ser resolvido por uma API que concentra as regras de negócio e expõe operações por meio do protocolo HTTP. Clientes diversos, como uma página web, um aplicativo móvel ou uma ferramenta de testes, consomem a mesma API e recebem respostas padronizadas em JSON \cite{fielding2000}.
 
-A disciplina Desenvolvimento para Servidores II, do 5º semestre do Curso Superior de Tecnologia em Sistemas para Internet da Fatec Jales, construiu ao longo das aulas um caso-base chamado Feira Viva, no qual foram apresentados o framework Spring Boot, a persistência com JPA, a organização em camadas e, nas Aulas 10 e 11, os padrões de projeto GoF Singleton, Factory, Composite e Strategy \cite{campos2026}. A Avaliação 2 (AV2) propôs aplicar esse conhecimento em um novo domínio. A equipe escolheu a Opção B: \textbf{BiblioTech -- Gestão de Biblioteca}.
+A disciplina Desenvolvimento para Servidores II, do 5º semestre do Curso Superior de Tecnologia em Sistemas para Internet da Fatec Jales, ministrada pelo Prof. James Campos, construiu ao longo das aulas um caso-base chamado Feira Viva. Nele foram apresentados a criação do projeto Spring Boot e a persistência com JPA (Aulas 06 e 07); as camadas \textit{controller}, \textit{service} e \textit{repository}, com DTOs, validação e tratamento centralizado de erros, na Aula 08 \cite{aula08}, e as regras de estoque e o uso de \textit{enums} de status na Aula 09 \cite{aula09}; e, nas Aulas 10 e 11, os padrões de projeto GoF Singleton, Factory, Composite e Strategy \citeaulas{aula10,aula11}. A Avaliação 2 (AV2), descrita na Aula 16, propôs aplicar esse conhecimento em um novo domínio \cite{aula16}. A equipe escolheu a Opção B: \textbf{BiblioTech -- Gestão de Biblioteca}.
 
 \section{Problema}
 
@@ -47,15 +47,15 @@ Do ponto de vista técnico, o projeto exercita práticas usadas no mercado em ap
 O trabalho seguiu uma abordagem incremental, em etapas curtas, cada uma com implementação, execução e teste antes da etapa seguinte. A sequência foi:
 
 \begin{alineas}
-  \item criação do projeto Spring Boot e primeiro endpoint de verificação (\cod{GET /api/status});
-  \item modelagem das entidades e criação das tabelas pelo Hibernate no banco H2;
-  \item implementação das funcionalidades por recurso (gêneros, usuários, livros e empréstimos), sempre na ordem \textit{repository} $\rightarrow$ DTO $\rightarrow$ \textit{service} $\rightarrow$ \textit{controller};
-  \item aplicação dos padrões GoF, um por etapa, com teste automatizado específico para cada padrão;
-  \item tratamento centralizado de erros, documentação OpenAPI e README;
-  \item testes manuais organizados em uma coleção do Insomnia, gravação da demonstração e preparação do seminário.
+  \item criação do projeto Spring Boot e primeiro endpoint de verificação (\cod{GET /api/status}), seguindo o início do caso-base nas Aulas 06 e 07, cujo conteúdo é retomado na Aula 08 \cite{aula08};
+  \item modelagem das entidades e criação das tabelas pelo Hibernate no banco H2, com relacionamento 1:N bidirecional como na Aula 08, Passo 2 \cite{aula08}, e \textit{enums} gravados como texto como na Aula 09, Passo 1 \cite{aula09};
+  \item implementação das funcionalidades por recurso (gêneros, usuários, livros e empréstimos), sempre na ordem \textit{repository} $\rightarrow$ DTO $\rightarrow$ \textit{service} $\rightarrow$ \textit{controller}, conforme os Passos 3 a 6 da Aula 08 e os Passos 2 a 6 da Aula 09 \citeaulas{aula08,aula09};
+  \item aplicação dos padrões GoF, um por etapa, com teste automatizado específico para cada padrão: Singleton e Factory conforme a Aula 10 \cite{aula10}, e Composite e Strategy conforme a Aula 11 \cite{aula11};
+  \item tratamento centralizado de erros, conforme a Aula 08, Passo 7 \cite{aula08}, e documentação OpenAPI e README, conforme a Aula 12 \cite{aula12};
+  \item testes manuais organizados em uma coleção do Insomnia, no formato dos roteiros de teste das Aulas 08, 10 e 11 \citeaulas{testes08,testes10,testes11}, gravação da demonstração e preparação do seminário conforme as regras da AV2 \cite{aula16}.
 \end{alineas}
 
-Cada etapa teve como referência a aula correspondente do professor da disciplina \cite{campos2026}. Os resultados de execução apresentados neste documento foram obtidos com o próprio sistema rodando, e não são exemplos fictícios.
+Cada etapa teve como referência a aula correspondente do Prof. James Campos. O \autoref{qua:aulas}, no \autoref{cap:desenvolvimento}, relaciona cada aula, os passos aplicados e as classes do BiblioTech em que cada conteúdo foi usado. Os resultados de execução apresentados neste documento foram obtidos com o próprio sistema rodando, e não são exemplos fictícios.
 
 \section{Organização do trabalho}
 
